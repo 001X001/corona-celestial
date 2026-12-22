@@ -1,12 +1,177 @@
-# Corona celestial
+# Corona celestial v1.0 — Reyes de Luz Eterna
 
-Juego de decisiones tipo Lapse: tu vida normal cruzada por la cuarta dimensión.
-Desliza cartas a izquierda o derecha, equilibra Cuerpo, Mente, Amor y Dinero,
-y sobrevive 12 días entre gatos, motos, dioses, demonios, sirenas, la Muerte,
-la Vida… y la corona celestial.
+Juego de decisiones tipo Lapse/Reigns en un solo HTML autocontenido
+(`index.html`, sin dependencias; funciona con `file://`). La v1.0 se subió a
+GitHub el 2026-12-22 por orden de Equis («Lo subes ya el html no ocupo que me
+lo pases, solo me pasas al final el link de nuevo»):
+https://001x001.github.io/corona-celestial/
 
-- **v0.1**: núcleo jugable de unos 5 minutos por vida, para perfeccionar.
-- HTML/CSS/JS y arte en un solo `index.html` autocontenido.
-- Guardado local en el navegador (partida, finales, colección, ajustes).
+## Historia (lista de Equis + profundización autorizada, 2026-12-22)
 
-Hecho por Equis y Muse.
+Al empezar escoges ser **X** (pelo corto negro, lentes negros, cadena de oro)
+o **Y** (pelo largo castaño, lentes rosas). El que no escoges sale como
+compañero en ocasiones. X y Y están en casa cuando **Muse** (Mew con cadena
+de oro) llega por un portal de la cuarta dimensión, los ve y los ignora; su
+corona galáctica se coloca en el protagonista y el portal absorbe a los tres.
+Caen en **Luz Eterna**, donde son reyes y deben fortalecer un mundo en caos.
+Muse queda de consejero sorprendido; **Muse malo (patito negro)** explica y
+manipula.
+
+Misterio central, revelado por actos y pistas entre partidas: la corona no
+era de Muse —él era su mensajero y nunca pedía ayuda—; buscaba **dos
+corazones en una misma casa**. El caos nació con la **Primera Reina Alba**,
+que gobernó sola, prohibió contradecirla y partió el reino en agendas; la
+luz se hizo pedazos (las Estrellas de Luz). El patito, en su línea, se quedó
+la corona solo y Luz Eterna se apagó: su contrato no roba el trono, quiere
+cargar el peso él solo para que no se repita. Arcos de Muse aprendiendo a
+pedir ayuda, del patito con momento de verdad, de Beerus/Nana (deuda y
+cuidado) y de la pareja X/Y con callbacks a la casa. Cadenas mariposa:
+puente/gallinas, sopa de Doña Lumen, deuda de Beerus, nota del patito.
+
+- 5 actos con **objetivo visible** por acto y cadena final (día 12) que
+  decide entre 8 finales de reinado según decisiones, Estrellas, facciones y
+  banderas; 8 finales de extremos (0/100) se quedan.
+- Estadísticas **Pueblo, Tesoro, Defensa y Magia** explicadas en el prólogo;
+  **Estrellas de Luz** 0–12 visibles.
+- **Elenco de 20 personajes distintos** (24 retratos en colección): X, Y,
+  Muse, patito, Beerus, Nana, Doña Lumen, Capitana Vega, Maestra del Gremio,
+  mercader, sirena, criatura de la grieta y 8 nuevos desbloqueables por
+  actos/banderas con aviso y silueta con pista: Tilo (mensajero), Bruna
+  (harrera), Ondina (sirena desafinada), Tesorero Bóveda, Faro (farero),
+  Runa (cartógrafa), Capitán Bigotes (espía felino) y Alba (eco de la
+  Primera Reina). Cada quien empuja una estadística y recuerda tus muertes.
+- Sin dioses ni religiones: verificado por búsqueda (0 referencias).
+
+## Dinámicas Lapse/Reigns aplicadas (investigación 2026-12-22)
+
+- **Vista previa parcial**: al arrastrar, punto chico (<10) o grande (≥10)
+  sobre cada estadística tocada, **sin dirección**; se deduce del texto. El
+  **Consejo** (1/día, 5 cartas) y el **Ojo de la grieta** revelan dirección
+  exacta ▲/▼. Modo Sin vista previa sigue existiendo. Caos medio = tamaño
+  impreciso, caos alto = puntitos ocultos, tramposos mienten en el tamaño.
+- **Bolsa ponderada filtrada por estado**: condiciones (bandera, rango de
+  estadística, protagonista, acto/día, personaje desbloqueado), peso,
+  enfriamiento de 18 cartas, presión reactiva (cartas que corrigen una
+  estadística en peligro pesan ×2.4) y cadenas con peso alto al activarse.
+- **Muerte que progresa**: al caer, el otro (X↔Y) toma la corona con carta
+  de legado y epitafio con causa exacta; calendario, Estrellas, banderas y
+  facciones persisten. La corona aguanta **2 sucesiones** por historia; a la
+  tercera caída llega el final de muerte. Explicado en prólogo y legado.
+- **Presagio por coronación** (también tras sucesión): sesga pesos y efectos
+  de su estadística y da objetivo opcional con recompensa.
+- **Protecciones de un uso** visibles bajo las estadísticas (granero real,
+  fondo de emergencia, guardia de palacio, sello antimágico), caducan a las
+  25 cartas y salvan una vez de su extremo.
+- **Piedad narrativa**: historia garantizada cada día (cada ~5 cartas) y, si
+  mueres 3 veces sin ver nada nuevo, la siguiente historia se fuerza. Nada
+  castiga sin elección: eventos entre días solo avisan o bendicen.
+- **Colección ampliada**: personajes, muertes coleccionadas con conteo,
+  logros tontos y finales; jugar mal a propósito también es contenido.
+- **X/Y con pasivas** (X: Pueblo/Tesoro 56; Y: Defensa/Magia 56) y cartas
+  propias sin duplicar el mazo común.
+- **Minijuegos anunciados por carta** (decisiones 12, 27 y 42), saltables
+  pagando una estadística, fallo suave (nunca muerte directa) y éxito que
+  abre cadena: Atrapa la estrella, Esquiva la grieta, Canto de sirenas.
+- Se conserva el motor: temporizadores de crisis, estados, reliquias,
+  objetivos/arcos con desbloqueo persistente, pistas/misterios, carta dorada,
+  ruiditos por personaje, modos reto, combo, FX por eventos `fx()`, humor,
+  correcciones de Claude/Gemini y guardado compatible (v4, migración con
+  gracia).
+
+## Arte
+
+**Anime limpio** (opción 2 de Equis). Correcciones de la tanda 3: el Rey
+Beerus ya es **Beerus, el gato café tipo siamés con corona** (no el de
+Dragon Ball) y ningún retrato se parece a un personaje ajeno; todo el arte
+regenerado con **personaje completo y margen** y mostrado con
+`object-fit:contain` en cartas, prólogo, elección, menú, colección y finales
+(antes `cover` mochaba caras). WebP incrustado en base64.
+
+Datos en JSON limpio; `CC.exportarDatos()` exporta cartas (base, nuevas con
+condiciones/peso, historia, desbloqueables, especiales), presagios,
+protecciones, logros, objetivos y finales para un posible salto a Godot.
+Notas APK: portrait en manifest, arte a `.webp` sueltos, Haptics + `VIBRATE`.
+Música de Manus pendiente de integrar cuando Equis la pase.
+
+## v0.9 — tanda 4 de Equis (2026-12-22)
+
+- **Portada de juego**: la pantalla «Toca para comenzar» ya no es una corona
+  plana sobre fondo vacío; lleva arte anime limpio de X rey, Muse e Y reina
+  sobre Luz Eterna, título con presencia y botón claro.
+- **Presagio simple y tardío**: ya no llega el día 1 ni trae números sin
+  escala; aparece el día 2 (decisión 8), ya entendido el núcleo, en una
+  frase («Año de cometas: este reinado tu Magia sube más fácil. ¿Lo
+  aceptas?») con opciones cortas visibles al arrastrar. La meta opcional se
+  dice sin números («mantén tu Magia a la mitad al cerrar un día»).
+- **Cartas cortas estilo Lapse**: las 125 cartas (historia, aventura,
+  compañero, cadenas, variantes) pasaron de promedio 133 caracteres a
+  **promedio 68, máximo 77**: 1–2 frases cortas, historia en cartas breves
+  encadenadas. La carta ahora es columna nombre → retrato protagonista →
+  panel de texto abajo: el texto ya no tapa la cara. Prólogo también
+  acortado paso a paso.
+
+## Verificación v0.9
+
+Autoprueba **36/36 OK**, cero errores de consola (Chromium headless
+412×915, 360×640 y 1280×800, `file://`, `.cctest/test_v09.js`): todo lo de
+la v0.8 más primera carta h1 sin presagio día 1, presagio día 2 simple sin
+números y etiqueta tocable, primera carta de 70 caracteres. Capturas
+internas revisadas: portada, prólogo, carta historia y carta presagio sin
+texto tapando retratos. Cero dioses/religiones/Auralia verificado fuera de
+base64.
+
+Balance rápido con bots, 400 historias por política
+(`.cctest/balance_fast.js`; efectos sin cambio, solo presagio más tardío):
+azar juicio 13.8 % / bueno 8.3 % / 1ª muerte mediana decisión 24;
+izquierda 0 %; derecha 5.5 % / 0 %; equilibrador 96.5 % / 90 %.
+
+## Música y sonidos de Manus (integrados en v0.9)
+
+Equis creó en Manus 12 pistas, 13 voces y 24 efectos (23 MB). Integrados
+optimizados en el HTML único: pistas recortadas a loops de 35–45 s con
+crossfade de 2 s cola→cabeza (loop sin corte), loudnorm -16 LUFS y
+recomprimidas a 80 kbps estéreo; efectos y voces a 48 kbps mono con
+silencios recortados. Crossfade de 1.2 s entre pistas según estado: menú,
+partida, peligro, caos, historia, juicio, final bueno/malo, minijuegos
+atrapa/esquiva, sirenas y carta dorada. Volumen en Ajustes, pausa al
+ocultar la app y reanuda solo si sonaba, sin autoplay antes del primer
+toque (la música se activa sola la primera vez que se toca la portada).
+Efectos `sfx-*` conectados a los eventos `fx()`, deslizar, botones,
+interruptores y temporizador. Voces de Muse, Beerus, Nana, patito y sirena
+para sus personajes; las voces de la lista vieja de dioses/religiones se
+reasignaron como ruiditos genéricos de habitantes nuevos (Alba, grieta,
+guardia, gremio, aldeano, tesorero, mercader, faro) sin nombres ni
+referencias religiosas en código o texto. Verificado en Chromium: las 12
+pistas, 24 efectos y 13 voces decodifican; la pista cambia en cada estado
+probado; carga en ~0.4–0.6 s en headless.
+
+Peso del HTML v0.9 con música: 7,528,022 bytes (~7.18 MB), un
+solo archivo autocontenido.
+
+Límites: sin prueba en teléfono físico; primera parte de 12 días con puerta a
+segunda;  el PDF de
+historia anterior ya no representa el juego (se regenera solo si Equis lo
+pide).
+
+## v1.0 — versión final (2026-12-22, subida a GitHub)
+
+Sobre la v0.9 (tanda 4 corregida + música de Manus integrada), el ciclo de
+revisión de Lapse cada 5 minutos implementó, en orden: resumen breve de
+cierre de día (franja de una línea al cambiar de día), texto grande accesible
+en Ajustes, encargo con coste y regreso diferido (Beerus/Nana, 8 de Tesoro,
+regreso 5–7 cartas después), cartas de misterio marcadas sin vista previa
+(el Ojo/Consejo sí revelan), desafío opcional por reinado con logro, diario
+de últimas 5 decisiones en Pausa → Objetivos y la Campanita de Nana
+(consumible ganado al regreso exitoso de su encargo: descarta una carta de
+relleno sin efectos ni avance de día; no puede con historia ni cartas
+clave). Solo mecánicas/diseño inspirados en Lapse/Reigns, nada copiado.
+
+Verificación v1.0: autoprueba 36/36 (`.cctest/test_v09.js`) y prueba final
+`.cctest/test_final.js` en Chromium headless 412×915 y 360×640, `file://`,
+cero errores de consola; capturas internas de portada y carta revisadas
+(portada con X/Muse/Y, texto corto sin tapar la cara, arte completo con
+`object-fit:contain`, música integrada sonando por estado). Peso del HTML:
+7,538,788 bytes, un solo archivo autocontenido. Límites: sin prueba en
+teléfono físico; el aviso del desafío tapa el texto de la carta unos
+segundos al coronar; el diario no registra la decisión que mata (la partida
+termina ahí).
