@@ -1,4 +1,4 @@
-# Corona celestial v1.0 — Reyes de Luz Eterna
+# Corona celestial v1.1 — Reyes de Luz Eterna
 
 Juego de decisiones tipo Lapse/Reigns en un solo HTML autocontenido
 (`index.html`, sin dependencias; funciona con `file://`). La v1.0 se subió a
@@ -175,3 +175,28 @@ cero errores de consola; capturas internas de portada y carta revisadas
 teléfono físico; el aviso del desafío tapa el texto de la carta unos
 segundos al coronar; el diario no registra la decisión que mata (la partida
 termina ahí).
+
+## v1.1 — títulos y diálogos claros (2026-12-22, tanda 5 punto 1)
+
+Equis probó la v1.0 en su teléfono, le gustó, pero reportó que los títulos
+de las cartas casi no se entendían en contexto (ejemplo: «REY BEERUS» con
+«Una Estrella por atún eterno. Muse solo cargaba la corona») y autorizó
+corregir eso primero. Auditoría completa: 129 cartas del mazo (13 historia,
+48 aventura, 57 nuevas/cadenas/crisis, 8 desbloqueables, 3 especiales) más
+7 textos alternativos de historia y las cartas generadas (presagio, 3
+anuncios de minijuego, legado/sucesión, 2 encargos y 4 regresos). Todos los
+encabezados ahora dicen personaje + rol/relación («Rey Beerus · rey felino
+vecino», «Muse · tu consejero», «Doña Lumen · aldeana del reino»…), los
+diálogos dicen primero quién quiere qué y qué se decide, con el humor
+después, y las opciones izquierda/derecha usan verbos claros que coinciden
+con el diálogo. Sin cambios de historia, efectos, balance ni mecánicas.
+Ejemplo: «Te ofrezco atún eterno a cambio de una Estrella de Luz. Muse solo
+era el mensajero de la corona, no su rey» / «Acepto el trato» ·
+«No negocio: explícame lo de Muse».
+Verificación v1.1: autoprueba 36/36 (`.cctest/test_v11.js`, Chromium
+headless 412×915 y 360×640, `file://`, cero errores de consola); auditoría
+automática de las 129 cartas: ningún encabezado sin rol, diálogo promedio
+102.7 caracteres y máximo 122; capturas internas de Beerus, mercader, Alba,
+anuncio de minijuego y legado con encabezado con rol, arte completo
+(`object-fit:contain`), sin desborde horizontal y opción visible al
+arrastrar. Exportación de datos idéntica entre fuente única y variante web.
