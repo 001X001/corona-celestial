@@ -1,4 +1,4 @@
-# Corona celestial v1.2 — Reyes de Luz Eterna
+# Corona celestial v1.2.1 — Reyes de Luz Eterna
 
 Juego de decisiones tipo Lapse/Reigns en un solo HTML autocontenido
 (`index.html`, sin dependencias; funciona con `file://`). La v1.0 se subió a
@@ -251,3 +251,15 @@ Consejo, peligro, colección, muerte, escritorio y 360. Balance rápido
 400 historias/política: azar juicio 6.5% / bueno 4%, izquierda 0%,
 derecha 6.3% / 0%, equilibrador 92.8% / 89.8%, mediana de primera muerte
 al azar en la decisión 22. Límite: sin prueba en teléfono físico.
+
+## v1.2.1 — imagen a todo el cuadro y contexto para jugador nuevo
+
+Tras la prueba real de Equis en su teléfono (2026-12-22 21:02 CST): el
+retrato de la carta ahora abarca todo el cuadro (cover con punto focal
+seguro, sin franjas azules ni cara/corona/orejas mochadas) en carta,
+prólogo, elección, colección y finales; HUD, objetivo, combo, título y
+diálogo centrados. Los 131 diálogos, 24 variantes, prólogo, finales,
+minijuegos y cartas generadas se reescribieron autocontenidos para un
+jugador que no sabe nada: quién habla y su relación, dónde/qué pasa, qué
+significan corona galáctica/Estrella de Luz/grieta/contrato y qué se
+decide, sin pronombres ni lore dados por sabidos.
