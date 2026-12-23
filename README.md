@@ -1,4 +1,4 @@
-# Corona celestial v1.1 — Reyes de Luz Eterna
+# Corona celestial v1.2 — Reyes de Luz Eterna
 
 Juego de decisiones tipo Lapse/Reigns en un solo HTML autocontenido
 (`index.html`, sin dependencias; funciona con `file://`). La v1.0 se subió a
@@ -14,8 +14,8 @@ compañero en ocasiones. X y Y están en casa cuando **Muse** (Mew con cadena
 de oro) llega por un portal de la cuarta dimensión, los ve y los ignora; su
 corona galáctica se coloca en el protagonista y el portal absorbe a los tres.
 Caen en **Luz Eterna**, donde son reyes y deben fortalecer un mundo en caos.
-Muse queda de consejero sorprendido; **Muse malo (patito negro)** explica y
-manipula.
+Muse queda de consejero sorprendido; un **patito negro visitante con
+contrato** explica las reglas (su verdad se revela en el Acto IV).
 
 Misterio central, revelado por actos y pistas entre partidas: la corona no
 era de Muse —él era su mensajero y nunca pedía ayuda—; buscaba **dos
@@ -37,7 +37,7 @@ puente/gallinas, sopa de Doña Lumen, deuda de Beerus, nota del patito.
   Muse, patito, Beerus, Nana, Doña Lumen, Capitana Vega, Maestra del Gremio,
   mercader, sirena, criatura de la grieta y 8 nuevos desbloqueables por
   actos/banderas con aviso y silueta con pista: Tilo (mensajero), Bruna
-  (harrera), Ondina (sirena desafinada), Tesorero Bóveda, Faro (farero),
+  (harrera), Ondina (sirena de la Marea), Tesorero Bóveda, Faro (farero),
   Runa (cartógrafa), Capitán Bigotes (espía felino) y Alba (eco de la
   Primera Reina). Cada quien empuja una estadística y recuerda tus muertes.
 - Sin dioses ni religiones: verificado por búsqueda (0 referencias).
@@ -200,3 +200,54 @@ automática de las 129 cartas: ningún encabezado sin rol, diálogo promedio
 anuncio de minijuego y legado con encabezado con rol, arte completo
 (`object-fit:contain`), sin desborde horizontal y opción visible al
 arrastrar. Exportación de datos idéntica entre fuente única y variante web.
+
+## v1.2 — todo lo de Gemini (2026-12-22, autorizado por Equis «Aplica todo lo de Gemini»)
+
+Sin sistemas nuevos y sin cambiar la premisa. Historia/NPC: el patito se
+presenta como «Patito · visitante con contrato» (sin spoiler de Muse malo)
+hasta la revelación; las 15 banderas huérfanas (pistaCorona, verdadMuse,
+patitoTriste, campanaCasa, notaOndina, cartasAlba, historiaAlba,
+lineaCorona, leccionAlba, tratoBeerus, escucharTodos, cantoSirenas,
+recuerdoSirenas, rechazoPatito, confianzaReino) tienen eco en cartas ALT,
+pistas, epílogo (máx. 3 líneas) o final (confianzaReino → corona del
+pueblo). h4 separa trato de revelación y la pista de Muse solo llega si
+preguntas; h1 presenta al visitante; h12b con contrato dice «Rompo el
+contrato y gobernamos» / «Entrego la corona al patito». Alba se siembra en
+prólogo/h3/h5; dos cartas nuevas en el flujo: h5b Muse vulnerable (día 5)
+y h6b pausa tierna X/Y (día 6). Las 131 cartas jugables se reescribieron
+con la regla de Gemini (1 carta = 1 intención; media frase de situación +
+frase entre «…» con voz del personaje; promedio 95 caracteres, máximo 158)
+y voces por bando (Vega cortante, felinos atún/siesta, Doña Lumen sopa/
+plaza, patito contratos, Muse distraído, X/Y pareja). Motivos con dueño:
+sopa 2, desafinada 3 (Ondina), gallinas 3 en el mazo. Correcciones de
+contexto: nota del patito con bolsa de monedas, cad-gallinas sin Bruna,
+tesorero-1 sin duplicar velas (marcos dorados), Estrella de Beerus y
+pisapapeles con costo, h8 coherente (sellar da Estrella, escobazos no),
+«monóculo» y logros secretos sin condición visible hasta desbloquear.
+
+UI/sensación: una sola franja fija de avisos arriba en cola con prioridades
+(desafío, logros, Consejo opaco, pistas), nunca sobre prólogo ni diálogo;
+flechas ▲/▼ limpias («▲ +10», «▼ −8»); pastillas oscuras de contraste en
+subtítulo e info; retratos en proporción real 2:3 con `contain` y fondo de
+escena desenfocado (nada de `cover`, arte completo); flechas ←/→ visibles
+en escritorio con hover que muestra la opción; scrollbar temática; alt
+corregidos; medidores pulsan en rojo si <20 o >80 y brincan al aplicar la
+carta (con `prefers-reduced-motion`); al morir, epitafio + línea práctica
+según la partida; el desafío se presenta a las 5 decisiones y Rebobinar
+explica si falta carga. Carga inicial web: solo index + arte + efectos/
+voces (1,321,781 bytes, antes 7,546,528); la música (12 pistas) baja bajo
+demanda tras el primer toque según el estado, con precarga en reposo de
+menú/partida y respeto a ahorro de datos. La fuente única local sigue
+autocontenida (7,561,626 bytes) con el mismo código.
+
+Verificación v1.2: autoprueba 32/32 (`.cctest/test_v12.js`, Chromium
+headless 412×915, 360×640 y 1280×800, `file://`, cero errores de consola):
+flujo X/Y, prólogo sin spoiler/toast, h4 pista, h12b claro, 12 casos ALT de
+banderas, medidores peligro/brinco, franja y Consejo, muerte con gancho,
+colección/logros, flechas de escritorio, retrato `contain`, audio tras
+primer toque y pista final bajo demanda, exportación idéntica entre fuente
+única y web. Capturas internas de portada, menú, prólogo, h1, Vega, Beerus,
+Consejo, peligro, colección, muerte, escritorio y 360. Balance rápido
+400 historias/política: azar juicio 6.5% / bueno 4%, izquierda 0%,
+derecha 6.3% / 0%, equilibrador 92.8% / 89.8%, mediana de primera muerte
+al azar en la decisión 22. Límite: sin prueba en teléfono físico.

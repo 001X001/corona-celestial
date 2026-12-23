@@ -462,6 +462,85 @@ h1.titulo{background:linear-gradient(180deg,#ffffff,#ffe066 55%,#ff9d2e);-webkit
 /* texto grande accesible: solo dialogo de la carta y respuestas izq/der; el arte no se escala ni se mocha */
 body.textoGrande #carta .dialogo{font-size:clamp(20px,6vw,24px);line-height:1.4}
 body.textoGrande .opcion{font-size:24px;line-height:1.3}
+
+/* ===== v1.2 · pulido Gemini: avisos, contraste, retratos, medidores ===== */
+.subtitulo{color:#fff;background:rgba(8,10,48,.78);border:1px solid rgba(125,211,252,.45);
+ border-radius:14px;padding:9px 14px;margin:0 auto 10px;width:max-content;max-width:94%;
+ text-shadow:none;font-weight:650}
+#info{background:rgba(8,10,48,.82);border:1px solid rgba(125,211,252,.45);
+ border-radius:12px;padding:7px 11px;text-shadow:none;margin:2px 0 10px}
+#fragInfo{color:#bfeaff}
+#coronaInfo .cargaTxt{font-size:12.5px}
+#carga i{background:rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.35)}
+.record{background:rgba(8,10,48,.7);border-radius:999px;padding:4px 12px;
+ width:max-content;max-width:94%;margin:12px auto 0;text-shadow:none}
+#franjaAvisos{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;
+ z-index:45;display:flex;justify-content:center;pointer-events:none}
+#franjaAviso{max-width:480px;width:100%;background:#140a38;
+ border:2px solid rgba(255,224,102,.85);border-radius:14px;color:#fff;
+ padding:10px 14px;font-size:14.5px;line-height:1.35;text-align:center;
+ box-shadow:0 10px 26px rgba(0,0,0,.6);opacity:0;transform:translateY(-8px);
+ transition:opacity .25s,transform .25s}
+#franjaAviso.ver{opacity:1;transform:none}
+#franjaAviso .cola{color:#ffd76a;font-weight:900;font-size:12px}
+.pantalla{transition:padding-top .25s}
+#app.conAviso .pantalla.activa{padding-top:calc(max(16px,env(safe-area-inset-top) + 10px) + var(--avisoH,64px))}
+#toast{display:none!important}
+.stat .puntos.direccion{background:#0a1e5e;border:1.5px solid currentColor;border-radius:999px;
+ padding:1px 7px;bottom:2px;right:5px;font-variant-numeric:tabular-nums}
+.lista,.rejilla,#rejillaColeccion{scrollbar-width:thin;
+ scrollbar-color:rgba(255,215,106,.55) rgba(10,30,110,.35)}
+.lista::-webkit-scrollbar,.rejilla::-webkit-scrollbar,#rejillaColeccion::-webkit-scrollbar{width:8px}
+.lista::-webkit-scrollbar-thumb,.rejilla::-webkit-scrollbar-thumb,
+#rejillaColeccion::-webkit-scrollbar-thumb{background:rgba(255,215,106,.45);
+ border-radius:999px;border:2px solid rgba(10,30,110,.6)}
+.lista::-webkit-scrollbar-track,.rejilla::-webkit-scrollbar-track,
+#rejillaColeccion::-webkit-scrollbar-track{background:rgba(10,30,110,.35);border-radius:999px}
+.flechaCarta{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+ width:48px;height:72px;border-radius:14px;font-size:26px;font-weight:900;
+ background:rgba(16,42,140,.92);color:#ffe9a8;border:2px solid rgba(255,224,102,.7)}
+#btnIzq{left:2px}#btnDer{right:2px}
+@media (min-width:700px){.flechaCarta{display:block}}
+.flechaCarta:hover{filter:brightness(1.2)}
+/* retratos 2:3 = proporcion real del arte, contain sin recorte */
+.prologoImg{width:min(58vw,220px);height:auto;aspect-ratio:2/3}
+#finalImg{width:min(62vw,240px);height:auto;aspect-ratio:2/3}
+.eleccionCard img{width:min(100%,calc(38dvh*2/3));height:auto;aspect-ratio:2/3}
+.celda img{width:100%;height:auto;aspect-ratio:2/3}
+.item img{width:56px;height:auto;aspect-ratio:2/3}
+#listaFinales .item img{width:100%;height:auto;aspect-ratio:2/3}
+.filaCol img{width:46px;height:auto;aspect-ratio:2/3}
+.heroe .hGato{width:27%;height:auto;aspect-ratio:2/3}
+.heroe .hMuse{width:34%;height:auto;aspect-ratio:2/3}
+#carta{overflow:hidden}
+#carta::before{content:"";position:absolute;inset:-24px;z-index:0;
+ background-image:var(--retrato);background-size:cover;background-position:center 20%;
+ filter:blur(18px) brightness(.5) saturate(1.1)}
+#carta .nombre,#carta .dialogo,#carta .etiquetaMisterio{position:relative;z-index:2}
+#carta img.retrato{position:relative;z-index:1;flex:1 1 auto;min-height:0;
+ width:auto;max-width:100%;height:100%;aspect-ratio:2/3;margin:0 auto;
+ object-fit:contain;background:transparent}
+.stat.peligro{animation:peligroPulso 1.1s ease-in-out infinite}
+@keyframes peligroPulso{
+ 0%,100%{transform:scale(1) translateX(0);border-color:rgba(255,90,74,.65)}
+ 25%{transform:scale(1.045) translateX(-1px)}
+ 50%{transform:scale(1.06) translateX(1px);border-color:#ff5a4a;box-shadow:0 0 12px rgba(255,90,74,.55)}
+ 75%{transform:scale(1.045) translateX(-1px)}}
+.stat.golpeStat{animation:statBrinco .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes statBrinco{30%{transform:scale(1.13) translateY(-3px)}60%{transform:scale(.97)}}
+.stat.golpeStat.sube{border-color:#7ef0c1;box-shadow:0 0 14px rgba(126,240,193,.6)}
+.stat.golpeStat.baja{border-color:#ff8a7a;box-shadow:0 0 14px rgba(255,138,122,.6)}
+.stat.golpeStat .delta{animation:deltaSube .95s ease-out}
+#finalConsejo{display:none;margin:14px 8px 0;background:rgba(8,10,48,.85);
+ border:1.5px solid rgba(255,215,106,.7);border-radius:14px;padding:11px 14px;
+ color:#ffe9a8;font-size:15px;line-height:1.45;text-align:center}
+#finalConsejo.ver{display:block}
+@media (prefers-reduced-motion:reduce){
+ #franjaAviso{transition:none;transform:none}
+ .stat.peligro,.stat.golpeStat{animation:none!important;transform:none}
+ .stat.peligro{border-color:#ff5a4a;box-shadow:0 0 0 2px rgba(255,90,74,.7)}
+ .stat.golpeStat .delta{animation:none!important;opacity:1;transform:none}
+}
 </style>
 
 
@@ -481,9 +560,9 @@ body.textoGrande .opcion{font-size:24px;line-height:1.3}
   <h1 class="titulo">Corona<br>celestial</h1>
   <p class="subtitulo">X y Y, reyes de Luz Eterna.<br>Fortalece el reino en 12 días. Si caes, el otro toma la corona.</p>
   <div class="heroe">
-   <img class="hGato hBeerus" id="heroBeerus" alt="Beerus">
+   <img class="hGato hBeerus" id="heroBeerus" alt="X, rey de Luz Eterna">
    <img class="hMuse" id="heroMuse" alt="Muse">
-   <img class="hGato hNana" id="heroNana" alt="Nana">
+   <img class="hGato hNana" id="heroNana" alt="Y, reina de Luz Eterna">
   </div>
   <div class="pista">Desliza la carta <b>← izquierda</b> o <b>derecha →</b> para decidir</div>
   <div class="menu">
@@ -500,7 +579,7 @@ body.textoGrande .opcion{font-size:24px;line-height:1.3}
   </div>
   <div id="modos"></div>
   <div class="record" id="recordMenu"></div>
-  <div class="version">v1.1 · Reyes de Luz Eterna</div>
+  <div class="version">v1.2 · Reyes de Luz Eterna</div>
  </section>
 
  <!-- PARTIDA -->
@@ -515,6 +594,8 @@ body.textoGrande .opcion{font-size:24px;line-height:1.3}
   <div id="timerInfo"><div id="timerTexto"></div><div id="timerPista"><i id="timerBarra"></i></div></div>
   <div id="dinamicas"></div>
   <div id="zonaCarta">
+   <button class="flechaCarta" id="btnIzq" aria-label="Elegir opción izquierda">←</button>
+   <button class="flechaCarta" id="btnDer" aria-label="Elegir opción derecha">→</button>
    <div id="cartaSombra"></div>
    <div class="opcion" id="opIzq"></div>
    <div class="opcion" id="opDer"></div>
@@ -540,6 +621,7 @@ body.textoGrande .opcion{font-size:24px;line-height:1.3}
   <div id="finalNuevo">¡Nuevo!</div>
   <div id="finalTitulo"></div>
   <p id="finalTexto"></p>
+  <div id="finalConsejo"></div>
   <div class="menu">
    <button class="btn" id="btnOtraVida">Otra partida</button>
    <div class="fila">
@@ -590,8 +672,8 @@ body.textoGrande .opcion{font-size:24px;line-height:1.3}
   <h2>¿Quién eres?</h2>
   <p class="prologoTexto" style="min-height:0">La corona galáctica te va a elegir a ti. El otro te acompañará en el reinado.</p>
   <div class="eleccionFila">
-   <button class="eleccionCard" id="btnSerX"><img id="imgSerX" alt="X"><b>Soy X</b><span>Lentes negros y cadena de oro. Pasiva: Pueblo y Tesoro empiezan fuertes.</span></button>
-   <button class="eleccionCard" id="btnSerY"><img id="imgSerY" alt="Y"><b>Soy Y</b><span>Lentes rosas y pelo largo. Pasiva: Defensa y Magia empiezan fuertes.</span></button>
+   <button class="eleccionCard" id="btnSerX"><img id="imgSerX" alt=""><b>Soy X</b><span>Lentes negros y cadena de oro. Pasiva: Pueblo y Tesoro empiezan fuertes.</span></button>
+   <button class="eleccionCard" id="btnSerY"><img id="imgSerY" alt=""><b>Soy Y</b><span>Lentes rosas y pelo largo. Pasiva: Defensa y Magia empiezan fuertes.</span></button>
   </div>
   <button class="btn secundario" data-cerrar="ovEleccion">Volver</button>
  </div>
@@ -615,7 +697,7 @@ body.textoGrande .opcion{font-size:24px;line-height:1.3}
    <div id="mgMarcador"></div>
    <div id="mgCirculo" style="display:none"></div>
    <button id="mgFragmento" style="display:none" aria-label="Atrapa la estrella"></button>
-   <div id="mgMuse" style="display:none"><img id="mgMuseImg" alt="Muse"></div>
+   <div id="mgMuse" style="display:none"><img id="mgMuseImg" alt=""></div>
    <button class="btn" id="mgBotonNota" style="display:none">¡Nota!</button>
   </div>
   <p id="mgResultado"></p>
@@ -623,28 +705,16 @@ body.textoGrande .opcion{font-size:24px;line-height:1.3}
  </div>
  <canvas id="fxCanvas"></canvas>
  <div id="avisoGirar"><div>👑<br><b>Corona celestial</b> se juega en vertical.<br>Gira tu teléfono para seguir gobernando Luz Eterna.</div></div>
- <div id="toast"></div>
+ <div id="franjaAvisos"><div id="franjaAviso" role="status" aria-live="polite"></div></div>
 </div>
 
 
 <script src="arte-1.js"></script>
 <script src="arte-2.js"></script>
-<script src="audio-1.js"></script>
-<script src="audio-2.js"></script>
-<script src="audio-3.js"></script>
-<script src="audio-4.js"></script>
-<script src="audio-5.js"></script>
-<script src="audio-6.js"></script>
-<script src="audio-7.js"></script>
-<script src="audio-8.js"></script>
-<script src="audio-9.js"></script>
-<script src="audio-10.js"></script>
-<script src="audio-11.js"></script>
 <script src="audio-12.js"></script>
-<script src="audio-13.js"></script>
 <script>
 "use strict";
-/* Corona celestial v0.8 — X y Y, reyes de Luz Eterna.
+/* Corona celestial v1.2 — X y Y, reyes de Luz Eterna.
    Historia nueva de Equis + dinamicas Lapse/Reigns: vista previa por magnitud,
    bolsa ponderada, sucesion X<->Y, presagios, protecciones y coleccion. */
 /* ============ iconos SVG ============ */
@@ -666,14 +736,20 @@ const ICO={
 /* estadísticas: e Pueblo, m Tesoro, c Defensa, b Magia (claves internas del motor) */
 const STATS=[['e','Pueblo','pueblo'],['m','Tesoro','tesoro'],['c','Defensa','defensa'],['b','Magia','magia']];
 const PERSONAJES={x:'X · tu compañero',y:'Y · tu compañera','x-rey':'X · rey de Luz Eterna','y-reina':'Y · reina de Luz Eterna',
- muse:'Muse · tu consejero',patito:'Patito · Muse malo que manipula',beerus:'Beerus · tu gato',nana:'Nana · tu gata',
+ muse:'Muse · tu consejero',patito:'Patito · visitante con contrato',beerus:'Beerus · tu gato',nana:'Nana · tu gata',
  'beerus-rey':'Rey Beerus · rey felino vecino','nana-princesa':'Princesa Nana · princesa felina vecina',sirena:'Sirena · guardiana de la Marea',
  aldeano:'Doña Lumen · aldeana del reino',guardia:'Capitana Vega · jefa de la guardia',mercader:'Mercader · vendedor de estrellas',
  gremio:'Maestra del Gremio · inventora del reino',grieta:'Criatura · visitante de la grieta',
  tilo:'Tilo · mensajero del reino',bruna:'Bruna · herrera de la muralla',
- ondina:'Ondina · sirena desafinada',tesorero:'Bóveda · tesorero del reino',
+ ondina:'Ondina · sirena de la Marea',tesorero:'Bóveda · tesorero del reino',
  faro:'Faro · farero dimensional',runa:'Runa · cartógrafa de portales',
  bigotes:'Capitán Bigotes · espía felino',alba:'Alba · eco de la Primera Reina'};
+function nombrePersonaje(k){
+ if(k==='patito'&&((typeof meta!=='undefined'&&meta&&Array.isArray(meta.pistas)&&meta.pistas.includes('patito'))||
+   (typeof S!=='undefined'&&S&&S.flags&&(S.flags.verdadPatito||S.flags.patitoAliado))))
+  return 'Patito · tu doble de otra línea';
+ return PERSONAJES[k]||k;
+}
 const FACCIONES={aldeanos:'Aldeanos de Luz Eterna',guardia:'Guardia de la Corona',
  gremios:'Gremios',marea:'Corte de la Marea'};
 const META_FRAGMENTOS=12;
@@ -683,101 +759,101 @@ const META_FRAGMENTOS=12;
    efectos: e pueblo, m tesoro, c defensa, b magia, frag Estrella de Luz, corona carga, f grupo (fv valor), flag */
 function C(p,t,lt,lf,rt,rf,extra){return{p,t,l:{t:lt,f:lf||{}},r:{t:rt,f:rf||{}},...(extra||{})}}
 const CARTAS=[
-C('companero','{COMP} revisó las cuentas: gastan más en velas mágicas que en comida, y las velas se comen solas. ¿Recortan?',
+C('companero','{COMP} apaga una vela que se comía a otra. «Gastamos más en velas mágicas que en comida, amor». ¿Recortan?',
  'Recortamos velas, no comida',{m:4,e:2,b:-3},'No recorto: que brille',{b:4,m:-5,e:1}),
-C('companero','{COMP} te ve ensayar tu cara seria de majestad y bromea: «Eso parece estreñimiento, no majestad».',
+C('companero','Ensayas tu cara de decreto. {COMP}: «Eso parece estreñimiento, no majestad».',
  'Me río y sigo ensayando',{e:3,b:-2},'Defiendo mi cara de decreto',{b:3,e:-2}),
-C('companero','{COMP} propone descansar una noche sin corona: cenar en la cocina, como en casa. ¿Aceptas?',
+C('companero','{COMP} esconde la corona bajo un cojín. «Hoy cenamos en la cocina, como en casa». ¿Aceptas?',
  'Acepto cenar en la cocina',{e:5,b:-3},'No: el reino no duerme',{b:4,e:-4}),
-C('companero','{COMP} firmó decretos dormido: feriado de Nana y eliminar los lunes. ¿Los dejas o los anulas?',
+C('companero','Firmó dormido: feriado de Nana y adiós a los lunes. {COMP}: «Ni me acuerdo, pero suena justo». ¿Los dejas?',
  'Dejo el feriado de Nana',{e:4,m:-2},'Anulo esos decretos',{m:3,e:-3}),
-C('companero','{COMP} te abraza y dice: «Llegamos sin saber gobernar, pero no vamos tan mal». ¿Qué respondes?',
+C('companero','{COMP} te abraza entre decretos. «Llegamos sin saber gobernar… y no vamos tan mal».',
  'Contigo hasta el fin',{e:5,b:-2},'No llores, que lloro yo',{e:3,b:2,m:-2}),
-C('companero','{COMP} encontró dulces escondidos en el trono y dice que son para emergencias. ¿Los comen o los reparten?',
+C('companero','Hay dulces escondidos en el trono. {COMP}: «Son para emergencias. Esta cuenta».',
  'Declaro emergencia y comemos',{e:3,m:-2},'Los repartimos al pueblo',{e:4,b:2,m:-3}),
-C('muse','Muse sigue sorprendido: «La corona te eligió a ti, aunque yo traía la cadena de oro». ¿Lo calmas o bromeas?',
+C('muse','Muse flota mirando tu corona. «Te eligió a ti. Yo solo traía la cadena… y el estilo».',
  'Ayúdame a gobernar, Muse',{b:3,e:2},'Bromeo: ¿celoso, Muse?',{b:4,e:-2}),
-C('muse','Muse intenta explicarte la cuarta dimensión con un dibujo, pero el dibujo se escapa flotando. ¿Lo dejas seguir?',
+C('muse','Su dibujo de la cuarta dimensión se escapa flotando. Muse: «Era la parte fácil, espera».',
  'Sigue explicando, Muse',{b:4,m:-2},'Resumen en una frase, por favor',{m:3,b:-2}),
-C('muse','Muse duerme y murmura coordenadas: un portal a tu casa y otro a un reino de patos. ¿Las anotas?',
+C('muse','Dormido, Muse murmura coordenadas a casa y a un reino de patos. ¿Las anotas o lo dejas soñar?',
  'Anoto las coordenadas',{b:3,m:-2,flag:'coordenadas'},'Lo dejo dormir tranquilo',{e:3,b:-2}),
-C('muse','Muse quiere ser tu consejero oficial de cosas raras. Pide atún, siestas y cuidar su cadena. ¿Lo contratas?',
+C('muse','Muse pide puesto oficial. «Consejero de cosas raras. Cobro en respeto y pulido de cadena».',
  'Te contrato, Muse',{b:4,m:-3},'Ya eres familia, sin sueldo',{e:4,b:-2}),
-C('muse','Muse mira tu corona y admite: «Se te ve bien, odio decirlo». ¿Le agradeces o se la prestas?',
+C('muse','Muse mira la corona sin tocarla. «Se te ve bien. Odio decirlo». ¿Gracias o se la prestas un momento?',
  'Gracias, Muse',{e:3,b:2},'Te la presto un momento',{b:5,e:-3}),
-C('patito','El patito presume su otra línea temporal: «Ahí gobierno yo y cobro impuesto en atún». ¿Le preguntas cómo?',
+C('patito','El patito firma el aire con una pluma. «En mi línea cobro impuesto en migajas. Letra chiquita, eso sí».',
  'Cuéntame cómo gobiernas',{m:3,b:-2,flag:'patitoAliado'},'No presumas, patito',{e:-2,b:3,flag:'patitoRival'}),
-C('patito','El patito dejó una nota de advertencia: «No firmes contratos sin leer». ¿Le haces caso?',
- 'Haré caso: leeré todo',{m:3,flag:'notaPatito'},'Depende de lo que ofrezca',{m:6,b:-4},{misterio:true,peso:4}),
-C('patito','El patito propone intercambiar papeles un día: él gobierna y tú actúas como pato sabio. ¿Aceptas?',
+C('patito','El patito dejó una nota: «No firmes contratos sin leer». Junto a ella hay una bolsa de monedas con tu nombre.',
+ 'Leo la nota y dejo las monedas',{m:3,flag:'notaPatito'},'Tomo las monedas sin leer',{m:6,b:-4},{misterio:true,peso:4}),
+C('patito','El patito deja un contrato de un día. «Tú graznas sabio, yo gobierno. Sin devoluciones».',
  'Acepto intercambiar un día',{b:5,e:-3},'Ni de broma, patito',{e:2,b:-2}),
-C('patito','El patito sabe dónde está una Estrella de Luz, pero cobra contándole un secreto vergonzoso. ¿Pagas?',
+C('patito','Sabe dónde hay una Estrella de Luz. «Precio: un secreto vergonzoso. Firmado, tu doble».',
  'Le cuento un secreto',{frag:1,e:-3},'La busco sin su ayuda',{b:3,m:-2},{misterio:true,peso:4}),
-C('beerus','Beerus cazó algo que brilla como una Estrella de Luz y exige himno y atún. ¿Se lo pides para la corona?',
- 'Gracias, va a la corona',{e:2,frag:1},'Que guarde su trofeo',{e:4,b:-2}),
-C('beerus','A las 3 a.m. Beerus corre por palacio como si lo persiguieran. Nana duerme. ¿Lo sigues o duermes?',
+C('beerus','Beerus cazó algo que brilla como Estrella de Luz. «Himno, atún y es de la corona». ¿Pagas su ceremonia?',
+ 'Gracias, va a la corona',{e:2,m:-3,frag:1},'Que guarde su trofeo',{e:4,b:-2}),
+C('beerus','3 a.m.: Beerus corre por palacio; Nana ni abre un ojo. ¿Lo sigues o duermes?',
  'Lo sigo por si pasa algo',{c:3,e:-3},'Duermo: es su ritual',{e:4,c:-2}),
-C('nana','Nana ronronea en el trono y la corona vibra con ella: parece estar cargándose. ¿Escuchas o ronroneas?',
+C('nana','Nana ronronea en el trono y la corona vibra con ella. ¿Escuchas para cargarla o ronroneas también?',
  'Escucho para cargar la corona',{b:2,corona:1},'Ronroneo con Nana',{e:4,b:-2}),
-C('nana','Nana duerme sobre los decretos que debes firmar. ¿Esperas a que despierte o la mueves con cuidado?',
+C('nana','Nana duerme sobre los decretos por firmar. ¿Esperas a que despierte o la mueves despacito?',
  'Espero a que despierte',{e:4,m:-3},'La muevo despacito',{m:3,e:-4}),
-C('beerus-rey','El rey felino vecino exige tributo en atún y siesta eterna; si no, amenaza invadir con sus gatos. ¿Pagas?',
+C('beerus-rey','El Rey Beerus marca la frontera con la cola. «Tributo en atún; a cambio, una Estrella y no invado». ¿Pagas?',
  'Pago el tributo felino',{m:-4,e:2,frag:1},'Negocio para no pagar',{m:3,e:-2}),
-C('beerus-rey','Te ofrece su ejército de gatos para defender Luz Eterna. A cambio quiere la torre más alta del palacio.',
+C('beerus-rey','Ofrece su ejército felino contra la grieta. «La torre más alta será mi mirador. Y mi siesta».',
  'Acepto: ejército por la torre',{c:7,m:-5,flag:'ejercitoBeerus'},'Rechazo: la torre no se toca',{e:2,c:-3}),
-C('nana-princesa','La princesa felina vecina declara fiesta con atún y cero baños, y te invita. ¿Vas o mandas felicitación?',
+C('nana-princesa','La Princesa Nana declara fiesta con atún y cero baños. «Estás invitado. Trae corona, no toalla».',
  'Voy a celebrar con Nana',{e:4,m:-3},'Mando felicitación oficial',{m:2,e:-2}),
-C('nana-princesa','La princesa felina quiere nombrarte caballero si juras proteger su siesta ante todo. ¿Juras?',
+C('nana-princesa','Nana quiere nombrarte caballero. «Jura proteger mi siesta ante todo». ¿Juras?',
  'Juro proteger su siesta',{e:3,b:2},'Pido sueldo en Estrellas',{m:5,e:-2}),
-C('sirena','La sirena y su prima desafinada cantan juntas y las Estrellas vibran. ¿Cantas con ellas o te tapas?',
+C('sirena','La guardiana de la Marea afina el agua con una nota. «Canta conmigo y las Estrellas escuchan».',
  'Canto con las sirenas',{e:3,b:2,flag:'cantoAprendido'},'Me tapo los oídos',{b:2,e:-2}),
-C('sirena','Te enseño la nota que abre portales si me das un recuerdo bonito de tu casa. ¿Aceptas el trato?',
+C('sirena','La sirena guarda una nota que abre portales. «Un recuerdo bonito de tu casa y es tuya».',
  'Acepto: recuerdo por la nota',{b:5,e:-4,corona:1,flag:'notaSirena'},'No vendo mis recuerdos',{e:3,b:-2}),
-C('sirena','Guardo una Estrella en esta concha. Antes de pedirla, escucha mi historia. ¿Escuchas o la exiges ya?',
+C('sirena','Una concha late con una Estrella dentro. La sirena: «Escucha mi historia antes de pedirla».',
  'Escucho su historia primero',{e:2,frag:1,m:-2},'Exijo la Estrella ahora',{m:2,e:-4,frag:1,f:'marea',fv:-1}),
-C('aldeano','Doña Lumen trae sopa y pregunta si bajarás el impuesto a las velas que paga el pueblo. ¿Qué decides?',
+C('aldeano','Doña Lumen deja la sopa y señala la plaza. «El impuesto a las velas aprieta a la gente. ¿Lo bajas?»',
  'Acepto sopa y bajo impuesto',{e:5,m:-4,f:'aldeanos',flag:'recetaSopa'},'Acepto sopa, impuesto igual',{e:2,m:3,f:'aldeanos',fv:-1}),
-C('aldeano','Los aldeanos piden reparar el puente de nubes; si no, el mercado se irá flotando y las gallinas nadarán.',
+C('aldeano','El puente de nubes cruje sobre el mercado. Doña Lumen: «Si cae, las gallinas aprenden a nadar».',
  'Reparo el puente de nubes',{e:4,m:-5,f:'aldeanos',flag:'puenteReparado'},'No gasto: que naden',{m:4,e:-4,f:'aldeanos',fv:-1,flag:'gallinasLibres'}),
-C('aldeano','Doña Lumen organiza una fiesta para animar al pueblo, pero faltan faroles. ¿Pagas los faroles?',
+C('aldeano','Doña Lumen prepara fiesta en la plaza, pero faltan faroles. «La gente viene si hay luz». ¿Pagas?',
  'Pago faroles para la fiesta',{e:5,m:-4,b:2,f:'aldeanos'},'Fiesta sin faroles, sin gasto',{e:2,m:2}),
-C('aldeano','Un aldeano avisa que su cabra vio el futuro: viene una grieta grande. ¿Escuchas la advertencia?',
+C('aldeano','Doña Lumen trae una cabra que vio una grieta en su balde. «Yo le creo a la cabra». ¿Escuchas?',
  'Escucho la advertencia',{b:4,m:-2},'No creo en la cabra',{e:2,b:-3}),
-C('aldeano','Los aldeanos piden una escuela de magia; una sirena enseñaría cobrando aplausos. ¿La apruebas?',
+C('aldeano','Doña Lumen señala a los niños de la plaza. «Quieren escuela de magia; la Marea cobra en aplausos». ¿La apruebas?',
  'Apruebo la escuela de magia',{b:5,m:-4,e:2,f:'aldeanos'},'Ahora no: hay prioridades',{m:4,b:-3,f:'aldeanos',fv:-1}),
-C('guardia','La jefa de la guardia pide más guardias porque de la grieta salen criaturas hambrientas. ¿Refuerzas?',
+C('guardia','Vega mira la grieta. «Muralla débil. Refuerzos hoy». ¿Pagas?',
  'Refuerzo guardia y muralla',{c:5,m:-5,f:'guardia'},'No gasto: la muralla aguanta',{m:4,c:-4,f:'guardia',fv:-1}),
-C('guardia','La guardia atrapó a un gato espía del reino vecino. Beerus jura no conocerlo. ¿Lo interrogas o lo sueltas?',
- 'Lo interrogo con atún',{c:3,m:-2,flag:'espiaGato'},'Libero al gato espía',{e:3,c:-3}),
-C('guardia','La jefa de la guardia propone entrenar al pueblo para defenderse de la grieta. ¿Apruebas el entrenamiento?',
+C('guardia','Atrapó a un gato espía; Beerus finge no conocerlo. Vega: «Interrogo o suelto».',
+ 'Interrogarlo sin soltarlo',{c:3,m:-2,flag:'espiaGato'},'Libero al gato espía',{e:3,c:-3}),
+C('guardia','Vega observa al pueblo en la plaza. «Pueden defenderse. Entrenamiento al amanecer». ¿Lo apruebas?',
  'Apruebo entrenar al pueblo',{c:4,e:-3,f:'guardia'},'No: cada quien a lo suyo',{e:3,c:-3,f:'guardia',fv:-1}),
-C('guardia','La guardia encontró una Estrella de Luz usada como pisapapeles por 200 años. ¿La llevas a la corona?',
- 'Sí, a la corona rápido',{frag:1,c:-2},'Que siga de pisapapeles',{c:2,b:-2}),
-C('mercader','Vendo Estrellas, portales y un mapa que se dibuja solo. ¿Compras el mapa o solo miras?',
+C('guardia','La guardia halló una Estrella de pisapapeles desde hace 200 años. Vega: «Archivo o corona».',
+ 'La llevo a la corona',{frag:1,c:-2,m:-4},'La dejo protegiendo el archivo',{c:2,b:-2,m:2}),
+C('mercader','El mercader abre un mapa que se dibuja solo. «Estrellas, portales y cero preguntas incómodas».',
  'Compro el mapa mágico',{m:-4,b:4,flag:'mapaMercader'},'Solo miro, no compro',{m:2,b:-2}),
-C('mercader','El mercader promete duplicar tu tesoro con una inversión dimensional sospechosa. ¿Lees el contrato o firmas?',
- 'Leo la letra chiquita',{m:4},'Firmo sin leer',{m:8,e:-5,b:-4,flag:'tratoMercader'}),
-C('mercader','El mercader vende recuerdos en frascos; uno dice «casa» con tu letra. ¿Lo compras o es una trampa?',
+C('mercader','Promete duplicar el tesoro entre dimensiones. «Firma rápido, la oferta se evapora».',
+ 'Leo todo el contrato',{m:4},'Firmo sin leer',{m:8,e:-5,b:-4,flag:'tratoMercader'}),
+C('mercader','Vende recuerdos en frascos; uno dice «casa» con tu letra. «Ese no tiene descuento». ¿Lo compras?',
  'Compro el frasco de casa',{m:-3,e:4,b:2,flag:'recuerdoCasa'},'No compro: es trampa',{b:3,e:-2}),
-C('mercader','El mercader pide abrir una tienda en palacio y pagaría renta en monedas y secretos. ¿Lo permites?',
+C('mercader','Quiere tienda en palacio y pagaría renta en monedas y secretos. «Buen punto, majestad». ¿Lo permites?',
  'Permito su tienda en palacio',{m:5,e:-3},'No: palacio no es mercado',{e:3,m:-3}),
-C('gremio','El Gremio de inventores pide fondos para fabricar escudos de luz contra la grieta. ¿Les das el dinero?',
+C('gremio','El Gremio pide fondos para escudos de luz. «Sin escudos, la grieta entra gratis». ¿Pagas?',
  'Doy fondos para escudos',{c:5,m:-5,f:'gremios'},'Que usen lo que ya tienen',{m:4,c:-3,f:'gremios',fv:-1}),
-C('gremio','El Gremio inventó una máquina de pan mágico que canta, y todo el pueblo quiere una. ¿La repartes?',
+C('gremio','Inventaron pan mágico que canta y la plaza ya hizo fila. ¿Lo repartes a todo el pueblo?',
  'Pan cantor para todos',{e:4,b:3,m:-4,f:'gremios'},'No: pan normal, por favor',{m:3,b:-2}),
-C('gremio','El Gremio encontró una Estrella de Luz en su fragua. ¿La llevas a la corona o la dejas trabajando ahí?',
+C('gremio','Una Estrella de Luz cayó en su fragua y sigue trabajando. ¿La llevas a la corona o la dejas ahí?',
  'La llevo a la corona',{frag:1,m:-2},'Que se quede en la fragua',{c:3,b:-2}),
-C('gremio','El Gremio quiere construir un faro dimensional para viajeros perdidos, pero cuesta mucho. ¿Lo pagas?',
+C('gremio','El Gremio quiere una baliza dimensional para viajeros perdidos. Cuesta mucho. ¿La pagas?',
  'Pago el faro dimensional',{b:5,m:-6,e:2,f:'gremios'},'No pago: que usen brújulas',{m:5,b:-3,f:'gremios',fv:-1}),
-C('grieta','Una criatura de la grieta comió tres ollas y ahora ronronea tranquila. ¿La adoptas como mascota o la sacas?',
+C('grieta','Una criatura de la grieta comió tres ollas y ahora ronronea. ¿La adoptas o la sacas con cuidado?',
  'La adopto como mascota',{e:3,c:-3,flag:'mascotaGrieta'},'La saco con cuidado',{c:3,e:-2}),
-C('grieta','La criatura de la grieta te trae una llave brillante que no abre nada conocido. ¿La guardas?',
+C('grieta','La criatura te trae una llave brillante que no abre nada conocido. ¿La guardas?',
  'Guardo la llave misteriosa',{b:4,m:-2,flag:'llaveGrieta'},'No acepto la llave',{e:2,b:-2},{misterio:true,peso:4}),
-C('grieta','Se abrió una grieta sobre el mercado y llueven paraguas de otro reino. ¿Los repartes gratis o cierras la grieta?',
+C('grieta','Se abrió una grieta sobre el mercado y llueven paraguas de otro reino. ¿Repartes o cierras la grieta?',
  'Reparto paraguas gratis',{e:4,b:2},'Cierro la grieta ahora',{b:-3,c:3,e:-2}),
-C('muse','Muse y el patito discuten quién es el original, y Beerus vende entradas. ¿Declaras empate o vendes palomitas?',
+C('muse','Muse y el patito discuten quién es el original. El patito: «Consta en mi contrato». Beerus vende entradas.',
  'Declaro empate entre ambos',{e:3,b:-2},'Vendo palomitas al público',{m:4,e:-2}),
-C('companero','{COMP} encontró una foto de su casa y pregunta: «Cuando esto acabe, ¿volvemos o nos quedamos gobernando?»',
+C('companero','{COMP} mira la foto de casa. «Cuando acabe… ¿volvemos o nos quedamos? Y no vale decir “luego vemos”».',
  'Volveremos a casa',{e:4,b:-2,flag:'deseoCasa'},'Nos quedamos gobernando',{b:4,e:-2,flag:'deseoQuedarse'})
 ];
 
@@ -785,47 +861,70 @@ C('companero','{COMP} encontró una foto de su casa y pregunta: «Cuando esto ac
 const ACTOS=[[1,'Acto I · Reyes de golpe','Conoce el reino y junta tu primera Estrella de Luz'],
  [4,'Acto II · El reino en caos','Repara Luz Eterna: pueblo, puente y muralla'],
  [7,'Acto III · La Marea y la grieta','Canta con la Marea y sella la grieta'],
- [10,'Acto IV · Los tratos del patito','Descubre qué quiere el patito en realidad'],
+ [10,'Acto IV · La letra chiquita','Lee bien antes de firmar cualquier trato'],
  [12,'Acto final · El juicio de la corona','Decide el destino de la corona']];
 function actoDe(d){let a=ACTOS[0][1];ACTOS.forEach(([desde,n])=>{if(d>=desde)a=n});return a}
 function objetivoActo(d){let o=ACTOS[0][2];ACTOS.forEach(([desde,n,obj])=>{if(d>=desde)o=obj});return o}
 function H(id,dia,p,t,lt,lf,rt,rf){const c=C(p,t,lt,lf,rt,rf);c.id=id;c.dia=dia;c.historia=true;return c}
 const HISTORIA=[
-H('h1',1,'patito','La corona los eligió como reyes. Tienen 12 días para salvar Luz Eterna del caos. ¿Aceptan gobernar?',
+H('h1',1,'patito','Un patito negro ya los esperaba junto al trono, como si supiera sus nombres. «La corona los eligió. Tienen 12 días para salvar Luz Eterna». ¿Aceptan gobernar?',
  'A fortalecer Luz Eterna',{e:2,b:2,flag:'promesa'},'Primero quiero explicaciones',{m:2,b:2,flag:'curioso'}),
-H('h2',2,'companero','{COMP} te pregunta: «Muse nos ignoró y la corona te eligió a ti. ¿Por qué nosotros?»',
+H('h2',2,'companero','{COMP} mira la corona y luego a Muse. «Nos ignoró y aun así nos eligió a nosotros. ¿Por qué?»',
  'No sé, pero lo hacemos juntos',{e:4,m:-2,flag:'confianzaComp'},'La corona vio algo en nosotros',{b:4,e:-2}),
-H('h3',3,'aldeano','El puente está roto y los faroles apagados. Doña Lumen pregunta: «¿Se quedarán a ayudarnos?»',
+H('h3',3,'aldeano','Puente roto, faroles apagados y un retrato tapado de la Primera Reina. Doña Lumen: «¿Se quedarán a ayudarnos?»',
  'Sí, nos quedamos a ayudar',{e:4,m:-2,f:'aldeanos',flag:'promesaPueblo'},'Primero pondré orden',{c:3,e:-2}),
-H('h4',4,'beerus-rey','Te ofrezco atún eterno a cambio de una Estrella de Luz. Muse solo era el mensajero de la corona, no su rey.',
+H('h4',4,'beerus-rey','El Rey Beerus ofrece una Estrella de Luz y mira tu corona. «Atún eterno a cambio. Y Muse nunca fue rey».',
  'Acepto el trato',{frag:1,m:-4,e:2,flag:'tratoBeerus'},'No negocio: explícame lo de Muse',{e:2,b:3,flag:'pistaCorona'}),
-H('h5',5,'gremio','Podemos reconstruir Luz Eterna en 12 días, pero costará tesoro. Antes nadie se escuchaba; ¿cómo gobernarán?',
+H('h5',5,'gremio','El Gremio puede reconstruir el reino en 12 días. «Alba gobernó sola y nadie volvió a escucharse. ¿Ustedes cómo gobernarán?»',
  'Reconstruir escuchando a todos',{e:3,c:3,m:-6,f:'gremios',flag:'escucharTodos'},'Reconstruir con mano firme',{c:5,e:-4,f:'gremios',fv:-1}),
-H('h6',6,'guardia','La grieta entre dimensiones crece y amenaza el reino. Te pido reforzar la muralla de luz ahora.',
+H('h5b',5,'muse','Muse flota junto a la corona sin tocarla. «No me dolió que te eligiera. Bueno… un poquito sí».',
+ 'Puedes decirlo, Muse',{e:4,b:2,flag:'museVulnerable'},'Te necesito de consejero',{b:4,e:-2,flag:'museVulnerable'}),
+H('h6',6,'guardia','La grieta crece sobre la muralla. Vega: «Refuerzo hoy. Sin discursos». ¿Pagas?',
  'Refuerzo guardia y muralla ahora',{c:5,m:-5,f:'guardia',flag:'muralla'},'Confío en la corona, no gasto',{b:4,c:-4}),
-H('h7',7,'sirena','Guardamos dos Estrellas de Luz. Te las doy si cantas con nosotras o me entregas un recuerdo de tu casa.',
+H('h6b',6,'companero','Tras reforzar la muralla, {COMP} se sienta en el suelo contigo. «Cinco minutos sin ser reyes, ¿va?»',
+ 'Va, cinco minutos',{e:5,b:-2},'Trae la escoba, por si acaso',{c:3,e:2}),
+H('h7',7,'sirena','La guardiana de la Marea guarda dos Estrellas de Luz. «Canten con nosotras o entrégame un recuerdo de casa».',
  'Canto con las sirenas',{e:2,b:-2,frag:2,f:'marea',flag:'cantoSirenas'},'Entrego un recuerdo de casa',{e:-5,b:2,frag:2,flag:'recuerdoSirenas'}),
-H('h8',8,'grieta','Una criatura gigante sale de la grieta y amenaza el reino. {COMP} ya agarró una escoba para pelear.',
- 'Sello la grieta con magia',{b:-5,c:4},'La enfrento a escobazos',{c:-4,e:3,frag:1}),
-H('h9',9,'muse','Te dejo una semilla luminosa. Crecerá si gobiernas bien y aprendes a pedir ayuda. ¿Cómo la plantas?',
+H('h8',8,'grieta','{COMP} ya agarró la escoba de la cocina. La criatura gigante sale de la grieta y duda al verla.',
+ 'Sello la grieta con magia',{b:-5,c:4,frag:1},'La enfrento a escobazos',{c:-4,e:5}),
+H('h9',9,'muse','Muse deja una semilla luminosa y flota de espaldas. «Crecerá si gobiernan bien… y si aprenden a pedir ayuda». ¿Cómo la plantas?',
  'La planto con cariño',{e:4,b:2,flag:'semillaCorazon'},'La planto con magia',{b:5,e:-2,flag:'semillaBrillo'}),
-H('h10',10,'patito','El patito te ofrece Estrellas y un trono seguro si firmas su contrato. Muse te advierte: «No confíes».',
+H('h10',10,'patito','El patito pone un contrato sobre el trono. «Estrellas y trono seguro. Solo firma». Muse: «No confíes».',
  'Rechazo el contrato',{b:4,e:2,flag:'rechazoPatito'},'Firmo el contrato',{frag:3,m:5,e:-6,b:-5,flag:'tratoPatito'}),
-H('h11',11,'companero','Es la última noche antes del juicio de la corona. {COMP} pregunta: «¿Hicimos un buen reinado?»',
+H('h11',11,'companero','Última noche antes del juicio. {COMP}: «¿Hicimos un buen reinado o solo sobrevivimos bonito?»',
  'Sí, el mejor, contigo',{e:5,b:-2,flag:'confianzaComp'},'Aún falta: a prepararnos',{c:3,e:-2}),
-H('h12a',12,'muse','Último día. Muse revela: «La corona buscaba dos corazones que gobernaran juntos. ¿En quién confías?»',
+H('h12a',12,'muse','Muse por fin lo dice sin bromear. «La corona buscaba dos corazones que gobernaran juntos. ¿En quién confías?»',
  'Confío en Muse, mi consejero',{b:3,e:2,flag:'confianzaMuse'},'Confío en todo Luz Eterna',{e:4,m:-2,flag:'confianzaReino'}),
-H('h12b',12,'protagonista','La corona flota ante ti para el juicio final. {COMP} te toma la mano: ¿se quedan gobernando o la devuelves?',
- 'Nos quedamos gobernando',{e:2,b:2,flag:'juicioQueda'},'Devuelvo la corona',{b:4,e:2,flag:'juicioEntrega'})
+H('h12b',12,'protagonista','La corona flota ante ti para el juicio final. {COMP} te toma la mano. ¿Se quedan gobernando o la entregan?',
+ 'Nos quedamos gobernando',{e:2,b:2,flag:'juicioQueda'},'Entrego la corona al reino',{b:4,e:2,flag:'juicioEntrega'})
 ];
 const ALT={
- h7:[{flag:'cantoAprendido',t:'Nuestro coro guarda dos Estrellas de Luz. Canta con nosotras y te las entregamos para salvar el reino.'}],
- h10:[{flag:'verdadPatito',t:'Si firmas mi contrato, yo cargo solo con el peso de gobernar. Si no, tendrán que gobernar de a dos.'}],
- h11:[{flag:'tratoPatito',t:'Es la última noche. {COMP} vio el contrato del patito y pregunta: «¿Seguro de lo que firmaste?»'},
-      {flag:'semillaCorazon',t:'La semilla de Muse floreció sobre el palacio. {COMP} dice: «Mira lo que logramos gobernando de a dos».'}],
- h12a:[{flag:'patitoAliado',t:'Llegaron al juicio final porque gobernaron de a dos. Muse pregunta: «¿En quién confías?»'},
-       {flag:'museConfia',t:'Último día. Muse admite: «Aprendí a pedir ayuda». Ahora la corona pregunta en quién confías.'}],
- h12b:[{flag:'tratoPatito',t:'La corona flota, el contrato del patito reclama el trono y {COMP} se interpone. ¿Devuelves la corona?'}]
+ h7:[{flag:'cantoAprendido',t:'El coro de la Marea guarda dos Estrellas de Luz. «Ya conoces la nota. Canta y son tuyas».'}],
+ h9:[{flag:'pistaCorona',t:'Muse deja la semilla y evita mirarte. «Ya sabes que solo la cargaba. No me lo recuerdes flotando». ¿Cómo la plantas?'},
+     {flag:'museVulnerable',t:'Muse trae la semilla y por fin pide sin bromear. «¿Me ayudas a plantarla? No sé pedirlo mejor».'}],
+ h10:[{flag:'verdadPatito',t:'El patito baja el contrato. «Si firmas, yo cargo solo con gobernar. Si no, lo hacen de a dos».'},
+      {flag:'patitoTriste',t:'El patito trae el contrato, pero le tiembla la pluma. «Firma y yo cargo solo. Es lo que sé hacer».'}],
+ h11:[{flag:'tratoPatito',t:'Última noche. {COMP} vio el contrato. «¿Seguro de lo que firmaste? Porque yo no».'},
+      {flag:'leccionAlba',t:'{COMP}: «Alba gobernó sola. Nosotros no. ¿Hicimos un buen reinado?»'},
+      {flag:'semillaCorazon',t:'La semilla de Muse floreció sobre el palacio. {COMP}: «Mira lo que logramos de a dos».'}],
+ h12a:[{flag:'verdadMuse',t:'Muse ya sabe la verdad y aun así se queda. «No era mi corona. Ustedes sí son mi reino». ¿En quién confías?'},
+       {flag:'patitoAliado',t:'Llegaron al juicio gobernando de a dos. Muse: «La corona ya eligió. Ahora elige tú: ¿en quién confías?»'},
+       {flag:'museConfia',t:'Muse respira hondo. «Aprendí a pedir ayuda». La corona espera: ¿en quién confías?'}],
+ h12b:[{flag:'tratoPatito',t:'La corona flota y el contrato reclama el trono. {COMP} se interpone. «No firmamos para perderte».',
+        l:{t:'Rompo el contrato y gobernamos',f:{e:2,b:2,flag:'juicioQueda'}},
+        r:{t:'Entrego la corona al patito',f:{b:4,e:2,flag:'juicioEntrega'}}},
+       {flag:'rechazoPatito',t:'El patito mira el contrato rechazado y se hace a un lado. «De a dos, entonces. No lo arruinen».'}],
+ 'crisis-pueblo':[{flag:'escucharTodos',t:'La plaza recuerda que prometiste escuchar a todos. Doña Lumen: «Pues escucha, majestad».'}],
+ 'crisis-magia':[{flag:'notaOndina',t:'Ondina respira y suelta su nota verdadera, bajito. Las farolas responden. ¿Cantas con ella?'}],
+ 'cad-canto':[{flag:'notaOndina',t:'Ondina escucha tu concha y su nota verdadera despierta la Estrella. ¿La abres cantando?'}],
+ 'ondina-1':[{flag:'cantoSirenas',t:'Ondina te reconoce del coro de la Marea. «¡Tú cantas con nosotras! Ahora escucha mi nota».'}],
+ 'bigotes-1':[{flag:'tratoBeerus',t:'Bigotes: «Beerus ya cobró una Estrella en atún eterno. Ahora viene por intereses de siesta». ¿Negocias?'}],
+ 'cad-deuda-beerus':[{flag:'tratoBeerus',t:'Nana negoció ese trato con Beerus: pagas con siestas y él perdona intereses. ¿Aceptas o atún premium?'}],
+ 'alba-1':[{flag:'cartasAlba',t:'Alba ve sus cartas en tus manos. «Las escribí. No me atreví a mandarlas. No repitan mi error».'},
+           {flag:'historiaAlba',t:'Faro ya te contó cómo se apagó el reino. Alba: «Entonces sabes por qué no deben gobernar solos».'}],
+ 'faro-3':[{flag:'lineaCorona',t:'La línea de Runa sigue brillando hasta tu sala. Faro: «La corona nunca perdió esa dirección». ¿Extrañas volver?'}],
+ 'cad-casa':[{flag:'campanaCasa',t:'{COMP} toca la campana de Bruna y suena a cocina de casa. «Solo miramos la puerta, ¿va?»'},
+             {flag:'recuerdoSirenas',t:'{COMP} huele la puerta de casa y se le escapa una risa. «Ese recuerdo lo diste a la Marea. Todavía vuelve».'}]
 };
 
 /* ============ tutorial / prólogo: explica historia, cómo jugar y estadísticas ============ */
@@ -839,17 +938,15 @@ function generarPrologo(yo){
   {p:'muse',t:'Salió <b>Muse</b>, Mew con corona y cadena. Los vio… y los <b>ignoró</b>.'},
   {p:yo==='x'?'x-rey':'y-reina',t:'La <b>corona</b> voló sola a tu cabeza, <b>'+yo.toUpperCase()+'</b>. Muse no entendía nada.'},
   {p:'casa',t:'El portal <b>absorbió a los tres</b>. Adiós, casa.'},
-  {p:'fondo',t:'Cayeron en <b>Luz Eterna</b>: son <b>reyes</b> de un mundo en caos.'},
+  {p:'fondo',t:'Cayeron en <b>Luz Eterna</b>: reyes de un mundo en caos desde que su Primera Reina gobernó sola.'},
   {p:'patito',t:'Patito: «La corona los eligió. <b>12 días</b> para salvar Luz Eterna».'},
   {p:comp==='X'?'x':'y',t:'<b>Desliza</b> la carta ← o → para decidir. '+comp+' y Muse te acompañan.'},
   {p:'beerus',t:'Cuida 4 cosas:<span class="listaStats"><span>👥 <b>Pueblo</b>: ni odio ni adoración total.</span><span>🪙 <b>Tesoro</b>: ni vacío ni rebosante.</span></span>'},
   {p:'nana',t:'<span class="listaStats"><span>🛡️ <b>Defensa</b>: ni débil ni golpe de estado.</span><span>✨ <b>Magia</b>: ni apagada ni descontrolada.</span></span>'},
   {p:'patito',t:'Si algo llega a <b>0 o 100</b>, caes y <b>el otro toma la corona</b>. Hay <b>dos sucesiones</b>.'},
   {p:'muse',t:'Al arrastrar: <b>punto chico</b> = cambio chico, <b>grande</b> = grande. La dirección se deduce.'},
-  {p:'beerus',t:'<b>Consejo</b> y <b>Ojo de la grieta</b> sí revelan ▲/▼ exacto.'},
   {p:'beerus',t:'Junta <b>Estrellas de Luz</b>. Con carga de corona puedes <b>rebobinar</b>.'},
-  {p:'nana',t:'Lo demás llega de uno en uno: <b>presagio</b>, <b>protecciones</b>, minijuegos.'},
-  {p:'patito',t:'Con <b>caos</b> alto, los puntitos se ocultan o mienten. El consejo no.'}
+  {p:'nana',t:'Lo demás llega <b>de uno en uno</b> y se explica al llegar.'}
  ];
  return PROLOGO;
 }
@@ -863,15 +960,15 @@ const FINALES={
  c0:{p:'grieta',t:'La muralla cayó',d:'La Defensa llegó a cero y la grieta entró como Pedro por su casa. Las criaturas ocuparon el palacio, la cocina y tu silla favorita. {COMP} te sacó por la ventana, como en los viejos tiempos.'},
  c100:{p:'guardia',t:'Golpe de estado',d:'La Defensa se volvió tan fuerte que la guardia decidió gobernar sola. La Capitana Vega te jubila con honores, una medalla y una casita lejos del palacio. «Por su seguridad, majestad».'},
  b0:{p:'fondo',t:'Luz apagada',d:'La Magia llegó a cero y Luz Eterna se apagó como vela en cumpleaños triste. Sin luz no hay reino: solo un trono bonito en la oscuridad y gatos con linterna.'},
- b100:{p:'grieta',t:'Descontrol dimensional',d:'La Magia llegó al máximo y la cuarta dimensión se abrió de par en par sobre el palacio. Portales en la cocina, en el baño y en tu sopa. Muse: «Esto ya no es mi departamento».'},
+ b100:{p:'grieta',t:'Descontrol dimensional',d:'La Magia llegó al máximo y la cuarta dimensión se abrió de par en par sobre el palacio. Portales en la cocina, en el baño y sobre el trono. Muse: «Esto ya no es mi departamento».'},
  'juicio-legendarios':{p:'fondo',t:'Reyes legendarios',d:'La corona se quedó contigo y Luz Eterna volvió a brillar como en sus mejores siglos. X e Y, los reyes que llegaron de una sala cualquiera, entraron a las canciones del reino. Beerus cobra impuesto en atún, pero poquito.'},
  'juicio-corona-muse':{p:'muse',t:'La corona vuelve a Muse',d:'Devolviste la corona a su dueño sorprendido. Muse la mira, te mira, y por fin entiende: «La corona no me dejó. Me estaba enseñando a compartir». Luz Eterna queda en buenas manos y ustedes, de visita cuando quieran.'},
  'juicio-gatos':{p:'beerus-rey',t:'La corona de los gatos',d:'Entregaste la corona a quienes nunca fallaron. El Rey Beerus y la Princesa Nana gobiernan Luz Eterna con siestas obligatorias y atún para todos. Ustedes, consejeros eternos con sillón propio.'},
  'juicio-casa':{p:'casa',t:'De vuelta a casa',d:'La corona se quedó en Luz Eterna, fuerte y en paz, y el portal los dejó de vuelta en su sala, como si nada. Solo que ahora, a veces, la tele muestra el reino… y Beerus saluda desde el trono.'},
- 'juicio-patito':{p:'patito',t:'El patito se queda el trono',d:'El contrato se cobró: el Muse patito negro se sentó en el trono, se puso la corona de lado y decretó impuesto en migajas. «En mi línea también firmaron», dice. «Nunca aprenden».'},
+ 'juicio-patito':{p:'patito',t:'El patito se queda el trono',d:'El contrato se cobró: el patito se sentó en el trono, se puso la corona de lado y decretó impuesto en migajas. «En mi línea también firmaron», dice. «Nunca aprenden».'},
  'juicio-luz-apagada':{p:'fondo',t:'Corona sin luz',d:'Te quedaste una corona que el reino aún no podía sostener: Luz Eterna sigue a media luz, entre dos cielos. El patito visita a veces: «En mi línea pasó igual. Seguimos cuidándola».'},
  'juicio-pueblo':{p:'aldeano',t:'La corona del pueblo',d:'Entregaste la corona a Luz Eterna y el pueblo la guardó en la plaza, donde cualquiera puede verla y nadie puede robársela. Doña Lumen le pone flores cada mañana. El reino, por fin, es de su gente.'},
- 'juicio-marea':{p:'sirena',t:'La corona de la Marea',d:'La Corte de la Marea se llevó la corona cantando y el mar dimensional amaneció en calma por primera vez en siglos. Las sirenas desafinan de alegría. La prima también, con orgullo.'}
+ 'juicio-marea':{p:'sirena',t:'La corona de la Marea',d:'La Corte de la Marea se llevó la corona cantando y el mar dimensional amaneció en calma por primera vez en siglos. Las sirenas cantan de alegría y la Marea amanece en calma.'}
 };
 
 /* ============ estado y guardado ============ */
@@ -920,6 +1017,10 @@ function nombreYo(){return protagonista().toUpperCase()}
 function nombreComp(){return companero().toUpperCase()}
 function resolverCarta(c){
  if(!c)return c;
+ if(c.id&&typeof ALT!=='undefined'&&ALT[c.id]&&typeof S!=='undefined'&&S&&S.flags){
+  const alt=ALT[c.id].find(a=>S.flags[a.flag]);
+  if(alt)c={...c,t:alt.t,l:alt.l||c.l,r:alt.r||c.r};
+ }
  const yo=protagonista(),comp=companero();
  let p=c.p,nombre=null;
  if(p==='companero'){p=comp;nombre=nombreComp()+' · tu '+(comp==='x'?'compañero':'compañera')}
@@ -944,8 +1045,8 @@ function cartaPresagio(){
  const stat=STATS.find(([k])=>k===pr.stat)[1];
  return {id:'presagio',p:pr.p,presagio:pr.id,historia:false,
   nombre:'Presagio · señal para tu reinado',
-  t:'🔮 «'+pr.n+'»: tu '+stat+' subirá más fácil si aceptas. Meta opcional: '+pr.objetivo.replace('Mantén tu ','mantener ').toLowerCase()+'.',
-  l:{t:'Rechazo el presagio',f:{b:-2,e:2}},r:{t:'Acepto el presagio',f:{b:2,corona:1}}};
+  t:'🔮 «'+pr.n+'»: si aceptas, tu '+stat+' subirá más fácil. Meta opcional: '+pr.objetivo.replace('Mantén tu ','mantener ').toLowerCase()+'.',
+  l:{t:'Rechazo el presagio',f:{b:-2,e:2}},r:{t:'Acepto el presagio',f:{b:2,m:-3,corona:1}}};
 }
 function cartaAnuncio(tipo){
  const def=MINIJUEGOS[tipo];
@@ -959,28 +1060,28 @@ function cartaAnuncio(tipo){
 function cartaLegado(){
  const leg=(S&&S.legadoPendiente)||{de:'X',causa:'cayó su reinado',restan:0};
  return {id:'legado',p:leg.de==='X'?'x':'y',nombre:leg.de+' · tu '+(leg.de==='X'?'compañero':'compañera')+' que cayó',legado:true,historia:true,
-  t:leg.de+' cayó porque '+leg.causa.charAt(0).toLowerCase()+leg.causa.slice(1)+' Ahora la corona pasa a ti, '+nombreYo()+', y sigues el reinado. '+(leg.restan>0?'Queda una sucesión más.':'Es la última sucesión: si caes, termina la historia.'),
+  t:leg.de+' cayó: '+leg.causa+' La corona pasa a ti, '+nombreYo()+'. «Sigue tú. Yo te cuido desde aquí». '+(leg.restan>0?'Queda una sucesión más.':'Es la última sucesión: si caes, termina la historia.'),
   l:{t:'Tomo la corona por '+leg.de,f:{e:3,b:-2}},r:{t:'Acepto: la corona eligió',f:{b:3,e:-2}}};
 }
 function cartaEncargo(quien){
  const esB=quien==='beerus';
  return {id:'encargo-'+quien,p:quien,encargo:quien,peso:4,
   nombre:esB?'Beerus · tu gato, pide un encargo':'Nana · tu gata, pide un encargo',
-  t:esB?'Beerus quiere patrullar los tejados de Luz Eterna y volverá en unas cartas. Te cobra 8 de Tesoro. ¿Lo mandas?'
-       :'Nana quiere revisar la grieta con su cascabel y volverá en unas cartas. Te cobra 8 de Tesoro. ¿La mandas?',
+  t:esB?'Beerus quiere patrullar los tejados y volverá en unas cartas. Cobra 8 de Tesoro. ¿Lo mandas?'
+       :'Nana quiere revisar la grieta con su cascabel y volverá en unas cartas. Cobra 8 de Tesoro. ¿La mandas?',
   l:{t:'No: quédate en palacio',f:{e:2,b:-2}},r:{t:'Sí: ve, te pago 8',f:{m:-8,e:2}}};
 }
 function cartaRegreso(quien){
  const pend=(S&&S.encargoRegreso)||{};const exito=pend.exito!==false;const esB=quien==='beerus';
  if(exito)return {id:'regreso-'+quien,p:quien,regreso:quien,
   nombre:esB?'Beerus · tu gato, volvió del encargo':'Nana · tu gata, volvió del encargo',
-  t:esB?'Beerus cumplió el encargo: tejados limpios, un ladrón de Estrellas asustado y botín para el reino.'
-       :'Nana cumplió el encargo: la grieta quedó tranquila y su cascabel trajo una hebra de luz.',
+  t:esB?'Beerus volvió de los tejados: ladrón de Estrellas asustado y botín para el reino.'
+       :'Nana volvió de la grieta con el cascabel sonando y una hebra de luz en la cola.',
   l:{t:'Felicitar y recibir botín',f:esB?{e:6,m:4}:{b:6,e:3}},r:{t:'Mandar a descansar',f:esB?{e:4,c:4}:{e:5,b:3}}};
  return {id:'regreso-'+quien,p:quien,regreso:quien,
   nombre:esB?'Beerus · tu gato, volvió del encargo':'Nana · tu gata, volvió del encargo',
-  t:esB?'Beerus no pudo con los tejados y volvió despeinado; pide revancha y atún. ¿Lo consuelas o lo dejas para mañana?'
-       :'Nana no pudo con la grieta y volvió con el cascabel torcido. ¿La consuelas o lo intentan mañana?',
+  t:esB?'Beerus volvió despeinado de los tejados. Pide revancha… y atún. ¿Lo consuelas?'
+       :'Nana volvió con el cascabel torcido. ¿La consuelas o lo intentan mañana?',
   l:{t:'Consolar y dar atún',f:{e:3,m:-3}},r:{t:'Descansar y mañana será',f:{b:2,e:-3}}};
 }
 function claveEntrada(e){return typeof e==='string'?e:'base:'+e}
@@ -1078,18 +1179,13 @@ function nuevaVida(heroe){
     encargoPendiente:null,encargoRegreso:null,encargosHechos:[],desafio:nuevoDesafio(0),diario:[],campanita:false};
  rellenarMazo();
  generarPrologo(heroe);guardarPartida();mostrar('pJuego');pintarCarta(true);
- avisar('🎯 Desafío opcional de este reinado: '+textoDesafio()+' Sin castigo si falla; míralo en Pausa → Objetivos.',5200);
  if(!meta.prologoVistoV8||cambio)abrirPrologo('Prólogo');
  if(meta.ajustes.musica)musica(true);
 }
 
 function dia(){return Math.min(12,Math.floor(S.decisiones/5)+1)}
 function cartaActual(){rellenarMazo();const e=S.mazo[0];
- if(typeof e==='string'&&e.startsWith('H:')){const h=HISTORIA.find(x=>x.id===e.slice(2));
-  const alts=ALT[h.id]||[];
-  const alt=alts.find(a=>S.flags[a.flag]);
-  if(alt)return resolverCarta({...h,t:alt.t});
-  return resolverCarta(h)}
+ if(typeof e==='string'&&e.startsWith('H:'))return resolverCarta(HISTORIA.find(x=>x.id===e.slice(2)));
  return resolverCarta(cartaPorEntrada(e))}
 function mostrar(id){document.querySelectorAll('.pantalla').forEach(p=>p.classList.toggle('activa',p.id===id));
  if(id==='pMenu')pintarMenu();actualizarMusica()}
@@ -1113,7 +1209,7 @@ function pintarStats(){
  if(!S)return;normalizarPartida(S);
  $('stats').innerHTML=STATS.map(([k,nombre,ico])=>{
   const v=S.stats[k],delta=statsPrev?v-statsPrev[k]:0;
-  return `<div class="stat${v<=18||v>=82?' peligro':''}${delta?' cambio':''}" id="stat-${k}">
+  return `<div class="stat${v<20||v>80?' peligro':''}${delta?' cambio':''}" id="stat-${k}">
    <div class="cab">${ICO[ico]}${nombre}</div>
    <div class="delta ${delta>0?'sube':'baja'}">${delta?(delta>0?'+':'')+delta:''}</div>
    <div class="puntos" id="pts-${k}"></div>
@@ -1137,7 +1233,7 @@ function pintarStats(){
   if(pr)chips.push(`<span class="chip presagio" data-explica="🔮 Presagio ${pr.n}: este año tu ${STATS.find(([k])=>k===pr.stat)[1]} sube más fácil y duele menos. Meta opcional: ${pr.objetivo.toLowerCase()}.">🔮 ${pr.n}${S.presagioCumplido?' ✓':''}</span>`)}
  if(S.sucesiones)chips.push(`<span class="chip presagio" data-explica="👑 Sucesión ${S.sucesiones} de 2: si ${nombreYo()} cae, la corona pasa al otro una vez más. A la tercera caída, la historia termina.">👑 Reina ${nombreYo()} · sucesión ${S.sucesiones}/2</span>`);
  if(S.consejoCartas>0)chips.push(`<span class="chip reliquia">🐾 Consejo activo · ${S.consejoCartas}</span>`);
- if(S.desafio&&S.desafio.estado==='activo'){const dd=defDesafio();
+ if(S.desafio&&S.desafio.estado==='activo'&&S.decisiones>=5){const dd=defDesafio();
   if(dd)chips.push(`<span class="chip presagio" data-explica="🎯 Desafío opcional de este reinado: ${dd.d} Vas ${S.desafio.progreso}/${dd.meta}. Sin castigo si falla; cumplirlo da un logro de colección.">🎯 ${dd.n} · ${S.desafio.progreso}/${dd.meta}</span>`)}
  if(S.caos===2)chips.push('<span class="chip estado">Caos medio: puntitos imprecisos</span>');
  if(S.caos>=3)chips.push('<span class="chip estado">Caos alto: puntitos ocultos</span>');
@@ -1147,7 +1243,6 @@ function pintarStats(){
  $('coronaInfo').classList.toggle('llena',S.corona>=3);
  $('coronaInfo').innerHTML=ICO.corona+'<span class="cargaTxt">carga</span><span id="carga">'+[0,1,2].map(i=>`<i class="${i<S.corona?'lleno':''}"></i>`).join('')+'</span>';
  $('coronaInfo').title='Carga de la corona: con carga puedes Rebobinar una decisión (sube el caos).';
- $('btnRebobinar').disabled=!(S.corona>0&&S.anterior);
  $('caos').style.opacity=Math.min(.85,S.caos*.16);
  actualizarAmbiente();
 }
@@ -1155,8 +1250,9 @@ function pintarCarta(animar){
  revisarDesbloqueosPersonaje();
  const c=cartaActual();if(!c)return;
  if(!meta.coleccion.includes(c.p)){meta.coleccion.push(c.p);guardarMeta()}
- $('retrato').src=ARTE[c.p];
- $('nombreCarta').textContent=c.nombre||PERSONAJES[c.p];
+ $('retrato').src=ARTE[c.p];$('retrato').alt=c.nombre||nombrePersonaje(c.p);
+ $('carta').style.setProperty('--retrato','url('+ARTE[c.p]+')');
+ $('nombreCarta').textContent=c.nombre||nombrePersonaje(c.p);
  $('dialogoCarta').textContent=reaccionHistorial(c)+c.t;
  $('opIzq').textContent=c.l.t;$('opDer').textContent=c.r.t;
  $('opIzq').style.opacity=0;$('opDer').style.opacity=0;
@@ -1196,7 +1292,7 @@ function puntosPreview(lado){
   if(S.caos>=3&&!revelaDireccion){
    el.textContent='••';el.className='puntos';el.style.opacity=.85;return}
   if(revelaDireccion){
-   el.textContent=(v>0?'▲+':'▼')+v;
+   el.textContent=(v>0?'▲ +':'▼ −')+Math.abs(v);
    el.className='puntos direccion '+(v>0?'mas':'menos');el.style.opacity=1;return}
   /* magnitud sin direccion: punto pequeno <10, grande >=10 (caos medio: tamano impreciso) */
   let grande=Math.abs(v)>=10;
@@ -1218,9 +1314,7 @@ function sonido(frec){if(!meta.ajustes.sonido)return;
  o.frequency.value=frec;o.type='sine';g.gain.setValueAtTime(.12,audioCtx.currentTime);
  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.25);
  o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.26)}catch(e){}}
-let toastT=null;
-function toast(txt,ms){const t=$('toast');t.textContent=txt;t.classList.add('ver');
- clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('ver'),ms||3200)}
+function toast(txt,ms,tipo){avisar(txt,ms,tipo||'info')}
 /* resumen breve de cierre de día: una línea en la franja de objetivo, sin overlay;
    se va solo en ~2.2 s o al tocar la carta, nunca tapa el arte */
 let resumenDiaT=null,resumenDiaActivo=false;
@@ -1240,6 +1334,7 @@ function claveJuicio(){
  if(S.flags.tratoPatito&&S.flags.juicioEntrega)return 'juicio-patito';
  if(S.flags.juicioQueda)return S.fragmentos>=6?'juicio-legendarios':'juicio-luz-apagada';
  if(S.flags.confianzaMuse)return 'juicio-corona-muse';
+ if(S.flags.confianzaReino&&S.flags.juicioEntrega&&!S.flags.tratoPatito)return 'juicio-pueblo';
  if(S.flags.deseoCasa&&S.fragmentos>=6)return 'juicio-casa';
  const dom=faccionDominante();
  if(dom[0]==='marea'&&dom[1]>0)return 'juicio-marea';
@@ -1294,7 +1389,13 @@ function elegir(lado){
    else aviso='🎮 Saltaste el minijuego pagando del reino. Nana: «Cobardía con presupuesto, majestad».'}
   if(op.f.flag==='notaPatito')aprenderPista('contrato','«No firmes nada sin leerlo». Alguien con plumas podría probarte.');
   if(op.f.flag==='semillaCorazon'||op.f.flag==='semillaBrillo')aprenderPista('semilla','Lo que se planta con cariño o con magia, el reino lo cosecha. El Gremio lo sabe.');
-  if(c.id==='h4')aprenderPista('corona','La corona no era de Muse: él solo la cargaba, como mensajero.');
+  if(c.id==='h4'&&lado==='r'){aprenderPista('corona','La corona no era de Muse: él solo la cargaba, como mensajero.');
+   aviso='Beerus se lame una pata: «Muse solo cargaba la corona, como mensajero. Buscaba a alguien más».'}
+  if(c.id==='h4'&&lado==='l')aviso='Beerus: «Trato hecho. Pregunta por Muse otro día».';
+  if(op.f.flag==='cartasAlba')aprenderPista('caos','Alba escribió perdón muchas veces. Nunca mandó ninguna carta.');
+  if(op.f.flag==='historiaAlba')aprenderPista('caos','Faro lo vio: Alba gobernó sola, prohibió contradecirla y el reino se apagó.');
+  if(op.f.flag==='verdadPatito'||c.id==='extra-patito'||(c.id==='h10'&&(S.flags.verdadPatito||S.flags.patitoTriste)))
+   aprenderPista('patito','El contrato no roba el trono: le pasa el peso al patito. En su línea gobernó solo y Luz Eterna se apagó.');
   if(c.id==='h5')aprenderPista('caos','El caos nació cuando la Primera Reina prohibió contradecirla y cada grupo se encerró en su agenda.');
   if(c.id==='h9')aprenderPista('muse','Muse finge que no le dolió que la corona lo soltara. Pedir ayuda le cuesta.');
   if(c.id==='h10'&&(S.flags.verdadPatito||meta.pistas.includes('contrato')))
@@ -1340,6 +1441,8 @@ function elegir(lado){
  }
  const entradaJugada=S.mazo[0];
  S.mazo.shift();S.decisiones++;
+ if(S.decisiones===5&&S.desafio&&S.desafio.estado==='activo'&&!S.desafioPresentado){S.desafioPresentado=true;
+  avisar('🎯 Desafío opcional de este reinado: '+textoDesafio()+' Sin castigo si falla.',5200,'info')}
  if(c.historia&&c.id&&c.id.startsWith('h')){S.ultimaHistoriaPos=S.decisiones-1;meta.muertesSinNuevo=0;guardarMeta()}
  if(c.id&&['crisis','dorada','acertijo'].includes(c.id)){S.especialesVistos=S.especialesVistos||[];
   if(!S.especialesVistos.includes(c.id))S.especialesVistos.push(c.id)}
@@ -1367,6 +1470,12 @@ function elegir(lado){
  }
  registrarDiario(c,timeout?null:lado,statsAntes,diaAntes);
  guardarPartida();pintarCarta(true);
+ STATS.forEach(([k])=>{const d=S.stats[k]-statsAntes[k];if(!d)return;
+  const el=$('stat-'+k);if(!el)return;
+  el.classList.add('golpeStat',d>0?'sube':'baja');
+  const del=el.querySelector('.delta');
+  if(del){del.textContent=(d>0?'+':'−')+Math.abs(d);del.className='delta '+(d>0?'sube':'baja')}
+  setTimeout(()=>el.classList.remove('golpeStat','sube','baja'),950)});
  if(S.decisiones%5===0&&S.decisiones<60)mostrarResumenDia();
  const acto=actoDe(dia());
  if(aviso)avisar(aviso,3400);
@@ -1377,12 +1486,48 @@ function elegir(lado){
   setTimeout(()=>{if(S&&!S.terminada&&S.pendienteMinijuego===tipo&&!MG)abrirMinijuego(tipo)},450);
  }
 }
+function lineaPractica(clave){
+ const k=clave[0],alto=clave.endsWith('100');
+ const nombre=(STATS.find(x=>x[0]===k)||[])[1]||'';
+ const faltan=Math.max(0,60-S.decisiones);
+ const segunda=STATS.filter(([x])=>x!==k)
+  .sort((a,b)=>Math.abs(S.stats[b[0]]-50)-Math.abs(S.stats[a[0]]-50))[0];
+ const consejo=alto
+  ?'La próxima, cuando '+nombre+' pase de 80, elige gastar o bajar aunque duela.'
+  :'La próxima, cuando '+nombre+' baje de 20, protégelo antes que ganar Estrellas.';
+ const gancho=(S.flags.tratoPatito&&!meta.pistas.includes('patito'))
+  ?' El visitante aún no te cuenta toda la verdad.'
+  :(S.fragmentos<6?' Estuviste a '+(6-S.fragmentos)+' Estrellas del final legendario.':'');
+ return 'Caíste el día '+dia()+' de 12, a '+faltan+' decisiones del juicio. Tu otro medidor al límite era '+
+  (STATS.find(x=>x[0]===segunda[0])||[])[1]+' ('+S.stats[segunda[0]]+'). Llevabas '+S.fragmentos+'/'+META_FRAGMENTOS+
+  ' Estrellas. '+consejo+gancho;
+}
+function ecosBanderas(clave){
+ const f=S.flags,ecos=[];
+ if(f.verdadMuse)ecos.push('Muse dejó de esperar que la corona lo eligiera y eligió quedarse.');
+ if(f.leccionAlba)ecos.push('La lección de Alba quedó escrita bajo el trono: escuchar también es gobernar.');
+ if(f.patitoTriste)ecos.push('Alguien vio al patito practicar despedidas. Ya no tuvo que decirlas solo.');
+ if(f.rechazoPatito)ecos.push((f.verdadPatito||f.patitoTriste)
+  ?'Rechazaste el contrato, no al patito. Luz Eterna lo cuenta bajito, con respeto.'
+  :'Rechazaste al patito en su cara, y Luz Eterna lo cuenta como leyenda.');
+ if(f.confianzaReino)ecos.push('Confiaste en todo Luz Eterna, y Luz Eterna te creyó.');
+ if(f.pistaCorona&&clave==='juicio-corona-muse')ecos.push('Beerus lo supo antes que nadie: Muse nunca fue rey, solo mensajero.');
+ if(f.campanaCasa&&clave==='juicio-casa')ecos.push('La campana de Bruna todavía suena cuando el portal se abre para visitas.');
+ if(f.lineaCorona&&clave==='juicio-casa')ecos.push('La línea de Runa los dejó justo en la sala, como si la corona recordara el camino.');
+ if(f.notaOndina)ecos.push('Ondina cantó bien una sola vez, y el reino fingió no llorar.');
+ if(f.cartasAlba)ecos.push('Las cartas de Alba por fin se leyeron en la plaza.');
+ if(f.historiaAlba)ecos.push('Faro ya no guarda solo la historia de cómo se apagó el reino.');
+ if(f.tratoBeerus)ecos.push('El trato con Beerus se pagó en atún, siestas y respeto felino.');
+ if(f.escucharTodos)ecos.push('Reconstruiste escuchando, y cada grupo encontró su nombre en el reino.');
+ if(f.cantoSirenas)ecos.push('Tu nota quedó en el coro de la Marea, afinada o no.');
+ if(f.recuerdoSirenas)ecos.push('La Marea guardó tu recuerdo de casa y lo devolvió en forma de calma.');
+ return ecos.slice(0,3).map(x=>' '+x).join('');
+}
 function terminar(clave){
  detenerTemporizador();
  pistaFinal=['juicio-legendarios','juicio-casa','juicio-corona-muse','juicio-pueblo','juicio-marea','juicio-gatos'].includes(clave)?'final-bueno':'final-malo';
  playSfx(pistaFinal==='final-bueno'?'final-nuevo':'golpe');
- S.terminada=true;clearTimeout(toastT);colaAvisos.length=0;avisoActivo=false;
- $('toast').classList.remove('ver');const f=FINALES[clave];
+ S.terminada=true;limpiarAvisos();const f=FINALES[clave];
  if(clave.startsWith('juicio'))cumplirObjetivo('juicio');
  asegurarHistorial();
  const esMuerte=!clave.startsWith('juicio');
@@ -1401,7 +1546,7 @@ function terminar(clave){
  $('finalNuevo').style.display=nuevo?'block':'none';
  if(nuevo)meta.finales.push(clave);
  guardarMeta();LS.del('partida');
- $('finalImg').src=ARTE[f.p];
+ $('finalImg').src=ARTE[f.p];$('finalImg').alt=f.t;
  $('finalTitulo').textContent=f.t;
  let epilogo='';
  if(clave.startsWith('juicio')){
@@ -1409,16 +1554,20 @@ function terminar(clave){
   const dom=faccionDominante();
   if(dom[1]>0)epilogo+=' Quien más te apoyó: '+FACCIONES[dom[0]]+'.';
   if(S.flags.tratoPatito&&clave!=='juicio-patito')epilogo+=' El contrato del patito quedó roto por tu última decisión… aunque a veces huele a estanque en el palacio.';
-  if(S.flags.rechazoPatito)epilogo+=' Rechazaste al patito en su cara, y Luz Eterna lo cuenta como leyenda.';
   if(S.flags.semillaCorazon)epilogo+=' La semilla que plantaste con cariño florece sobre el palacio.';
   if(S.flags.semillaBrillo)epilogo+=' La semilla que plantaste con magia alumbra la plaza.';
   if(S.flags.patitoAliado)epilogo+=' El patito te visita desde su línea: «Lo lograron, majestades».';
+  epilogo+=ecosBanderas(clave);
  }
  const aprendido=(S.desbloqueosVida&&S.desbloqueosVida.length)?
   ' En este reinado desbloqueaste: '+S.desbloqueosVida.join('; ')+'.':'';
  $('finalTexto').textContent=f.d.replaceAll('{COMP}',nombreComp())+(REMATES_FINAL[clave]||'')+epilogo+
   ' Reinaste '+dias+' día'+(dias>1?'s':'')+' en Luz Eterna'+(S.sucesiones?' con '+S.sucesiones+' sucesion'+(S.sucesiones>1?'es':'')+' de la corona':'')+'. '+
   (CAUSAS_FINAL[clave]||'')+fraseAcida+aprendido+(S.modo&&S.modo!=='normal'?' Modo: '+S.modo+'.':'')+(nuevo?' ¡Final nuevo desbloqueado!':'');
+ const fc=$('finalConsejo');
+ if(esMuerte){fc.textContent='💡 '+lineaPractica(clave);fc.classList.add('ver')}
+ else if(clave==='juicio-luz-apagada'){fc.textContent='💡 Te faltaron '+(6-S.fragmentos)+' Estrellas para el final legendario. La próxima, fortalece más el reino.';fc.classList.add('ver')}
+ else{fc.textContent='';fc.classList.remove('ver')}
  vibrar([40,60,40]);sonido(clave.startsWith('juicio')?880:300);
  if(clave.startsWith('juicio')&&clave!=='juicio-patito')setTimeout(()=>fx('final_bueno'),250);else fx('golpe');
  mostrar('pFinal');
@@ -1458,7 +1607,8 @@ $('btnRebobinar').innerHTML=ICO.rebobinar+'Rebobinar';
 $('btnConsejo').innerHTML=ICO.consejo+'Consejo';
 $('btnCampana').innerHTML='🔔 Campanita';
 $('btnPausa').innerHTML=ICO.pausa+'Pausa';
-$('btnRebobinar').onclick=()=>{if(!S||S.corona<=0||!S.anterior)return;
+$('btnRebobinar').onclick=()=>{if(!S)return;
+ if(S.corona<=0||!S.anterior)return toast('La corona aún no tiene carga: equilibra el reino o junta combo para rebobinar.');
  const caos=S.caos+1,corona=S.corona-1;
  S=JSON.parse(JSON.stringify(S.anterior));S.caos=caos;S.corona=corona;S.anterior=null;
  normalizarPartida(S);guardarPartida();pintarCarta(true);vibrar(30);sonido(380);fx('caos_sube');
@@ -1484,7 +1634,7 @@ $('btnConsejo').onclick=()=>{if(!S)return;
  const mejor=mejorLado==='l'?'izquierda':'derecha';
  const debil=STATS.map(([k,n])=>[Math.abs(S.stats[k]-50),n,S.stats[k]]).sort((a,b)=>b[0]-a[0])[0];
  const tramposo=['patito','mercader','grieta'].includes(c.p);
- toast(nombreComp()+' y Muse coinciden: «Cuida tu '+debil[1]+' ('+debil[2]+'). Desliza a la '+mejor+'.» Consejo activo: verás la dirección exacta (▲/▼) en las próximas 5 cartas.',5200);
+ avisar('🐾 '+nombreComp()+' y Muse: «Cuida tu '+debil[1]+' ('+debil[2]+'). Desliza a la '+mejor+'.» Dirección exacta ▲/▼ por 5 cartas.',5200,'consejo');
  sonido(760)};
 /* musica de Manus: pistas por estado con crossfade, sin autoplay */
 let musicaOn=false,pistaActual=null,pistaFinal=null,musicaFade=null;
@@ -1505,11 +1655,40 @@ function pistaDeseada(){
  if(STATS.some(([k])=>S.stats[k]<20||S.stats[k]>80))return 'peligro';
  return 'partida';
 }
-function actualizarMusica(){
+const PISTAS={menu:'audio-1.js',partida:'audio-2.js',peligro:'audio-3.js',caos:'audio-4.js',
+ historia:'audio-5.js',juicio:'audio-6.js','final-bueno':'audio-7.js','final-malo':'audio-8.js',
+ 'minijuego-atrapa':'audio-9.js','minijuego-esquiva':'audio-10.js',sirenas:'audio-11.js',
+ 'carta-dorada':'audio-13.js'};
+const cargandoPista={};
+function cargarPista(nombre){
+ if(window.AUDIO_MANUS&&AUDIO_MANUS.musica[nombre])return Promise.resolve(true);
+ if(cargandoPista[nombre])return cargandoPista[nombre];
+ cargandoPista[nombre]=new Promise(res=>{
+  const sc=document.createElement('script');sc.src=PISTAS[nombre];
+  sc.onload=()=>res(!!(window.AUDIO_MANUS&&AUDIO_MANUS.musica[nombre]));
+  sc.onerror=()=>{delete cargandoPista[nombre];res(false)};
+  document.head.appendChild(sc);
+ });
+ return cargandoPista[nombre];
+}
+function precargarPistas(nombres){
+ const c=navigator.connection;
+ if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+ const idle=window.requestIdleCallback||(f=>setTimeout(f,600));
+ idle(()=>nombres.forEach(cargarPista));
+}
+let musicaToken=0;
+async function actualizarMusica(){
  if(!musicaOn||!meta.ajustes.musica)return;
  const deseada=pistaDeseada();
  if(deseada===pistaActual&&!musActiva.paused)return;
+ const token=++musicaToken;
+ const ok=await cargarPista(deseada);
+ if(!ok||token!==musicaToken||!musicaOn||!meta.ajustes.musica)return;
+ if(pistaDeseada()!==deseada){actualizarMusica();return}
  pistaActual=deseada;
+ if(S&&dia()>=10)precargarPistas(['juicio','final-bueno','final-malo']);
+ if(S&&S.caos>=2)precargarPistas(['caos']);
  const entrante=musInactiva,saliente=musActiva;
  entrante.src=AUDIO_MANUS.musica[deseada];entrante.loop=true;entrante.volume=0;
  entrante.play().catch(()=>{});
@@ -1524,7 +1703,7 @@ function actualizarMusica(){
 function musica(encender){
  if(encender===musicaOn){if(encender)actualizarMusica();return}
  musicaOn=encender;
- if(!musicaOn){clearInterval(musicaFade);[musA,musB].forEach(a=>a.pause());pistaActual=null;return}
+ if(!musicaOn){musicaToken++;clearInterval(musicaFade);[musA,musB].forEach(a=>a.pause());pistaActual=null;return}
  actualizarMusica();
 }
 function playSfx(nombre){
@@ -1536,12 +1715,12 @@ const VOZ_PERSONAJE={muse:'muse','muse-heroe':'muse',beerus:'beerus','beerus-rey
  alba:'hab1',grieta:'hab2',guardia:'hab3',gremio:'hab4',aldeano:'hab5',tesorero:'hab6',
  mercader:'hab7',faro:'hab8'};
 function playVoz(p){
- const clave=VOZ_PERSONAJE[p];if(!clave||!meta.ajustes.sonido||!huboGesto)return false;
+ const clave=VOZ_PERSONAJE[p];if(!clave||!meta.ajustes.sonido||!huboGesto||!AUDIO_MANUS.voz[clave])return false;
  try{const a=new Audio(AUDIO_MANUS.voz[clave]);a.volume=.9*(meta.ajustes.volumen/100);a.play().catch(()=>{});return true}catch(e){return false}
 }
 /* pausa y overlays */
 function abrirOv(id){$(id).classList.add('activa')}
-function cerrarOv(id){$(id).classList.remove('activa')}
+function cerrarOv(id){$(id).classList.remove('activa');setTimeout(bombearAvisos,60)}
 document.querySelectorAll('[data-cerrar]').forEach(b=>b.onclick=()=>cerrarOv(b.dataset.cerrar));
 function pintarInfoPausa(){
  if(!S){$('infoPausaDinamicas').innerHTML='';return}
@@ -1613,7 +1792,7 @@ $('btnFinales').onclick=()=>{
   '<div class="infoPausa" style="grid-column:1/-1;text-align:center">Aún no has arruinado ningún reino. Dale, majestad.</div>':'';
  $('listaFinales').innerHTML=Object.entries(FINALES).map(([k,f])=>{
   const tiene=meta.finales.includes(k);
-  return `<div class="item"><img class="${tiene?'':'silueta'}" src="${ARTE[f.p]}" alt="">
+  return `<div class="item"><img class="${tiene?'':'silueta'}" src="${ARTE[f.p]}" alt="${tiene?f.t:''}">
    <div><div class="t">${tiene?f.t:'???'}</div><div class="d">${tiene?f.d:'Final sin desbloquear.'}</div>${tiene?'':'<div class="pistaFinal">'+PISTAS_FINAL[k]+'</div>'}</div></div>`}).join('');
  $('listaFinales').innerHTML=vacio+$('listaFinales').innerHTML;
  abrirOv('ovFinales')};
@@ -1626,19 +1805,20 @@ function abrirColeccion(){
   Object.entries(PERSONAJES).filter(([k])=>!['companero','protagonista'].includes(k)).map(([k,n])=>{
    const tiene=meta.coleccion.includes(k);
    const desb=condicionPersonaje(k);
-   const pista=DESBLOQUEO_PERSONAJE[k]?DESBLOQUEO_PERSONAJE[k].pista:'Aparece en la historia.';
-   return `<div class="celda"><img class="${tiene?'':'bloqueado'}" src="${ARTE[k]}" alt="">
-    <div>${tiene?n:(desb?n+' (por conocer)':'???')}</div>
+   const pista=k==='patito'?'Un visitante con contrato espera junto al trono.':DESBLOQUEO_PERSONAJE[k]?DESBLOQUEO_PERSONAJE[k].pista:'Aparece en la historia.';
+   const nombre=nombrePersonaje(k);
+   return `<div class="celda"><img class="${tiene?'':'bloqueado'}" src="${ARTE[k]}" alt="${tiene?nombre:''}">
+    <div>${tiene?nombre:(desb?nombre+' (por conocer)':'???')}</div>
     ${tiene?'':'<div style="font-size:11px;color:#9be7ff;margin-top:3px">'+pista+'</div>'}</div>`}).join('')+'</div>'+
   '<h3>Muertes coleccionadas ('+muertes.filter(([k])=>meta.historial.muertes[k]).length+'/8)</h3>'+
   muertes.map(([k,img])=>{const n=meta.historial.muertes[k]||0;const f=FINALES[k];
-   return `<div class="filaCol"><img class="${n?'':'bloqueado'}" src="${ARTE[img]}" alt="">
+   return `<div class="filaCol"><img class="${n?'':'bloqueado'}" src="${ARTE[img]}" alt="${n?f.t:''}">
     <div><div class="t">${n?f.t:'???'}</div><div class="d">${n?CAUSAS_FINAL[k]:PISTAS_FINAL[k]}</div></div>
     <div class="cuenta">${n?'×'+n:''}</div></div>`}).join('')+
   '<h3>Logros ('+meta.logros.length+'/'+LOGROS.length+')</h3>'+
   LOGROS.map(l=>{const tiene=meta.logros.includes(l.id);
    return `<div class="filaCol"><div class="cuenta">${tiene?'🏅':'🔒'}</div>
-    <div><div class="t">${tiene?l.n:'Logro secreto'}</div><div class="d">${l.d}</div></div></div>`}).join('')+
+    <div><div class="t">${l.n}</div><div class="d">${tiene||!l.secreto?l.d:'Condición por descubrir.'}</div></div></div>`}).join('')+
   '<h3>Finales ('+meta.finales.length+'/'+Object.keys(FINALES).length+')</h3>'+
   '<p style="color:#d9ccff;line-height:1.45">Los finales viven en su álbum del menú, con siluetas y pistas. Caídas totales: '+
   meta.historial.muertesTotales+' · Sucesiones de la corona: '+meta.sucesionesTotales+'.</p>';
@@ -1665,7 +1845,7 @@ $('btnAjustesComo').onclick=abrirComoJugar;
 /* tutorial / prólogo */
 let prologoPaso=0;
 function pintarPrologo(){const paso=PROLOGO[prologoPaso];
- $('prologoImg').src=ARTE[paso.p];$('prologoTexto').innerHTML=paso.t;
+ $('prologoImg').src=ARTE[paso.p];$('prologoImg').alt=nombrePersonaje(paso.p)||(paso.p==='casa'?'La casa de X e Y':'Luz Eterna');$('prologoTexto').innerHTML=paso.t;
  $('prologoPuntos').textContent=PROLOGO.map((_,i)=>i===prologoPaso?'●':'○').join('');
  $('btnPrologoSiguiente').textContent=prologoPaso===PROLOGO.length-1?'Empezar':'Siguiente'}
 function abrirPrologo(titulo){generarPrologo(protagonista());prologoPaso=0;$('prologoTitulo').textContent=titulo||'Prólogo';
@@ -1684,11 +1864,11 @@ $('btnSerY').onclick=()=>{cerrarOv('ovEleccion');nuevaVida('y')};
 pintarAjustes();pintarMenu();
 /* ===== mejoras ===== */
 $('inicio').style.backgroundImage='linear-gradient(180deg,rgba(6,16,64,.35),rgba(5,6,36,.92) 82%),url('+ARTE.fondo+')';$('inicio').style.backgroundSize='cover';$('inicio').style.backgroundPosition='center';$('portadaX').src=ARTE['x-rey'];$('portadaMuse').src=ARTE['muse-heroe'];$('portadaY').src=ARTE['y-reina'];
-$('mgFragmento').innerHTML=ICO.fragmento;$('mgMuseImg').src=ARTE['x-rey'];
+$('mgFragmento').innerHTML=ICO.fragmento;$('mgMuseImg').src=ARTE['x-rey'];$('mgMuseImg').alt='X esquivando la grieta';
 $('inicio').onclick=()=>{$('inicio').classList.add('fuera');sonido(880);
  if(!localStorage.getItem('cc1_musicaManus')){localStorage.setItem('cc1_musicaManus','1');
   meta.ajustes.musica=true;guardarMeta();pintarAjustes()}
- if(meta.ajustes.musica)musica(true)};
+ if(meta.ajustes.musica)musica(true);precargarPistas(['menu','partida'])};
 for(let i=0;i<18;i++){const e=document.createElement('i'),t=1+Math.random()*3;
  e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${t}px;height:${t}px;animation-delay:${-Math.random()*3}s`;$('cielo').appendChild(e)}
 let musicaEstabaSonando=false;
@@ -1700,8 +1880,19 @@ document.addEventListener('visibilitychange',()=>{
   musica(true);musicaEstabaSonando=false}});
 addEventListener('pagehide',()=>{musicaEstabaSonando=musicaOn;musica(false)});
 /* flechas del teclado */
-addEventListener('keydown',e=>{if(!$('pJuego').classList.contains('activa')||document.querySelector('.overlay.activa')||e.repeat)return;
- if(e.key==='ArrowLeft')elegir('l');if(e.key==='ArrowRight')elegir('r')});
+function decidirVisible(lado){
+ if(!$('pJuego').classList.contains('activa')||document.querySelector('.overlay.activa')||MG)return;
+ elegir(lado);
+}
+$('btnIzq').onclick=()=>decidirVisible('l');
+$('btnDer').onclick=()=>decidirVisible('r');
+[['btnIzq','l','opIzq'],['btnDer','r','opDer']].forEach(([b,lado,op])=>{
+ $(b).addEventListener('mouseenter',()=>{const c=cartaActual();$(op).textContent=lado==='l'?c.l.t:c.r.t;
+  $(op).style.opacity=1;puntosPreview(lado)});
+ $(b).addEventListener('mouseleave',()=>{$(op).style.opacity=0;puntosPreview(null)});
+});
+addEventListener('keydown',e=>{if(e.repeat)return;
+ if(e.key==='ArrowLeft')decidirVisible('l');if(e.key==='ArrowRight')decidirVisible('r')});
 /* confirmar antes de borrar una partida: tocar dos veces */
 [['btnNueva',()=>partidaValida(LS.get('partida',null))],['btnReiniciar',()=>true]].forEach(([id,hace])=>{
  const b=$(id),accion=b.onclick,texto=b.textContent;let t=null;
@@ -1771,14 +1962,37 @@ function fx(nombre,el){
   default:fxParticulas(p.x,p.y,12,['#ffd76a'],3);
  }
 }
-/* avisos en cola para que eventos no se pisen */
-const colaAvisos=[];let avisoActivo=false;
-function avisar(txt,ms){colaAvisos.push([txt,ms||3000]);
- if(!avisoActivo)siguienteAviso()}
-function siguienteAviso(){const sig=colaAvisos.shift();
- if(!sig){avisoActivo=false;return}
- avisoActivo=true;toast(sig[0],sig[1]);
- setTimeout(siguienteAviso,Math.min(sig[1],3000)+250)}
+/* avisos en una sola franja fija arriba, en fila, nunca sobre la carta */
+const colaAvisos=[];let avisoActual=null,avisoTimer=null;
+const PRIO_AVISO={muerte:0,proteccion:0,consejo:1,logro:2,pista:2,objetivo:2,info:3,humor:4};
+function avisar(txt,ms,tipo){
+ const item={txt,ms:ms||Math.min(6000,Math.max(2600,1800+String(txt).length*32)),tipo:tipo||'info'};
+ if(tipo==='consejo'&&avisoActual){colaAvisos.unshift(avisoActual);avisoActual=null;clearTimeout(avisoTimer)}
+ colaAvisos.push(item);
+ colaAvisos.sort((a,b)=>(PRIO_AVISO[a.tipo]??3)-(PRIO_AVISO[b.tipo]??3));
+ bombearAvisos();
+}
+function avisosEnPausa(){
+ return !!document.querySelector('.overlay.activa')||(typeof MG!=='undefined'&&!!MG)||
+  !$('inicio').classList.contains('fuera');
+}
+function bombearAvisos(){
+ if(avisoActual||avisosEnPausa()||!colaAvisos.length)return;
+ avisoActual=colaAvisos.shift();
+ const el=$('franjaAviso');
+ el.innerHTML='';
+ el.appendChild(document.createTextNode(avisoActual.txt));
+ if(colaAvisos.length){const c=document.createElement('span');c.className='cola';
+  c.textContent=' +'+colaAvisos.length;el.appendChild(c)}
+ el.classList.add('ver');$('app').classList.add('conAviso');
+ document.documentElement.style.setProperty('--avisoH',(el.offsetHeight+8)+'px');
+ avisoTimer=setTimeout(()=>{el.classList.remove('ver');avisoActual=null;
+  if(!colaAvisos.length)$('app').classList.remove('conAviso');
+  setTimeout(bombearAvisos,180)},avisoActual.ms);
+}
+function limpiarAvisos(){clearTimeout(avisoTimer);colaAvisos.length=0;avisoActual=null;
+ const el=$('franjaAviso');if(el)el.classList.remove('ver');
+ $('app').classList.remove('conAviso')}
 /* ===== dificultad v0.6 (calibrada por simulacion) ===== */
 function efectosReales(carta,lado){
  const f=carta[lado].f,out={};
@@ -1875,6 +2089,7 @@ function registrarMuerte(clave){
 }
 function sucesion(clave){
  const de=nombreYo(),causa=CAUSAS_FINAL[clave]||'cayó su reinado';
+ const practica=lineaPractica(clave);
  registrarMuerte(clave);
  S.muertesHistoria=(S.muertesHistoria||0)+1;
  S.sucesiones++;meta.sucesionesTotales=(meta.sucesionesTotales||0)+1;guardarMeta();
@@ -1890,7 +2105,7 @@ function sucesion(clave){
  S.desafio=nuevoDesafio(S.decisiones,S.desafio&&S.desafio.id);
  S.mazo.unshift('P:presagio');S.mazo.unshift('L:legado');
  guardarPartida();pintarCarta(true);
- avisar('👑 Cayó '+de+': '+causa+' Pero la historia sigue: '+nombreYo()+' toma la corona (sucesión '+S.sucesiones+' de 2).'+fraseMuerte(clave),5200);
+ avisar('👑 Cayó '+de+': '+causa+' Pero la historia sigue: '+nombreYo()+' toma la corona (sucesión '+S.sucesiones+' de 2).'+fraseMuerte(clave)+' 💡 '+practica,7000,'muerte');
  fx('final_bueno');vibrar([50,70,50]);sonido(660);
 }
 function revisarMuerte(){
@@ -1980,8 +2195,8 @@ const MINIJUEGOS={
   gana:'¡Sobreviviste a la lluvia dimensional! Aterrizas con pose real. Beerus te da un 9.5, Nana un 10.',
   pierde:'La grieta te dio tres abrazos no solicitados. Quedas despeinado pero digno, majestad.'},
  canto:{dia:9,titulo:'¡El canto de las sirenas!',dur:8000,
-  inst:'Toca el botón <b>¡Nota!</b> justo cuando cada nota pase por el círculo verde. Acierta <b>4 de 6</b>. Una sirena desafina a propósito, no le hagas caso.',
-  gana:'¡Coro perfecto! Las sirenas te nombran solista honorario del reino. Una sigue desafinando, pero con sentimiento.',
+  inst:'Toca el botón <b>¡Nota!</b> justo cuando cada nota pase por el círculo verde. Acierta <b>4 de 6</b>. Ondina desafina a propósito, no le hagas caso.',
+  gana:'¡Coro perfecto! Las sirenas te nombran solista honorario del reino. Ondina sigue desafinando, pero con sentimiento.',
   pierde:'Desafinaste con tanta confianza que las sirenas aplaudieron por respeto. La Magia, eso sí, quedó mareada.'}};
 let MG=null;
 function abrirMinijuego(tipo){
@@ -1991,7 +2206,7 @@ function abrirMinijuego(tipo){
  $('mgTitulo').textContent=def.titulo;
  $('mgInstruccion').innerHTML=def.inst;
  $('mgResultado').innerHTML='';
- $('mgMuseImg').src=ARTE[protagonista()==='x'?'x-rey':'y-reina'];
+ $('mgMuseImg').src=ARTE[protagonista()==='x'?'x-rey':'y-reina'];$('mgMuseImg').alt=nombreYo()+' esquivando la grieta';
  $('mgMarcador').textContent='¡Prepárate!';
  $('mgTiempoBarra').style.transform='scaleX(1)';
  $('mgEscenario').querySelectorAll('.mgDinamico').forEach(e=>e.remove());
@@ -2105,7 +2320,7 @@ function terminarMinijuego(gana){
    const frag=Math.random()<.5;
    if(frag)S.fragmentos=Math.min(META_FRAGMENTOS,S.fragmentos+1);
    consecuencia='Ganas <b>7 Pueblo</b>'+(frag?' y <b>1 Estrella de Luz</b> que vino nadando al coro':'')+'.'}
-  else{S.stats.b=Math.max(6,S.stats.b-6);consecuencia='Pierdes <b>6 Magia</b> entre notas desafinadas. La prima aplaude igual.'}}
+  else{S.stats.b=Math.max(6,S.stats.b-6);consecuencia='Pierdes <b>6 Magia</b> entre notas desafinadas. Ondina aplaude igual.'}}
  $('mgResultado').innerHTML=(gana?def.gana:def.pierde)+'<br>'+consecuencia;
  fx(gana?'minijuego_gana':'minijuego_pierde',$('mgEscenario'));
  vibrar(gana?[35,50,35]:70);sonido(gana?880:262);
@@ -2178,13 +2393,13 @@ const PISTAS_FINAL={
  'juicio-corona-muse':'Pista: devuelve la corona confiando en Muse.',
  'juicio-gatos':'Pista: devuelve la corona sin aliados claros; los gatos mandan.',
  'juicio-casa':'Pista: extraña tu casa y devuelve la corona con el reino fuerte.',
- 'juicio-patito':'Pista: firma el contrato del patito y devuélvele la corona.',
+ 'juicio-patito':'Pista: firma lo que no debías y entrega la corona a quien te lo pidió.',
  'juicio-luz-apagada':'Pista: quédate la corona con menos de 6 Estrellas de Luz.',
  'juicio-pueblo':'Pista: devuelve la corona con el pueblo de tu lado.',
  'juicio-marea':'Pista: devuelve la corona con la Corte de la Marea aliada.'};
 const REMATES_FINAL={
- e0:' Doña Lumen igual te manda sopa. Es buena gente.',
- e100:' Hay siesta obligatoria a las 3 p.m. Ley felina.',
+ e0:' Doña Lumen igual te deja flores en la plaza. Es buena gente.',
+ e100:' Nana decreta distancia obligatoria. Con cariño y garra.',
  m0:' El mercader te cobra renta por la tienda de campaña.',
  m100:' Tu cadena de oro tiene su propio club de fans.',
  c0:' La criatura de la grieta ahora paga renta en brillos.',
@@ -2193,149 +2408,149 @@ const REMATES_FINAL={
  b100:' Muse cobra entrada para ver los portales de tu cocina.',
  'juicio-legendarios':' La corona ronronea. Nadie sabe cómo, pero ronronea.',
  'juicio-corona-muse':' Muse ahora ignora a la gente con más cariño.',
- 'juicio-gatos':' El impuesto oficial ahora se paga en atún.',
+ 'juicio-gatos':' Beerus se queda la torre más alta. Nana, el sillón del sol.',
  'juicio-casa':' A veces el portal se abre solo para visitas.',
  'juicio-patito':' El impuesto oficial ahora se paga en migajas.',
  'juicio-luz-apagada':' Nana le pone una curita a la grieta. Ayuda moralmente.',
  'juicio-pueblo':' Doña Lumen es la primera en ponerle flores.',
- 'juicio-marea':' La prima desafinada canta en la ceremonia. Con orgullo.'};
+ 'juicio-marea':' Ondina canta bajito en la ceremonia. Casi afinada.'};
 
 /* ===== capas Lapse/Reigns: objetivos, desbloqueos, pistas, temporizador ===== */
 const CARTAS_EXTRA=[
- {id:'extra-sirena',arco:'luz',p:'sirena',t:'Una sirena dorada canta perfecto, cobra aplausos y pide no juzgar a su prima desafinada. ¿Aplaudes o pides Estrella?',
+ {id:'extra-sirena',arco:'luz',p:'sirena',t:'Una sirena dorada canta perfecto y cobra en aplausos. «Propina en Estrellas también acepto». ¿Aplaudes o pides?',
   l:{t:'Aplaudo su canto perfecto',f:{e:3,b:3}},r:{t:'Pido una Estrella de propina',f:{frag:1,e:-3,m:-2}}},
- {id:'extra-audiencia',arco:'reino',p:'aldeano',t:'Los grupos del reino piden audiencia secreta, cada uno con su agenda; el mercader trae galletas. ¿Presides?',
+ {id:'extra-audiencia',arco:'reino',p:'aldeano',t:'Cada grupo pide audiencia secreta con su agenda. Doña Lumen: «En la plaza, sin secretos». ¿Presides?',
   l:{t:'Presido la audiencia con orden',f:{m:4,e:-3}},r:{t:'Acepto galleta del mercader',f:{e:3,b:-4,flag:'galletaMercader'}}},
- {id:'extra-patito',arco:'patito',p:'patito',t:'El patito confiesa que también tuvo miedo y que bromear es su forma de protegerse. ¿Le agradeces la confianza?',
+ {id:'extra-patito',arco:'patito',p:'patito',t:'El patito mira su contrato sin firmar. «Bromear es más fácil que pedir ayuda. No lo pongas en acta».',
   l:{t:'Gracias por confiar en mí',f:{e:5,b:3}},r:{t:'¿Eso era otro chiste?',f:{b:2,e:-3,m:3}}},
- {id:'extra-gatos',arco:'beerus',p:'beerus',t:'Hay torneo de siestas: Beerus defiende su título y Nana compite siendo también jurado. ¿Por quién apuestas?',
+ {id:'extra-gatos',arco:'beerus',p:'beerus',t:'Torneo de siestas: Beerus defiende el título y Nana compite siendo jurado. ¿Por quién apuestas?',
   l:{t:'Apuesto por Beerus',f:{e:4,m:-3}},r:{t:'Apuesto por Nana',f:{e:4,c:-3}}},
- {id:'extra-grieta',arco:'grieta',p:'grieta',t:'La criatura de la grieta trae un mapa de portales: uno lleva a tu casa y otro a un reino de patos. ¿Lo estudias?',
+ {id:'extra-grieta',arco:'grieta',p:'grieta',t:'La criatura trae un mapa de portales: uno a tu casa, otro a un reino de patos. ¿Lo estudias?',
   l:{t:'Estudio el mapa de portales',f:{b:4,e:-3,flag:'mapaGrieta'}},r:{t:'No quiero ese mapa',f:{e:3,b:-3}}},
- {id:'extra-alba',arco:'patito',p:'alba',t:'Alba muestra su decreto sin firmar: «Escuchar también es gobernar». ¿Lo firmas tú o lo guardas en el trono?',
+ {id:'extra-alba',arco:'patito',p:'alba',t:'Alba muestra su decreto sin firmar. «Escuchar también es gobernar». ¿Lo firmas o lo guardas?',
   l:{t:'Yo firmo tu decreto, Alba',f:{e:6,b:3,m:-3,flag:'decretoAlba'}},r:{t:'Guardo el decreto sin firmar',f:{b:4,e:-2}}},
- {id:'extra-tilo',arco:'reino',p:'tilo',t:'Tilo entrega por fin la carta de la Primera Reina: «Perdón. Escuchen a su pueblo». ¿La lees en la plaza?',
+ {id:'extra-tilo',arco:'reino',p:'tilo',t:'Tilo entrega la carta de la Primera Reina: «Perdón. Escuchen a su pueblo». ¿La lees en la plaza?',
   l:{t:'Leo la carta en la plaza',f:{e:6,b:2,m:-3}},r:{t:'La leo con {COMP}',f:{e:5,b:3}}},
- {id:'extra-bigotes',arco:'beerus',p:'bigotes',t:'Bigotes te avisa que Beerus y Nana preparan una sorpresa con atún y corona de papel. ¿Finges sorpresa?',
+ {id:'extra-bigotes',arco:'beerus',p:'bigotes',t:'Bigotes susurra desde la cortina. «Beerus y Nana preparan sorpresa: atún y corona de papel». ¿Finges sorpresa?',
   l:{t:'Fingiré estar sorprendido',f:{e:5,m:-2}},r:{t:'Espío la sorpresa antes',f:{b:3,e:-2}}}];
 
 /* ===== v0.8: cartas nuevas (pasivas X/Y, protecciones, cadenas, crisis) ===== */
 /* campos extra: solo:'x'|'y', reqFlag, reqStat:{k,min,max}, minDia, peso, unaVez
    efecto extra: prot:'e'|'m'|'c'|'b' otorga proteccion de un uso */
 const CARTAS_NUEVAS=[
- {id:'x-cadena',solo:'x',p:'mercader',peso:9,t:'El mercader valora tu cadena de oro y ofrece empeñarla por mucho tesoro. ¿La entregas o la conservas?',
+ {id:'x-cadena',solo:'x',p:'mercader',peso:9,t:'El mercader pesa tu cadena de oro con la mirada. «Empeñarla daría mucho tesoro». ¿La entregas?',
   l:{t:'Mi cadena no se toca',f:{e:4,m:-3}},r:{t:'Pregunto cuánto dan',f:{m:7,e:-4,b:-2}}},
- {id:'x-pulsadas',solo:'x',p:'guardia',peso:9,t:'La guardia te reta a pulsadas para subir la moral, y la Capitana Vega ya se remangó. ¿Aceptas el reto?',
+ {id:'x-pulsadas',solo:'x',p:'guardia',peso:9,t:'La guardia pide pulsadas para subir la moral. Vega ya se remangó: «Sin llorar, majestad».',
   l:{t:'Acepto las pulsadas',f:{c:5,e:-3}},r:{t:'No: soy rey, no luchador',f:{m:3,c:-4}}},
- {id:'x-taller',solo:'x',p:'gremio',peso:9,t:'El Gremio te deja probar su martillo de luz; te chamuscas las cejas. ¿Forjas escudos con ellos o miras?',
+ {id:'x-taller',solo:'x',p:'gremio',peso:9,t:'El Gremio te presta su martillo de luz; te chamuscas las cejas. ¿Forjas escudos o miras?',
   l:{t:'Forjo escudos con el Gremio',f:{c:4,m:-4}},r:{t:'Mejor miro de lejos',f:{b:3,c:-2}}},
- {id:'x-mercado',solo:'x',p:'aldeano',peso:9,t:'Doña Lumen te pone a atender su puesto del mercado para que aprendas los precios. ¿Atiendes o cobras caro?',
+ {id:'x-mercado',solo:'x',p:'aldeano',peso:9,t:'Doña Lumen te pone en su puesto. «Aprende precios antes de firmar decretos». ¿Atiendes o cobras caro?',
   l:{t:'Atiendo el puesto feliz',f:{e:5,m:2,b:-3}},r:{t:'Cobro precios carísimos',f:{m:6,e:-5}}},
- {id:'y-muralla',solo:'y',p:'guardia',peso:9,t:'La jefa de la guardia te invita a patrullar la muralla al amanecer. ¿Patrullas con ella o mandas café?',
+ {id:'y-muralla',solo:'y',p:'guardia',peso:9,t:'Vega patrulla al amanecer. «Muralla, viento y cero quejas». ¿Patrullas con ella o mandas café?',
   l:{t:'Patrullo con la guardia',f:{c:5,e:-3}},r:{t:'Mando café a la guardia',f:{e:4,c:-3,m:-2}}},
- {id:'y-hechizo',solo:'y',p:'gremio',peso:9,t:'El Gremio te enseña a coser grietas entre dimensiones y te sale a la primera. ¿Practicas o lo anotas?',
+ {id:'y-hechizo',solo:'y',p:'gremio',peso:9,t:'El Gremio te enseña a coser grietas y te sale a la primera. ¿Practicas o lo anotas?',
   l:{t:'Practico hasta dominarlo',f:{b:5,c:2,e:-3}},r:{t:'Lo anoto para emergencias',f:{b:3,m:-2}}},
- {id:'y-sirenas',solo:'y',p:'sirena',peso:9,t:'Las sirenas te invitan a cantar en su coro; la desafinada quiere guiarte. ¿Cantas o solo escuchas?',
+ {id:'y-sirenas',solo:'y',p:'sirena',peso:9,t:'El coro de la Marea te deja un lugar junto a la guardiana. «Canta bajito, escucha fuerte».',
   l:{t:'Canto con el coro',f:{e:4,b:3,m:-3}},r:{t:'Solo escucho y aprendo',f:{b:4,e:-2}}},
- {id:'y-jardin',solo:'y',p:'aldeano',peso:9,t:'Doña Lumen te regala flores brillantes para que el palacio huela a casa. ¿Haces un jardín o las llevas a la plaza?',
+ {id:'y-jardin',solo:'y',p:'aldeano',peso:9,t:'Doña Lumen trae flores brillantes. «Para que palacio huela a casa». ¿Jardín real o plaza?',
   l:{t:'Planto un jardín real',f:{e:5,b:2,m:-4}},r:{t:'Las planto en la plaza',f:{e:3,m:2,b:-2}}},
- {id:'prot-granero',p:'aldeano',peso:8,t:'Doña Lumen llenó el granero real: si el Pueblo cae a cero, esa comida puede calmarlo una vez. ¿Lo guardas?',
+ {id:'prot-granero',p:'aldeano',peso:8,t:'Doña Lumen llenó el granero real. «Si el pueblo cae, esto lo calma una vez». ¿Lo guardas?',
   l:{t:'Guardo el granero de emergencia',f:{m:-4,prot:'e'}},r:{t:'Reparto el grano hoy',f:{e:6,m:-4}}},
- {id:'prot-fondo',p:'mercader',peso:8,t:'El mercader ofrece un fondo de emergencia: si tu Tesoro cae a cero, te rescata una vez. ¿Lo abres?',
+ {id:'prot-fondo',p:'mercader',peso:8,t:'El mercader ofrece fondo de emergencia. «Si el tesoro toca cero, yo rescato. Una vez».',
   l:{t:'Abro el fondo de emergencia',f:{e:-3,prot:'m'}},r:{t:'No quiero su fondo',f:{m:3,b:-2}}},
- {id:'prot-guardia',p:'guardia',peso:8,t:'La Capitana Vega deja una guardia élite: si tu Defensa cae a cero, aguantará una vez. ¿La aceptas?',
+ {id:'prot-guardia',p:'guardia',peso:8,t:'Vega deja una guardia élite de reserva. «Si la Defensa cae, aguantamos una vez».',
   l:{t:'Acepto la guardia élite',f:{m:-4,prot:'c'}},r:{t:'Confío solo en la muralla',f:{c:4,e:-2}}},
- {id:'prot-sello',p:'gremio',peso:8,t:'El Gremio forjó un sello antimágico: si tu Magia llega a un extremo, te protegerá una vez. ¿Lo usas?',
+ {id:'prot-sello',p:'gremio',peso:8,t:'El Gremio forjó un sello antimágico. «Si la Magia se descontrola, protege una vez».',
   l:{t:'Pongo el sello en la corona',f:{m:-4,prot:'b'}},r:{t:'No necesito el sello',f:{b:4,c:-2}}},
- {id:'cad-atrapa',reqFlag:'mini_atrapa',unaVez:true,p:'grieta',peso:60,t:'Tras atrapar la estrella quedó una estela de luz y algo brilla al final. ¿La sigues o mandas a Beerus?',
+ {id:'cad-atrapa',reqFlag:'mini_atrapa',unaVez:true,p:'grieta',peso:60,t:'Tras atrapar la Estrella quedó una estela de luz. Algo brilla al final. ¿La sigues o mandas a Beerus?',
   l:{t:'Sigo la estela de luz',f:{frag:1,b:-3}},r:{t:'Que la siga Beerus',f:{e:3,b:-2}}},
- {id:'cad-esquiva',reqFlag:'mini_esquiva',unaVez:true,p:'guardia',peso:60,t:'La Capitana Vega quiere que enseñes tu esquiva del minijuego a la guardia. ¿La enseñas en persona?',
+ {id:'cad-esquiva',reqFlag:'mini_esquiva',unaVez:true,p:'guardia',peso:60,t:'Vega vio tu esquiva del minijuego. «Enséñala. En persona». ¿La enseñas?',
   l:{t:'Enseño mi esquiva en persona',f:{c:6,e:-3}},r:{t:'Que practiquen sin mí',f:{c:3,m:2,e:-2}}},
- {id:'cad-canto',reqFlag:'mini_canto',unaVez:true,p:'sirena',peso:60,t:'Tu nota del canto quedó en una concha y despertó una Estrella de Luz. ¿Abres la concha cantando?',
+ {id:'cad-canto',reqFlag:'mini_canto',unaVez:true,p:'sirena',peso:60,t:'Tu nota quedó guardada en una concha y despertó una Estrella. ¿La abres cantando?',
   l:{t:'Abro la concha cantando',f:{frag:1,e:-3}},r:{t:'Guardo la concha cerrada',f:{e:4,b:-2}}},
- {id:'cad-coordenadas',reqFlag:'coordenadas',unaVez:true,p:'muse',peso:60,t:'Apareció un portal en el jardín con las coordenadas que murmuró Muse; huele a casa y a estanque. ¿Miras?',
+ {id:'cad-coordenadas',reqFlag:'coordenadas',unaVez:true,p:'muse',peso:60,t:'Apareció un portal en el jardín con las coordenadas de Muse. Huele a casa… y a estanque. ¿Miras?',
   l:{t:'Miro por el portal',f:{b:5,e:-3}},r:{t:'Cierro el portal con cuidado',f:{c:3,b:-3}}},
- {id:'cad-espia',reqFlag:'espiaGato',unaVez:true,p:'beerus',peso:60,t:'El gato espía trae una alianza del reino felino vecino y pide atún. Beerus niega conocerlo. ¿Aceptas?',
+ {id:'cad-espia',reqFlag:'espiaGato',unaVez:true,p:'beerus',peso:60,t:'El gato espía trae alianza del reino felino y pide atún. Beerus niega conocerlo otra vez. ¿Aceptas?',
   l:{t:'Acepto alianza y doy atún',f:{c:5,m:-4}},r:{t:'Rechazo la alianza felina',f:{m:3,c:-3}}},
- {id:'cad-mascota',reqFlag:'mascotaGrieta',unaVez:true,p:'grieta',peso:60,t:'Tu mascota de la grieta trajo una Estrella de Luz entre los dientes. ¿La aceptas o la devuelves a su dueño?',
+ {id:'cad-mascota',reqFlag:'mascotaGrieta',unaVez:true,p:'grieta',peso:60,t:'Tu mascota de la grieta trajo una Estrella entre los dientes. ¿La aceptas o la devuelves?',
   l:{t:'Acepto la Estrella, gracias',f:{frag:1,e:-2}},r:{t:'Devuelvo la Estrella a su dueño',f:{e:4,b:-2}}},
- {id:'cad-llave',reqFlag:'llaveGrieta',unaVez:true,p:'gremio',peso:60,t:'La llave misteriosa abrió una caja del Gremio con oro y planos para «el rey que escuche». ¿Usas los planos?',
+ {id:'cad-llave',reqFlag:'llaveGrieta',unaVez:true,p:'gremio',peso:60,t:'La llave abrió una caja del Gremio: oro y planos para «el rey que escuche». ¿Usas los planos?',
   l:{t:'Uso oro y planos del Gremio',f:{m:5,c:3,e:-3}},r:{t:'Cierro la caja en secreto',f:{b:3,m:-2}}},
- {id:'crisis-pueblo',reqStat:{k:'e',max:28},p:'aldeano',peso:26,t:'El pueblo llenó la plaza exigiendo pan, faroles y respuestas. Doña Lumen espera tu decisión. ¿Qué haces?',
+ {id:'crisis-pueblo',reqStat:{k:'e',max:28},p:'aldeano',peso:26,t:'La plaza se llenó: pan, faroles y respuestas. Doña Lumen: «Escucha primero, decreta después».',
   l:{t:'Doy pan, faroles y perdón',f:{e:9,m:-6}},r:{t:'Doy un discurso serio',f:{e:4,c:-4}}},
- {id:'crisis-tesoro',reqStat:{k:'m',max:28},p:'mercader',peso:26,t:'Tu tesoro está casi vacío. El mercader ofrece un préstamo rápido con un contrato de 400 páginas. ¿Lo tomas?',
+ {id:'crisis-tesoro',reqStat:{k:'m',max:28},p:'mercader',peso:26,t:'Tesoro casi vacío. El mercader ofrece préstamo rápido con contrato de 400 páginas. ¿Lo tomas?',
   l:{t:'Vendo cosas para ganar tesoro',f:{m:9,b:-5}},r:{t:'Tomo préstamo leyendo todo',f:{m:7,e:-4,flag:'tratoMercader'}}},
- {id:'crisis-defensa',reqStat:{k:'c',max:28},p:'guardia',peso:26,t:'La muralla de luz está fallando y la grieta puede entrar. La Capitana Vega pide reforzarla hoy. ¿Pagas?',
+ {id:'crisis-defensa',reqStat:{k:'c',max:28},p:'guardia',peso:26,t:'La muralla de luz parpadea. Vega: «Refuerzo hoy o entra la grieta». ¿Pagas?',
   l:{t:'Refuerzo la muralla ya',f:{c:9,m:-6}},r:{t:'Que Beerus vigile gratis',f:{c:4,e:-3}}},
- {id:'crisis-magia',reqStat:{k:'b',max:28},p:'sirena',peso:26,t:'La Magia del reino se está apagando y las farolas fallan. La sirena canta para ayudar. ¿Cantas con ella?',
+ {id:'crisis-magia',reqStat:{k:'b',max:28},p:'sirena',peso:26,t:'La Magia se apaga y las farolas fallan. La sirena empieza una nota. ¿Cantas con ella?',
   l:{t:'Canto para recargar la luz',f:{b:9,e:-4}},r:{t:'Uso velas normales',f:{b:4,m:-4}}},
- {id:'exceso-pueblo',reqStat:{k:'e',min:72},p:'nana-princesa',peso:26,t:'El pueblo te adora tanto que te sigue a todas partes cantando. Nana propone decretar distancia obligatoria.',
+ {id:'exceso-pueblo',reqStat:{k:'e',min:72},p:'nana-princesa',peso:26,t:'El pueblo te sigue cantando a todas partes. Nana decreta distancia… y siesta. ¿La apoyas?',
   l:{t:'Decreto distancia y siesta',f:{e:-9,b:3}},r:{t:'Que sigan cantando',f:{e:4,m:-4}}},
- {id:'exceso-tesoro',reqStat:{k:'m',min:72},p:'beerus-rey',peso:26,t:'Tu Tesoro rebosa de oro y el Rey Beerus duerme encima cobrando peaje. ¿Gastas en obras o lo dejas cobrar?',
+ {id:'exceso-tesoro',reqStat:{k:'m',min:72},p:'beerus-rey',peso:26,t:'El Tesoro rebosa y el Rey Beerus duerme sobre el oro cobrando peaje. ¿Gastas en obras?',
   l:{t:'Gasto el oro en obras',f:{m:-9,e:5}},r:{t:'Dejo que Beerus cobre',f:{m:4,e:-5}}},
- {id:'exceso-defensa',reqStat:{k:'c',min:72},p:'guardia',peso:26,t:'Tu Defensa es tan alta que la guardia desfila para todo y asusta al reino. ¿Les ordenas descansar?',
+ {id:'exceso-defensa',reqStat:{k:'c',min:72},p:'guardia',peso:26,t:'La guardia desfila para todo y asusta al reino. Vega: «Orden perfecta». ¿Les ordenas descansar?',
   l:{t:'Ordeno descanso a la guardia',f:{c:-9,e:4}},r:{t:'Desfile de honor diario',f:{c:4,m:-5}}},
- {id:'exceso-magia',reqStat:{k:'b',min:72},p:'muse',peso:26,t:'La Magia está descontrolada: flotan muebles y la sopa canta. Muse pide bajarla con calma. ¿Lo haces?',
+ {id:'exceso-magia',reqStat:{k:'b',min:72},p:'muse',peso:26,t:'Flotan muebles, decretos y una silla con corona. Muse: «Bajémosla con calma, porfa».',
   l:{t:'Bajo la Magia con calma',f:{b:-9,c:3}},r:{t:'Que flote todo, me gusta',f:{b:4,e:-4}}}
- ,{id:'tilo-1',p:'tilo',minDia:4,peso:9,t:'Tilo, el mensajero, trae 40 cartas del pueblo y pregunta si responderán como reino. ¿Respondes o lo dejas a él?',
+ ,{id:'tilo-1',p:'tilo',minDia:4,peso:9,t:'Tilo llega jadeando con 40 cartas del pueblo y un farol apagado. «¿Respondemos como reino?»',
   l:{t:'Respondemos como reino',f:{e:5,m:-3,f:'aldeanos'}},r:{t:'Responde tú, Tilo',f:{e:3,c:-2}}},
- {id:'tilo-2',p:'tilo',minDia:5,peso:9,t:'Tilo perdió una carta y trajo tres ajenas; una advierte no firmar nada del patito. ¿Las lees o las devuelves?',
+ {id:'tilo-2',p:'tilo',minDia:5,peso:9,t:'Tilo perdió una carta y trajo tres ajenas; una advierte no firmar nada del patito. ¿Las lees?',
   l:{t:'Leo las tres cartas',f:{b:4,e:-2,flag:'cartaAviso'}},r:{t:'Devuelve las cartas ajenas',f:{e:3,b:-2}}},
- {id:'tilo-3',p:'tilo',minDia:7,peso:9,t:'Tilo pide poner faroles en cada calle para que el pueblo no camine a oscuras. ¿Pagas todos o solo la plaza?',
+ {id:'tilo-3',p:'tilo',minDia:7,peso:9,t:'Tilo señala las calles oscuras. «Faroles para todos o solo plaza bonita?» ¿Qué pagas?',
   l:{t:'Faroles en todas las calles',f:{e:4,b:3,m:-5,f:'aldeanos'}},r:{t:'Faroles solo en la plaza',f:{e:2,m:-2}}},
- {id:'bruna-1',p:'bruna',minDia:5,peso:9,t:'Bruna, la herrera, propone que guardia y Gremio compartan taller para cuidar la muralla. ¿Lo decretas?',
+ {id:'bruna-1',p:'bruna',minDia:5,peso:9,t:'Bruna propone taller compartido entre guardia y Gremio. «Menos orgullo, más muralla». ¿Lo decretas?',
   l:{t:'Decreto taller compartido',f:{c:5,e:-3,f:'guardia'}},r:{t:'Que se turnen sin decreto',f:{c:3,m:-2}}},
- {id:'bruna-2',p:'bruna',minDia:6,peso:9,t:'Bruna hizo herraduras para las gallinas dimensionales y propone un desfile. ¿Lo haces o las reserva a la guardia?',
+ {id:'bruna-2',p:'bruna',minDia:6,peso:9,t:'Bruna hizo herraduras para las gallinas dimensionales y propone desfile. ¿Desfile o guardia?',
   l:{t:'Hago desfile de gallinas',f:{e:5,c:-3}},r:{t:'Herraduras solo para guardia',f:{c:4,e:-2}}},
- {id:'bruna-3',p:'bruna',minDia:8,peso:9,t:'Bruna encontró metal de estrella: alcanza para escudos de la guardia o una campana que se oiga hasta casa.',
+ {id:'bruna-3',p:'bruna',minDia:8,peso:9,t:'Bruna halló metal de estrella: escudos para la guardia o una campana que se oiga hasta casa.',
   l:{t:'Hago escudos de estrella',f:{c:6,m:-4}},r:{t:'Hago la campana de casa',f:{e:4,b:3,c:-3,flag:'campanaCasa'}}},
- {id:'ondina-1',p:'ondina',minDia:6,peso:9,t:'Ondina canta tan desafinado que despierta Estrellas de Luz del susto. ¿La dejas cantar o le pides suavidad?',
+ {id:'ondina-1',p:'ondina',minDia:6,peso:9,t:'Ondina canta tan desafinado que las Estrellas despiertan del susto. «¡Funciona!» ¿La dejas seguir?',
   l:{t:'Canta fuerte, Ondina',f:{b:5,e:-3,f:'marea'}},r:{t:'Canta suave, por favor',f:{e:3,b:-2}}},
- {id:'ondina-2',p:'ondina',minDia:7,peso:9,t:'Ondina quiere enseñar canto a los niños del reino, aunque desafina. ¿Le das las clases o a la sirena afinada?',
+ {id:'ondina-2',p:'ondina',minDia:7,peso:9,t:'Ondina quiere dar clases de canto a los niños, aunque desafina. ¿Clases con ella o con la guardiana?',
   l:{t:'Clases con Ondina',f:{e:5,b:2,m:-3}},r:{t:'Clases con la sirena afinada',f:{b:4,e:-3,f:'marea',fv:-1}}},
- {id:'ondina-3',p:'ondina',minDia:9,peso:9,t:'Ondina confiesa que desafina a propósito: su nota verdadera abre portales peligrosos. ¿Le pides cantar bien?',
+ {id:'ondina-3',p:'ondina',minDia:9,peso:9,t:'Ondina baja la voz. «Desafino a propósito: mi nota verdadera abre portales peligrosos». ¿Le pides cantar bien?',
   l:{t:'Canta bien, te cuidamos',f:{b:6,e:-3,flag:'notaOndina'}},r:{t:'Sigue desafinando, es seguro',f:{e:4,b:-2}}},
- {id:'tesorero-1',p:'tesorero',minDia:3,peso:9,t:'Bóveda, tu tesorero, avisa que las velas mágicas cuestan como tres puentes. ¿Recortas el gasto?',
-  l:{t:'Recorto el gasto de velas',f:{m:6,e:-3}},r:{t:'No recorto: el reino brilla',f:{b:3,m:-4}}},
- {id:'tesorero-2',p:'tesorero',minDia:5,peso:9,t:'Bóveda propone cobrar impuesto por aplaudir; Ondina debería 40,000 aplausos. ¿Apruebas ese impuesto?',
+ {id:'tesorero-1',p:'tesorero',minDia:3,peso:9,t:'Bóveda cerró el libro: los retratos reales se comen medio presupuesto en marcos dorados. «¿Recortamos lujos?»',
+  l:{t:'Recorto marcos dorados',f:{m:6,e:-3}},r:{t:'Que sigan brillando',f:{b:3,m:-4}}},
+ {id:'tesorero-2',p:'tesorero',minDia:5,peso:9,t:'Bóveda propone impuesto por aplaudir; Ondina debería 40,000 aplausos. «Está en el libro». ¿Lo apruebas?',
   l:{t:'Rechazo impuesto en aplausos',f:{e:4,m:-3,f:'marea'}},r:{t:'Apruebo cobrar aplausos',f:{m:6,e:-4,f:'marea',fv:-1}}},
- {id:'tesorero-3',p:'tesorero',minDia:8,peso:9,t:'Bóveda encontró cartas sin enviar de la Primera Reina Alba. ¿Las lees para conocer su historia o las cierras?',
+ {id:'tesorero-3',p:'tesorero',minDia:8,peso:9,t:'Bóveda encontró cartas sin enviar de la Primera Reina Alba. «Nunca salieron». ¿Las lees?',
   l:{t:'Leo las cartas de Alba',f:{b:4,e:2,m:-3,flag:'cartasAlba'}},r:{t:'Cierra las cartas, Bóveda',f:{m:3,b:-3}}},
- {id:'faro-1',p:'faro',minDia:7,peso:9,t:'Faro cuida la luz desde hace 90 años y cuenta que Alba gobernó sola y apagó el reino. ¿Le pides la historia?',
+ {id:'faro-1',p:'faro',minDia:7,peso:9,t:'Faro cuida la luz hace 90 años. «Alba gobernó sola y el reino se apagó». ¿Le pides la historia?',
   l:{t:'Cuéntame la historia de Alba',f:{b:4,e:-2,flag:'historiaAlba'}},r:{t:'Gracias, no quiero historia',f:{e:3,b:2,m:-3}}},
- {id:'faro-2',p:'faro',minDia:8,peso:9,t:'Faro pide que alguien cuide el faro una noche; Muse se ofrece pero se duerme flotando. ¿Lo cuidas tú?',
+ {id:'faro-2',p:'faro',minDia:8,peso:9,t:'Faro pide relevo una noche; Muse se ofrece y se duerme flotando. ¿Cuidas el faro tú?',
   l:{t:'Yo cuido el faro esta noche',f:{b:5,e:-3}},r:{t:'Muse y yo nos turnamos',f:{e:4,b:2,c:-2}}},
- {id:'faro-3',p:'faro',minDia:10,peso:9,t:'Faro ve la luz de tu casa entre dimensiones y dice que la corona la está mirando. ¿Extrañas volver?',
+ {id:'faro-3',p:'faro',minDia:10,peso:9,t:'Faro ve la luz de tu casa entre dimensiones. «La corona también la está mirando». ¿Extrañas volver?',
   l:{t:'Sí, extraño mi casa',f:{e:4,b:-2,flag:'deseoCasa'}},r:{t:'Mi casa ya es Luz Eterna',f:{b:4,e:-2,flag:'deseoQuedarse'}}},
- {id:'runa-1',p:'runa',minDia:6,peso:9,t:'Runa muestra su mapa vivo: la corona dibujó una línea desde Luz Eterna hasta la sala de tu casa. ¿La sigues?',
+ {id:'runa-1',p:'runa',minDia:6,peso:9,t:'El mapa vivo de Runa dibuja una línea de Luz Eterna a la sala de tu casa. ¿La sigues?',
   l:{t:'Sigue esa línea, Runa',f:{b:5,m:-3,flag:'lineaCorona'}},r:{t:'No confío en mapas vivos',f:{c:3,b:-3}}},
- {id:'runa-2',p:'runa',minDia:8,peso:9,t:'Runa y el mercader discuten si cobrar peaje por usar portales. Tú decides: ¿portales libres o peaje chico?',
+ {id:'runa-2',p:'runa',minDia:8,peso:9,t:'Runa y el mercader discuten peaje de portales. Tú decides: ¿portales libres o peaje chico?',
   l:{t:'Decreto portales libres',f:{b:4,e:3,m:-4}},r:{t:'Cobro un peaje chiquito',f:{m:6,b:-4,e:-2}}},
- {id:'runa-3',p:'runa',minDia:10,peso:9,t:'El mapa de Runa muestra huellas del patito cruzando todo el reino: alguien cuidaba tu ruta. ¿Te cuidaba o vigilaba?',
+ {id:'runa-3',p:'runa',minDia:10,peso:9,t:'El mapa muestra huellas del patito cruzando todo el reino. Alguien cuidaba tu ruta… o la vigilaba.',
   l:{t:'El patito nos cuidaba',f:{e:4,b:3,flag:'verdadPatito'}},r:{t:'El patito nos vigilaba',f:{c:3,b:-2}}},
- {id:'bigotes-1',p:'bigotes',minDia:6,peso:9,t:'Tu espía felino avisa que el Rey Beerus cobrará tributo con intereses de siesta. ¿Negocias o esperas el cobro?',
+ {id:'bigotes-1',p:'bigotes',minDia:6,peso:9,t:'Bigotes avisa desde el tejado. «Beerus cobrará tributo con intereses de siesta». ¿Negocias?',
   l:{t:'Negocio con Rey Beerus',f:{m:-3,e:3,flag:'deudaBeerus'}},r:{t:'Que intente cobrar',f:{c:3,e:-3}}},
- {id:'bigotes-2',p:'bigotes',minDia:8,peso:9,t:'Bigotes espió al patito y lo vio llorar a solas practicando despedidas. ¿Le agradeces o crees que actúa?',
+ {id:'bigotes-2',p:'bigotes',minDia:8,peso:9,t:'Bigotes espió al patito y lo vio llorar a solas practicando despedidas. ¿Le agradeces el informe?',
   l:{t:'Gracias por el informe',f:{e:3,b:3,flag:'patitoTriste'}},r:{t:'Seguro está actuando',f:{b:2,e:-2}}},
- {id:'bigotes-3',p:'bigotes',minDia:10,peso:9,t:'Bigotes pide medalla y retirarse; Nana ya firmó su pensión en atún. ¿Lo retiras o le pides una última misión?',
+ {id:'bigotes-3',p:'bigotes',minDia:10,peso:9,t:'Bigotes pide medalla y retiro; Nana ya firmó su pensión en atún. ¿Lo retiras o una última misión?',
   l:{t:'Medalla, pensión y retiro',f:{e:5,m:-4}},r:{t:'Una última misión, Bigotes',f:{c:5,e:-3}}},
- {id:'alba-1',p:'alba',minDia:10,peso:14,t:'Alba, eco de la Primera Reina, confiesa: «Goberné sola y partí el reino. No repitan mi error». ¿Qué respondes?',
+ {id:'alba-1',p:'alba',minDia:10,peso:14,t:'Alba, eco de la Primera Reina, no se acerca al trono. «Goberné sola y partí el reino. No repitan mi error».',
   l:{t:'Gobernaremos de a dos',f:{e:5,b:3,flag:'leccionAlba'}},r:{t:'Yo puedo gobernar solo',f:{b:4,e:-5}}},
- {id:'alba-2',p:'alba',minDia:11,peso:14,t:'Alba revela la verdad: Muse solo era mensajero de la corona, que buscaba dos corazones para gobernar juntos.',
+ {id:'alba-2',p:'alba',minDia:11,peso:14,t:'Alba mira a Muse flotando lejos. «Él solo era mensajero. La corona buscaba dos corazones».',
   l:{t:'Muse merece saber la verdad',f:{e:4,b:2,flag:'verdadMuse'}},r:{t:'Guardo el secreto por ahora',f:{b:4,e:-3}}},
- {id:'cad-puente',reqFlag:'puenteReparado',unaVez:true,p:'tilo',minDia:7,peso:60,t:'Como reparaste el puente, el mercado volvió y una Estrella de Luz despertó con el tráfico. ¿La tomas?',
+ {id:'cad-puente',reqFlag:'puenteReparado',unaVez:true,p:'tilo',minDia:7,peso:60,t:'Como reparaste el puente, el mercado volvió y una Estrella despertó con el tráfico. ¿La tomas?',
   l:{t:'Tomo la Estrella para la corona',f:{frag:1,e:-2}},r:{t:'Cobro peaje de una sonrisa',f:{e:5,m:-2}}},
- {id:'cad-gallinas',reqFlag:'gallinasLibres',unaVez:true,p:'bruna',minDia:7,peso:60,t:'Las gallinas con herraduras de Bruna trajeron una Estrella de Luz. ¿La recibes o las nombras oficiales?',
+ {id:'cad-gallinas',reqFlag:'gallinasLibres',unaVez:true,p:'bruna',minDia:7,peso:60,t:'Las gallinas que dejaste sueltas volvieron con una Estrella de Luz en el pico. ¿La tomas o las nombras oficiales?',
   l:{t:'Recibo la Estrella de las gallinas',f:{frag:1,c:-3}},r:{t:'Gallinas oficiales del reino',f:{e:5,c:2,m:-3}}},
- {id:'cad-sopa',reqFlag:'recetaSopa',unaVez:true,p:'tilo',minDia:8,peso:60,t:'La sopa de Doña Lumen llegó al reino felino y resultó ser receta de la Primera Reina. ¿La haces oficial?',
+ {id:'cad-sopa',reqFlag:'recetaSopa',unaVez:true,p:'tilo',minDia:8,peso:60,t:'Tilo trae la olla de Doña Lumen: su sopa resultó receta de la Primera Reina. ¿La haces oficial?',
   l:{t:'Sopa oficial de Luz Eterna',f:{e:6,m:-3,flag:'sopaReino'}},r:{t:'Guardo la receta en el trono',f:{e:3,b:3}}},
- {id:'cad-deuda-beerus',reqFlag:'deudaBeerus',unaVez:true,p:'nana-princesa',minDia:9,peso:60,t:'Nana negoció tu deuda con Beerus: pagas con siestas y él perdona los intereses. ¿Aceptas o pagas atún premium?',
+ {id:'cad-deuda-beerus',reqFlag:'deudaBeerus',unaVez:true,p:'nana-princesa',minDia:9,peso:60,t:'Nana negoció tu deuda con Beerus: pagas con siestas y él perdona intereses. ¿Aceptas o atún premium?',
   l:{t:'Acepto pagar con siestas',f:{e:5,m:2,b:-3}},r:{t:'Pago atún premium y gano Estrella',f:{m:-6,e:3,frag:1}}},
- {id:'cad-muse-ayuda',reqFlag:'confianzaMuse',unaVez:true,p:'muse',minDia:10,peso:60,t:'Muse admite que nunca pidió ayuda y te pregunta si lo ayudas a ser un consejero de verdad. ¿Qué le dices?',
+ {id:'cad-muse-ayuda',reqFlag:'confianzaMuse',unaVez:true,p:'muse',minDia:10,peso:60,t:'Muse deja de flotar en círculos. «Nunca pedí ayuda. ¿Me ayudas a ser consejero de verdad?»',
   l:{t:'Claro, Muse: juntos',f:{e:5,b:3,flag:'museConfia'}},r:{t:'Ya eres de la familia',f:{e:6,b:-2,flag:'museConfia'}}},
- {id:'cad-patito-verdad',reqFlag:'notaPatito',unaVez:true,p:'patito',minDia:9,peso:60,t:'El patito confiesa: su contrato le pasaría a él solo el peso de gobernar, para que no les pase a ustedes.',
+ {id:'cad-patito-verdad',reqFlag:'notaPatito',unaVez:true,p:'patito',minDia:9,peso:60,t:'El patito guarda el contrato. «Me pasaría el peso a mí solo. Para que no les pase a ustedes».',
   l:{t:'No cargarás solo, patito',f:{e:5,b:2,flag:'verdadPatito'}},r:{t:'¿Y si firmo igual?',f:{m:4,b:-3,flag:'verdadPatito'}}},
- {id:'cad-casa',reqFlag:'deseoCasa',unaVez:true,p:'companero',minDia:9,peso:60,t:'{COMP} encontró una puerta que huele a su casa y propone mirarla sin abrirla todavía. ¿Aceptas?',
+ {id:'cad-casa',reqFlag:'deseoCasa',unaVez:true,p:'companero',minDia:9,peso:60,t:'{COMP} encontró una puerta que huele a casa. «Solo miramos, ¿va? Sin abrir todavía».',
   l:{t:'Solo miramos, juntos',f:{e:5,b:-2}},r:{t:'La cerramos hasta el juicio',f:{b:4,e:-3}}}
 
 ];
@@ -2344,8 +2559,8 @@ const CARTAS_NUEVAS=[
 const DESBLOQUEO_PERSONAJE={
  tilo:{dia:4,pista:'Un mensajero con farol aparece cuando el reino empieza a moverse (día 4).'},
  bruna:{dia:5,pista:'Una herrera golpea la muralla desde el día 5.'},
- tesorero:{dia:3,pista:'Alguien con monocle cuenta el tesoro desde el día 3.'},
- ondina:{flag:'mini_canto',dia:7,pista:'La prima desafinada se acerca tras el canto de sirenas (o el día 7).'},
+ tesorero:{dia:3,pista:'Alguien con monóculo cuenta el tesoro desde el día 3.'},
+ ondina:{flag:'mini_canto',dia:7,pista:'Ondina se acerca tras el canto de sirenas (o el día 7).'},
  faro:{dia:7,pista:'Un farero dimensional enciende su luz el día 7.'},
  runa:{flag:'mapaMercader',dia:8,pista:'Una cartógrafa sigue el mapa del mercader (o llega el día 8).'},
  bigotes:{flag:'espiaGato',dia:9,pista:'Un espía felino se deja ver tras interrogar al gato (o el día 9).'},
@@ -2366,7 +2581,7 @@ function revisarDesbloqueosPersonaje(){
   if(meta.personajesDesbloqueados.includes(k))continue;
   if(condicionPersonaje(k)){
    meta.personajesDesbloqueados.push(k);guardarMeta();
-   avisar('✨ ¡Personaje nuevo en Luz Eterna! '+PERSONAJES[k]+' entra a la historia.',4200);
+   avisar('✨ ¡Personaje nuevo en Luz Eterna! '+nombrePersonaje(k)+' entra a la historia.',4200);
    fx('carta_rara');sonido(988);
   }
  }
@@ -2440,10 +2655,10 @@ const PROTECCIONES={
 const LOGROS=[
  {id:'primera-caida',n:'Primera caída',d:'Cae un reinado y el otro toma la corona.'},
  {id:'sucesion-completa',n:'Dinastía de dos',d:'Usa las dos sucesiones de la corona en una historia.'},
- {id:'codicia',n:'Morir de codicia',d:'Termina por exceso de Tesoro. Jugar mal también es contenido.'},
- {id:'adorado',n:'Demasiado amado',d:'Termina asfixiado por el amor del Pueblo.'},
- {id:'golpe',n:'Jubilado con honores',d:'Tu propia guardia te da golpe de estado.'},
- {id:'portales-sopa',n:'Portales en la sopa',d:'Descontrola la Magia hasta el final.'},
+ {id:'codicia',n:'Morir de codicia',d:'Termina por exceso de Tesoro. Jugar mal también es contenido.',secreto:true},
+ {id:'adorado',n:'Demasiado amado',d:'Termina asfixiado por el amor del Pueblo.',secreto:true},
+ {id:'golpe',n:'Jubilado con honores',d:'Tu propia guardia te da golpe de estado.',secreto:true},
+ {id:'portales-sopa',n:'Portales en la cocina',d:'Descontrola la Magia hasta el final.',secreto:true},
  {id:'presagio-ok',n:'Presagio cumplido',d:'Cumple el objetivo opcional de un presagio.'},
  {id:'protegido',n:'Salvado por la campana',d:'Una protección de un uso te rescata de la caída.'},
  {id:'mini-tres',n:'Majestad juguetona x3',d:'Gana los tres minijuegos en una historia.'},
@@ -2460,19 +2675,19 @@ function ganarLogro(id){
 }
 
 const CARTA_CRISIS={id:'crisis',p:'grieta',temporizador:12,invertida:true,
- t:'¡Crisis de la grieta! Todo se invirtió: deslizar a la izquierda hará lo de la derecha y al revés. Decide ya cómo cerrarla.',
+ t:'¡Crisis de la grieta! Todo se invirtió: izquierda hará lo de la derecha y al revés. Decide ya cómo cerrarla.',
  l:{t:'Sello la grieta con Magia',f:{b:-5,c:4}},r:{t:'La enfrento a escobazos',f:{c:-6,e:3,frag:1}}};
 const CARTA_ACERTIJO={id:'acertijo',p:'gremio',
- t:'Acertijo de la Maestra del Gremio: ¿qué pesa más, una corona con culpa o una estrella con prisa? Elige tu respuesta.',
- l:{t:'Pesa más la corona con culpa',f:{b:5,frag:1,f:'gremios',flag:'acertijoBien'}},
+ t:'La Maestra del Gremio pregunta: «¿Qué pesa más, una corona con culpa o una estrella con prisa?»',
+ l:{t:'Pesa más la corona con culpa',f:{b:5,m:-3,frag:1,f:'gremios',flag:'acertijoBien'}},
  r:{t:'Pesa más la estrella con prisa',f:{b:-6,e:2,flag:'acertijoMal'}}};
 const OBJETIVOS=[
  {id:'frag8',n:'Luz Eterna brilla',d:'Arco de fortalecer Luz Eterna: reúne 8 Estrellas de Luz en un mismo reinado.',desbloquea:'extra-sirena',carta:'La sirena dorada'},
  {id:'faccion4',n:'Favorito del reino',d:'Arco del reino: lleva un grupo de Luz Eterna a reputación +4.',desbloquea:'extra-audiencia',carta:'Audiencia secreta'},
- {id:'patito',n:'Descubre al patito',d:'Arco del secreto del Patito: hazte su aliado.',desbloquea:'extra-patito',carta:'La confesión del patito'},
+ {id:'patito',n:'El visitante',d:'Arco del visitante: gana su confianza.',desbloquea:'extra-patito',carta:'La confesión del patito'},
  {id:'minijuego',n:'Majestad juguetona',d:'Arco de la traición de Beerus: gana cualquier minijuego y entra al torneo felino.',desbloquea:'extra-gatos',carta:'Torneo de siestas'},
  {id:'juicio',n:'Sobrevive al juicio',d:'Arco de la grieta: llega vivo al juicio del día 12.',desbloquea:'extra-grieta',carta:'El mapa de la grieta'},
- {id:'verdad',n:'La verdad del patito',d:'Arco del misterio: descubre qué quiere el patito en realidad.',desbloquea:'extra-alba',carta:'El eco de Alba'},
+ {id:'verdad',n:'Lo que carga el visitante',d:'Arco del misterio: descubre qué carga el visitante en realidad.',desbloquea:'extra-alba',carta:'El eco de Alba'},
  {id:'elenco',n:'Reino completo',d:'Conoce a 18 personajes de Luz Eterna en tu colección.',desbloquea:'extra-tilo',carta:'La carta que faltaba'},
  {id:'puente',n:'Efecto mariposa',d:'Una decisión chica vuelve grande: completa la cadena del puente o las gallinas.',desbloquea:'extra-bigotes',carta:'Informe del Capitán'}];
 function asegurarMeta(){
@@ -2517,7 +2732,7 @@ function aprenderPista(id,txt){
 function registrarDiario(c,lado,antes,diaN){
  if(!S)return;S.diario=Array.isArray(S.diario)?S.diario:[];
  const ef={};STATS.forEach(([k])=>{const d=S.stats[k]-(antes[k]||0);if(d)ef[k]=d});
- S.diario.push({dia:diaN,quien:c.nombre||PERSONAJES[c.p]||'Luz Eterna',
+ S.diario.push({dia:diaN,quien:c.nombre||nombrePersonaje(c.p)||'Luz Eterna',
   resp:lado===null?'⏳ Se acabó el tiempo':(c[lado]&&c[lado].t)||'',ef});
  S.diario=S.diario.slice(-5);
 }
@@ -2608,7 +2823,7 @@ const CAUSAS_FINAL={
 
 /* ===== alma: historial, carta dorada, modos, sonidos, datos ===== */
 const CARTA_DORADA={id:'dorada',p:'mercader',dorada:true,tramposo:true,
- t:'Carta dorada opcional: el mercader y Beerus proponen todo o nada. Si juegas, puedes ganar mucho o perder mucho.',
+ t:'Carta dorada opcional: mercader y Beerus proponen todo o nada. Puedes ganar mucho o perder mucho.',
  l:{t:'Juego: todo o nada',f:{flag:'doradaAcepta'}},
  r:{t:'No juego la carta dorada',f:{b:-3,m:3,flag:'doradaPasa'}}};
 const MODOS=[
@@ -2629,13 +2844,13 @@ function ganarCaos(n){
 }
 function nivelCaos(){return !S||S.caos<=1?'bajo':S.caos===2?'medio':'alto'}
 const FRASES_MUERTE={
- e0:['Doña Lumen trae sopa y dice: «Escuchar al pueblo también era una opción, majestad».',
+ e0:['Doña Lumen en la plaza: «Escuchar al pueblo también era una opción, majestad».',
      'Nana te mira dormida: ella sí sabe cuidar a su gente. Tú, aparentemente, no.'],
  m0:['El mercader te cobra renta por la tienda de campaña. Con intereses dimensionales.',
      'Beerus dejó de cobrarte impuesto. Eso ya es abandono total.'],
  c0:['La Capitana Vega: «La muralla, majestad. Era la muralla».',
      'La criatura de la grieta ahora duerme en tu trono. Ronronea.'],
- b0:['Ni la sirena desafinada te reconoció. Y ella reconoce a todos.',
+ b0:['Ni Ondina te reconoció. Y ella reconoce a todos.',
      'Tu magia se fue sin dejar nota. Grosera.'],
  e100:['Amar sin medida: hermoso, letal y muy de tu pueblo.',
        'La Princesa Nana te corona y te manda a dormir. A la fuerza.'],
@@ -2643,7 +2858,7 @@ const FRASES_MUERTE={
        'Tan rico que la corona pidió vacaciones de ti.'],
  c100:['Tu guardia te jubiló con medalla y todo. Eficiencia, majestad.',
        'La Capitana Vega gobierna bien. Duele admitirlo.'],
- b100:['Portales en la sopa, majestad. En la sopa.',
+ b100:['Portales en la cocina, majestad. En la cocina.',
        'Muse: «Esto ya no es mi departamento».'],
  'juicio-luz-apagada':['La luz quedó a medias y Beerus ya puso una silla para cobrar peaje.',
        'El patito: «En mi línea también». Consuelo nivel patito.']};
@@ -2746,7 +2961,7 @@ function exportarDatos(){
   temporizador:cartaConTemporizador(c)||null,tramposo:!!c.tramposo||
    ['patito','mercader','grieta'].includes(c.p),dorada:!!c.dorada,invertida:!!c.invertida,
   izquierda:{texto:c.l.t,efectos:c.l.f},derecha:{texto:c.r.t,efectos:c.r.f}});
- return{version:'0.8',
+ return{version:'1.2',
   aventura:CARTAS.map(c=>limpia(c,'base')),
   nuevas:CARTAS_NUEVAS.map(c=>({...limpia(c,'v08'),solo:c.solo||null,reqFlag:c.reqFlag||null,
    reqStat:c.reqStat||null,peso:c.peso||10})),
@@ -2797,6 +3012,7 @@ window.CC={get S(){return S},get meta(){return meta},get musicaOn(){return music
  MODOS,exportarDatos,sonidoPersonaje,fraseMuerte,nivelCaos,
  rellenarMazo,candidatasBolsa,sacarDeBolsa,puntosPreview,revisarMuerte,sucesion,
  ganarProteccion,ganarLogro,cartaPresagio,cartaAnuncio,cartaLegado,abrirColeccion,
+ nombrePersonaje,lineaPractica,ecosBanderas,avisar,cargarPista,
  condicionPersonaje,revisarDesbloqueosPersonaje,objetivoActo,
  fijarStats(o){Object.assign(S.stats,o);statsPrev=null;pintarStats()},
  fijarFragmentos(n){S.fragmentos=n;pintarStats()},protagonista,companero,generarPrologo};
