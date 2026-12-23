@@ -715,7 +715,7 @@ body.textoGrande .opcion{font-size:19px;line-height:1.2;padding:9px 13px}
   </div>
   <div id="modos"></div>
   <div class="record" id="recordMenu"></div>
-  <div class="version">v5.0 · Reyes de Luz Eterna</div>
+  <div class="version">v5.1 · Reyes de Luz Eterna</div>
  </section>
 
  <!-- PARTIDA -->
@@ -864,7 +864,7 @@ body.textoGrande .opcion{font-size:19px;line-height:1.2;padding:9px 13px}
 <script src="audio-12.js"></script>
 <script>
 "use strict";
-/* Corona celestial v5.0 — X y Y, reyes de Luz Eterna.
+/* Corona celestial v5.1 — X y Y, reyes de Luz Eterna.
    Historia nueva de Equis + dinamicas Lapse/Reigns: vista previa por magnitud,
    bolsa ponderada, sucesion X<->Y, presagios, protecciones y coleccion. */
 /* ============ iconos SVG ============ */
@@ -1799,7 +1799,7 @@ function nuevaVida(heroe){
  meta.protagonista=heroe;guardarMeta();
  const stats=heroe==='x'?{e:56,m:56,c:44,b:44}:{e:44,m:44,c:56,b:56};
  if(meta.ngPlus)for(const k in stats)stats[k]=Math.round(stats[k]+(50-stats[k])*.3);
- if(meta.desafioSemilla){const r=meta.desafioSemilla%17;stats.e=44+r;stats.m=56-r;stats.c=44+((r*3)%13);stats.b=56-((r*3)%13);meta.desafioSemilla=null;guardarMeta()}
+ let esDesafioDiario=false;if(meta.desafioSemilla){const r=meta.desafioSemilla%17;stats.e=44+r;stats.m=56-r;stats.c=44+((r*3)%13);stats.b=56-((r*3)%13);meta.desafioSemilla=null;esDesafioDiario=true;guardarMeta()}
  S={version:4,protagonista:heroe,stats,decisiones:0,mazo:[],corona:1,caos:0,
     fragmentos:0,facciones:{aldeanos:0,guardia:0,gremios:0,marea:0},consejoDia:0,
     anterior:null,terminada:false,flags:{},actoVisto:actoDe(1),
@@ -1809,7 +1809,7 @@ function nuevaVida(heroe){
     historiaIdx:0,ultimaHistoriaPos:-99,presagio:null,presagioPendiente:presagioAleatorio().id,
     presagioCumplido:false,legadoPendiente:null,minijuegosAnunciados:[],
     especialesVistos:[],cadenasVistas:[],muertesHistoria:0,
-    encargoPendiente:null,encargoRegreso:null,encargosHechos:[],desafio:nuevoDesafio(0),diario:[],campanita:false};
+    encargoPendiente:null,encargoRegreso:null,encargosHechos:[],desafio:nuevoDesafio(0),diario:[],campanita:false,desafioDiario:esDesafioDiario};
  rellenarMazo();
  generarPrologo(heroe);guardarPartida();mostrar('pJuego');pintarCarta(true);
  if(!meta.prologoVistoV8||cambio)abrirPrologo('Prólogo');
@@ -1999,7 +1999,7 @@ function elegir(lado){
   aplicarStats(ef);
   if(op.f.corona)S.corona=Math.min(3,S.corona+op.f.corona);
   if(op.f.frag)S.fragmentos=Math.min(META_FRAGMENTOS,S.fragmentos+op.f.frag);
-  if(op.f.f)S.facciones[op.f.f]=Math.max(-5,Math.min(5,S.facciones[op.f.f]+(op.f.fv!==undefined?op.f.fv:1)));
+  if(op.f.f){S.facciones[op.f.f]=Math.max(-5,Math.min(5,S.facciones[op.f.f]+(op.f.fv!==undefined?op.f.fv:1)));playSfx('relacion')}
   if(op.f.flag)S.flags[op.f.flag]=true;
   if(c.historia&&({tinta:'tintaArchivo',noctua:'noctuaEstrella',sazon:'sazonSopa',lirio:'lirioTe',umbra:'umbraMapa',ceniza:'cenizaFarol',espina:'espinaFlor',deriva:'derivaRuta',eclipse:'eclipseLuna',velo:'veloTe',coral:'coralCanto',eco:'ecoCoro',sal:'salTe',remolino:'remolinoRuta',locura:'locuraBonita',sueno:'suenoTe',azar:'azarRuta'})[c.p])S.flags[({tinta:'tintaArchivo',noctua:'noctuaEstrella',sazon:'sazonSopa',lirio:'lirioTe',umbra:'umbraMapa',ceniza:'cenizaFarol',espina:'espinaFlor',deriva:'derivaRuta',eclipse:'eclipseLuna',velo:'veloTe',coral:'coralCanto',eco:'ecoCoro',sal:'salTe',remolino:'remolinoRuta',locura:'locuraBonita',sueno:'suenoTe',azar:'azarRuta'})[c.p]]=true;
   if(op.f.prot)ganarProteccion(op.f.prot);
@@ -2013,9 +2013,9 @@ function elegir(lado){
    S.encargosHechos=S.encargosHechos||[];S.encargosHechos.push(c.encargo);S.ultimoEncargo=S.decisiones;
    if(lado==='r'){const nombre=c.encargo==='beerus'?'Beerus':'Nana';
     S.encargoPendiente={quien:c.encargo,en:S.decisiones+6+Math.floor(Math.random()*3),exito:S.stats.m>=32};
-    aviso='🐾 '+nombre+' salió de encargo. Volverá en unas cartas con el resultado.'}
+    aviso='🐾 '+nombre+' salió de encargo. Volverá en unas cartas con el resultado.';playSfx('expedicion-sale')}
    else aviso='🐾 Encargo cancelado. '+(c.encargo==='beerus'?'Beerus':'Nana')+' se queda guardando el trono (durmiendo).'}
-  if(c.regreso){const exitoReg=!S.encargoRegreso||S.encargoRegreso.exito!==false;S.encargoRegreso=null;
+  if(c.regreso){const exitoReg=!S.encargoRegreso||S.encargoRegreso.exito!==false;S.encargoRegreso=null;playSfx('expedicion-regresa');
    if(c.regreso==='nana'&&exitoReg&&!S.campanita){S.campanita=true;
     aviso='🔔 Nana te dejó su Campanita: descarta una carta de relleno sin efectos ni avance de día. Botón bajo la carta, un solo uso.'}}
   if(c.anuncioMini){
@@ -2117,6 +2117,7 @@ function elegir(lado){
  const acto=actoDe(dia());
  if(aviso)avisar(aviso,3400);
  if(acto!==S.actoVisto){S.actoVisto=acto;guardarPartida();
+  if([41,81,121,171].includes(dia())){playSfx('portal');setTimeout(()=>playSfx('cambio-capitulo'),350);setTimeout(()=>playSfx('vestuario'),700)}
   avisar(acto+' — Día '+dia()+' de '+(dia()<=40?40:dia()<=80?80:dia()<=120?120:dia()<=170?170:230),3600)}
  if(S.pendienteMinijuego){
   const tipo=S.pendienteMinijuego;
@@ -2162,7 +2163,7 @@ function ecosBanderas(clave){
 }
 function terminar(clave){
  detenerTemporizador();
- pistaFinal=['juicio-legendarios','juicio-casa','juicio-corona-muse','juicio-pueblo','juicio-marea','juicio-gatos'].includes(clave)?'final-bueno':'final-malo';
+ const finalBueno=['juicio-legendarios','juicio-casa','juicio-corona-muse','juicio-pueblo','juicio-marea','juicio-gatos','juicio-secreto'].includes(clave);pistaFinal=dia()>=171?(finalBueno?'cap5-final-bueno':'cap5-final-malo'):(finalBueno?'final-bueno':'final-malo');
  playSfx(pistaFinal==='final-bueno'?'final-nuevo':'golpe');
  S.terminada=true;limpiarAvisos();const f=FINALES[clave];
  if(clave.startsWith('juicio'))cumplirObjetivo('juicio');
@@ -2274,45 +2275,72 @@ $('btnConsejo').onclick=()=>{if(!S)return;
  const tramposo=['patito','mercader','grieta'].includes(c.p);
  avisar('🐾 '+nombreComp()+' y Muse: «Cuida tu '+debil[1]+' ('+debil[2]+'). Desliza a la '+mejor+'.» Dirección exacta ▲/▼ por 5 cartas.',5200,'consejo');
  sonido(760)};
-/* musica de Manus: 12 pistas/24 efectos/voces reutilizados en 5 capitulos
-   como placeholders con crossfade. Ranuras preparadas para sustituir por
-   32 pistas, 30 voces y 18 efectos nuevos sin tocar el motor:
-   cap1 menu/partida/peligro/caos/historia/juicio/finales/minijuegos,
-   cap2 historia+partida, cap3 caos+peligro, cap4 sirenas, cap5 caos+historia,
-   duelos peligro, dinamicas partida, festivales carta-dorada. */
-const AUDIO_RANURAS={cap1:'partida',cap2:'historia',cap3:'caos',cap4:'sirenas',cap5:'caos',
- duelo:'peligro',festival:'carta-dorada',dinamicas:'partida',
- futuras:{pistas:32,voces:30,efectos:18}};
+/* musica v5.1: 12 pistas originales cap.1 + 32 pistas nuevas de Drive
+   (capitulos 2-5, minijuegos, festival, desafio, galeria, creditos),
+   30 voces nuevas y 18 efectos nuevos en audio-14.js bajo demanda.
+   Cada pista web baja solo cuando toca; fallback a placeholders si falla. */
+const AUDIO_RANURAS={cap1:'partida',cap2:'cap2-partida',cap3:'cap3-partida',
+ cap4:'cap4-partida',cap5:'cap5-partida',duelo:'cap5-duelo-final',
+ festival:'festival',galeria:'galeria',creditos:'creditos',
+ desafioDiario:'desafio-diario',integradas:{pistas:32,voces:30,efectos:18}};
 let musicaOn=false,pistaActual=null,pistaFinal=null,musicaFade=null;
+let pistaOverlay=null,pistaTemporal=null,pistaTemporalHasta=-1;
 const musA=new Audio(),musB=new Audio();
 [musA,musB].forEach(a=>{a.loop=true;a.preload='auto'});
 let musActiva=musA,musInactiva=musB;
 function volumenMusica(){return .55*(meta.ajustes.volumen/100)}
+function capituloDe(d){d=d||dia();return d<=40?1:d<=80?2:d<=120?3:d<=170?4:5}
+function pistaMinijuego(){
+ const tipo=MG.tipo,motor=MG.motor||tipo,cap=capituloDe();
+ if(tipo==='duelo')return 'minijuego-duelo-patito';
+ if(tipo==='duelo-oscuro')return 'cap3-duelo-oscuros';
+ if(tipo==='duelo-remolino')return 'cap4-duelo-marea';
+ if(tipo==='duelo-locura')return 'cap5-duelo-final';
+ if(cap===5)return 'minijuego-locura';
+ if(cap===4)return 'minijuego-acuatico';
+ if(motor==='memoria'||tipo==='cocina'&&false)return 'minijuego-memoria';
+ if(motor==='equilibra')return 'minijuego-equilibra';
+ if(motor==='portales')return 'minijuego-portales';
+ if(motor==='gatos')return 'minijuego-carrera-gatos';
+ if(['cocina','forja','siembra','decretos'].includes(tipo))return 'minijuego-oficios';
+ if(['mapa','navega','pesca'].includes(tipo))return 'minijuego-viaje';
+ if(motor==='canto')return cap>=4?'minijuego-acuatico':'sirenas';
+ if(tipo==='atrapa')return 'minijuego-atrapa';
+ if(tipo==='esquiva')return 'minijuego-esquiva';
+ return 'minijuego-accion';
+}
 function pistaDeseada(){
  if(document.getElementById('pFinal').classList.contains('activa'))return pistaFinal||'final-malo';
- if(typeof MG!=='undefined'&&MG)return MG.motor==='atrapa'?'minijuego-atrapa':MG.motor==='esquiva'?'minijuego-esquiva':'sirenas';
+ if(pistaOverlay)return pistaOverlay;
+ if(typeof MG!=='undefined'&&MG)return pistaMinijuego();
  if(!document.getElementById('pJuego').classList.contains('activa')||!S)return 'menu';
- const c=cartaActual();
+ if(pistaTemporal&&S.decisiones<=pistaTemporalHasta)return pistaTemporal;
+ if(S.desafioDiario&&dia()===1)return 'desafio-diario';
+ const c=cartaActual(),cap=capituloDe();
  if(c&&c.dorada)return 'carta-dorada';
- if(c&&['sirena','ondina','coral','eco','marea-alta','perla','brisa','abismo','sal','remolino'].includes(c.p))return 'sirenas';
+ const peligro=STATS.some(([k])=>S.stats[k]<20||S.stats[k]>80);
+ if(cap===1){
+  if(c&&['sirena','ondina'].includes(c.p))return 'sirenas';
+  if(c&&c.historia)return 'historia';
+  if(S.caos>=3)return 'caos';
+  if(peligro)return 'peligro';
+  return 'partida';
+ }
  if(dia()>=226)return 'juicio';
- if(dia()>170)return c&&c.historia?'historia':'caos';
- if(dia()>120)return 'sirenas';
- if(dia()>80)return c&&c.historia?'historia':'caos';
- if(dia()>40)return c&&c.historia?'historia':'partida';
- if(c&&c.historia)return 'historia';
- if(S.caos>=3)return 'caos';
- if(STATS.some(([k])=>S.stats[k]<20||S.stats[k]>80))return 'peligro';
- return 'partida';
+ if(peligro||S.caos>=4)return 'cap'+cap+'-peligro';
+ if(c&&c.historia)return 'cap'+cap+'-historia';
+ return 'cap'+cap+'-partida';
 }
 const PISTAS={menu:'audio-1.js',partida:'audio-2.js',peligro:'audio-3.js',caos:'audio-4.js',
  historia:'audio-5.js',juicio:'audio-6.js','final-bueno':'audio-7.js','final-malo':'audio-8.js',
  'minijuego-atrapa':'audio-9.js','minijuego-esquiva':'audio-10.js',sirenas:'audio-11.js',
- 'carta-dorada':'audio-13.js'};
+ 'carta-dorada':'audio-13.js',
+ 'cap2-duelo-brujula':'audio-20.js','cap2-historia':'audio-21.js','cap2-partida':'audio-22.js','cap2-peligro':'audio-23.js','cap3-duelo-oscuros':'audio-24.js','cap3-historia':'audio-25.js','cap3-partida':'audio-26.js','cap3-peligro':'audio-27.js','cap4-duelo-marea':'audio-28.js','cap4-historia':'audio-29.js','cap4-partida':'audio-30.js','cap4-peligro':'audio-31.js','cap5-duelo-final':'audio-32.js','cap5-final-bueno':'audio-33.js','cap5-final-malo':'audio-34.js','cap5-historia':'audio-35.js','cap5-partida':'audio-36.js','cap5-peligro':'audio-37.js','creditos':'audio-38.js','desafio-diario':'audio-39.js','festival':'audio-40.js','galeria':'audio-41.js','minijuego-accion':'audio-42.js','minijuego-acuatico':'audio-43.js','minijuego-carrera-gatos':'audio-44.js','minijuego-duelo-patito':'audio-45.js','minijuego-equilibra':'audio-46.js','minijuego-locura':'audio-47.js','minijuego-memoria':'audio-48.js','minijuego-oficios':'audio-49.js','minijuego-portales':'audio-50.js','minijuego-viaje':'audio-51.js'};
 const cargandoPista={};
 function cargarPista(nombre){
  if(window.AUDIO_MANUS&&AUDIO_MANUS.musica[nombre])return Promise.resolve(true);
  if(cargandoPista[nombre])return cargandoPista[nombre];
+ if(!PISTAS[nombre])return Promise.resolve(false);
  cargandoPista[nombre]=new Promise(res=>{
   const sc=document.createElement('script');sc.src=PISTAS[nombre];
   sc.onload=()=>res(!!(window.AUDIO_MANUS&&AUDIO_MANUS.musica[nombre]));
@@ -2333,14 +2361,17 @@ async function actualizarMusica(){
  const deseada=pistaDeseada();
  if(deseada===pistaActual&&!musActiva.paused)return;
  const token=++musicaToken;
- const ok=await cargarPista(deseada);
+ let ok=await cargarPista(deseada);
+ if(!ok){const fb=deseada.startsWith('cap')?'partida':deseada.startsWith('minijuego')?'sirenas':'menu';
+  if(fb!==deseada){ok=await cargarPista(fb);if(ok){/* placeholder mientras baja la buena */}}}
  if(!ok||token!==musicaToken||!musicaOn||!meta.ajustes.musica)return;
  if(pistaDeseada()!==deseada){actualizarMusica();return}
  pistaActual=deseada;
- if(S&&dia()>=220)precargarPistas(['juicio','final-bueno','final-malo']);
- if(S&&S.caos>=2)precargarPistas(['caos']);
+ if(S&&dia()>=220)precargarPistas(['juicio','cap5-final-bueno','cap5-final-malo']);
+ if(S&&S.caos>=2)precargarPistas([capituloDe()===1?'caos':'cap'+capituloDe()+'-peligro']);
+ if(S&&[38,39,78,79,118,119,168,169].includes(dia()))precargarPistas(['cap'+(capituloDe()+1)+'-partida','cap'+(capituloDe()+1)+'-historia']);
  const entrante=musInactiva,saliente=musActiva;
- entrante.src=AUDIO_MANUS.musica[deseada];entrante.loop=true;entrante.volume=0;
+ entrante.src=AUDIO_MANUS.musica[deseada]||AUDIO_MANUS.musica.partida||AUDIO_MANUS.musica.menu;entrante.loop=true;entrante.volume=0;
  entrante.play().catch(()=>{});
  musActiva=entrante;musInactiva=saliente;
  clearInterval(musicaFade);
@@ -2356,21 +2387,45 @@ function musica(encender){
  if(!musicaOn){musicaToken++;clearInterval(musicaFade);[musA,musB].forEach(a=>a.pause());pistaActual=null;return}
  actualizarMusica();
 }
+let bundleAudioCargando=null;
+function cargarBundleAudio(){
+ if(window.AUDIO_MANUS&&AUDIO_MANUS.sfx.portal)return Promise.resolve(true);
+ if(bundleAudioCargando)return bundleAudioCargando;
+ bundleAudioCargando=new Promise(res=>{
+  const sc=document.createElement('script');sc.src='audio-14.js';
+  sc.onload=()=>res(!!(window.AUDIO_MANUS&&AUDIO_MANUS.sfx.portal));
+  sc.onerror=()=>{bundleAudioCargando=null;res(false)};
+  document.head.appendChild(sc)});
+ return bundleAudioCargando;
+}
+addEventListener('pointerdown',()=>cargarBundleAudio(),{once:true});
+function sonarData(src,vol){try{const a=new Audio(src);a.volume=vol*(meta.ajustes.volumen/100);a.play().catch(()=>{})}catch(e){}}
 function playSfx(nombre){
- if(!meta.ajustes.sonido||!huboGesto||!AUDIO_MANUS.sfx[nombre])return;
- try{const a=new Audio(AUDIO_MANUS.sfx[nombre]);a.volume=.8*(meta.ajustes.volumen/100);a.play().catch(()=>{})}catch(e){}
+ if(!meta.ajustes.sonido||!huboGesto)return;
+ if(AUDIO_MANUS.sfx[nombre]){sonarData(AUDIO_MANUS.sfx[nombre],.8);return}
+ cargarBundleAudio().then(ok=>{if(ok&&AUDIO_MANUS.sfx[nombre])sonarData(AUDIO_MANUS.sfx[nombre],.8)});
 }
 const VOZ_PERSONAJE={muse:'muse','muse-heroe':'muse',beerus:'beerus','beerus-rey':'beerus',
  nana:'nana','nana-princesa':'nana',patito:'patito',sirena:'sirena',ondina:'sirena',
  alba:'hab1',grieta:'hab2',guardia:'hab3',gremio:'hab4',aldeano:'hab5',tesorero:'hab6',
- mercader:'hab7',faro:'hab8'};
+ mercader:'hab7',faro:'hab8',
+ prisma:'prisma',brasa:'brasa',raiz:'raiz',brujula:'brujula',
+ tinta:'tinta',noctua:'noctua',sazon:'sazon',lirio:'lirio',
+ 'x-oscuro':'x-oscuro','y-oscura':'y-oscura',umbra:'umbra',ceniza:'ceniza',
+ espina:'espina',deriva:'deriva',eclipse:'eclipse',velo:'velo',
+ coral:'coral','marea-alta':'marea',perla:'perla',brisa:'espuma',eco:'eco',
+ abismo:'abismo',sal:'salitre',remolino:'ancla',
+ locura:'cuarta',reloj:'orbita',espejo:'reves',gravedad:'gravedad',
+ 'eco-inverso':'eco',laberinto:'paradoja',sueno:'cometa',azar:'paradoja'};
 function playVoz(p){
- const clave=VOZ_PERSONAJE[p];if(!clave||!meta.ajustes.sonido||!huboGesto||!AUDIO_MANUS.voz[clave])return false;
- try{const a=new Audio(AUDIO_MANUS.voz[clave]);a.volume=.9*(meta.ajustes.volumen/100);a.play().catch(()=>{});return true}catch(e){return false}
+ const clave=VOZ_PERSONAJE[p];if(!clave||!meta.ajustes.sonido||!huboGesto)return false;
+ if(AUDIO_MANUS.voz[clave]){sonarData(AUDIO_MANUS.voz[clave],.9);return true}
+ cargarBundleAudio().then(ok=>{if(ok&&AUDIO_MANUS.voz[clave])sonarData(AUDIO_MANUS.voz[clave],.9)});
+ return true;
 }
 /* pausa y overlays */
 function abrirOv(id){$(id).classList.add('activa')}
-function cerrarOv(id){$(id).classList.remove('activa');setTimeout(bombearAvisos,60)}
+function cerrarOv(id){$(id).classList.remove('activa');if(id==='ovReino'&&pistaOverlay){pistaOverlay=null;actualizarMusica()}setTimeout(bombearAvisos,60)}
 document.querySelectorAll('[data-cerrar]').forEach(b=>b.onclick=()=>cerrarOv(b.dataset.cerrar));
 function pintarInfoPausa(){
  if(!S){$('infoPausaDinamicas').innerHTML='';return}
@@ -2797,6 +2852,7 @@ const HUMOR_MALDICION=[
  '🌑 Maldición de un grupo enojado: alguien llenó el formulario de «fastidiar a la corona» por triplicado.',
  '🌑 Un grupo enemigo te manda mala suerte con acuse de recibo.'];
 function eventosDeDia(){
+ alCambiarDiaDinamicas();
  /* entre dias: avisos y bendiciones; nada castiga sin eleccion */
  if(Math.random()<0.55){
   avisar(HUMOR_GRIETA[Math.floor(Math.random()*HUMOR_GRIETA.length)]+' (Solo fue un susto: la grieta avisa, no cobra.)',3400);fx('carta_rara')}
@@ -3048,7 +3104,7 @@ function mgBoton(txt,x,y,clase,fn){const b=document.createElement('button');
 let MG=null;
 function abrirMinijuego(tipo){
  const def=MINIJUEGOS[tipo];if(!def)return;
- MG={tipo,fase:'intro',pausado:false,puntos:0,golpes:0,raf:null,inicio:0,restante:def.dur,ultimoFrame:0,ocultoEn:0,
+ MG={tipo,motor:def.motor||tipo,fase:'intro',pausado:false,puntos:0,golpes:0,raf:null,inicio:0,restante:def.dur,ultimoFrame:0,ocultoEn:0,
      notas:[],pedazos:[],ultimoPedazo:0,x:50,terminado:false};
  $('mgTitulo').textContent=def.titulo;
  $('mgInstruccion').innerHTML=def.inst;
@@ -3060,7 +3116,7 @@ function abrirMinijuego(tipo){
  $('mgMuse').style.display='none';$('mgCirculo').style.display='none';$('mgFragmento').style.display='none';
  $('mgBotonNota').style.display='none';
  $('btnMgAccion').textContent='¡A jugar!';
- abrirOv('ovMinijuego');fx('carta_rara');actualizarMusica();
+ abrirOv('ovMinijuego');fx('carta_rara');if((def.motor||tipo)==='duelo')playSfx('duelo-inicio');actualizarMusica();
 }
 function mgEscenario(){return $('mgEscenario').getBoundingClientRect()}
 function mgMoverFragmento(){
@@ -3106,9 +3162,9 @@ function empezarMinijuego(){
     $('mgMarcador').textContent='Memoria: '+MG.paso+' / 4';
     if(MG.paso>=4)terminarMinijuego(true)}
    else terminarMinijuego(false)}));
-  MG.seq.forEach((idx,k)=>setTimeout(()=>{if(!MG||MG.tipo!=='cocina'||!MG.botones)return;const b=MG.botones[idx];if(!b)return;
+  MG.seq.forEach((idx,k)=>setTimeout(()=>{if(!MG||!MG.botones)return;const b=MG.botones[idx];if(!b)return;
    b.classList.add('brilla');sonido(523+idx*90);setTimeout(()=>b.classList.remove('brilla'),420)},500+k*520));
-  setTimeout(()=>{if(MG&&MG.tipo==='cocina')MG.mostrando=false},500+4*520);
+  setTimeout(()=>{if(MG)MG.mostrando=false},500+4*520);
   $('mgMarcador').textContent='Mira el orden…';
  }
  if(MG.motor==='duelo'){
@@ -3172,9 +3228,9 @@ function empezarMinijuego(){
     $('mgMarcador').textContent='Receta: '+MG.paso+' / 4';
     if(MG.paso>=4)terminarMinijuego(true)}
    else terminarMinijuego(false)}));
-  MG.seq.forEach((idx,k)=>setTimeout(()=>{if(!MG||MG.tipo!=='cocina'||!MG.botones)return;const b=MG.botones[idx];if(!b)return;
+  MG.seq.forEach((idx,k)=>setTimeout(()=>{if(!MG||!MG.botones)return;const b=MG.botones[idx];if(!b)return;
    b.classList.add('brilla');setTimeout(()=>b.classList.remove('brilla'),380)},500+k*520));
-  setTimeout(()=>{if(MG&&MG.tipo==='cocina')MG.mostrando=false},500+4*520);
+  setTimeout(()=>{if(MG)MG.mostrando=false},500+4*520);
   $('mgMarcador').textContent='Mira la receta…';
  }
  if(MG.tipo==='mapa'){
@@ -3352,7 +3408,7 @@ function terminarMinijuego(gana){
   else{S.stats[premio[0]]=Math.max(6,S.stats[premio[0]]-5);
    consecuencia='Pierdes <b>5 '+STATS.find(x=>x[0]===premio[0])[1]+'</b>. Fallo suave.'}}
  $('mgResultado').innerHTML=(gana?def.gana:def.pierde)+'<br>'+consecuencia;
- fx(gana?'minijuego_gana':'minijuego_pierde',$('mgEscenario'));
+ fx(gana?'minijuego_gana':'minijuego_pierde',$('mgEscenario'));if((MG.motor||tipo)==='duelo'&&gana)playSfx('duelo-ganado');
  vibrar(gana?[35,50,35]:70);sonido(gana?880:262);
  if(!S.minijuegosHechos)S.minijuegosHechos=[];
  if(!S.minijuegosHechos.includes(tipo))S.minijuegosHechos.push(tipo);
@@ -4535,7 +4591,7 @@ function aprenderPista(id,txt){
  asegurarMeta();
  if(meta.pistas.includes(id))return;
  meta.pistas.push(id);guardarMeta();
- avisar('🔎 Pista guardada para esta y tus próximas vidas: '+txt,4200);fx('destello');
+ avisar('🔎 Pista guardada para esta y tus próximas vidas: '+txt,4200);fx('destello');playSfx('secreto');
 }
 function registrarDiario(c,lado,antes,diaN){
  if(!S)return;S.diario=Array.isArray(S.diario)?S.diario:[];
@@ -4854,8 +4910,8 @@ function abrirReino(){
  h+='<h3>🖼️ Galería</h3><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">';
  for(const k of Object.keys(PERSONAJES)){const tiene=meta.coleccion.includes(k);
   h+='<img src="'+ARTE[k]+'" alt="'+(tiene?nombrePersonaje(k):'Sin descubrir')+'" style="width:100%;border-radius:10px;'+(tiene?'':'filter:brightness(0) opacity(.55)')+'">'}
- h+='</div><h3>🎵 Música</h3><p>12 pistas de Manus según el momento: menú, calma, peligro, juicio y finales. Se activa tras el primer toque y se controla en Ajustes.</p>';
- $('reinoContenido').innerHTML=h;abrirOv('ovReino');ligarDinamicas();
+ h+='</div><h3>🎵 Música</h3><p>44 pistas según el momento: cada capítulo, minijuegos, festival, desafío diario, galería y créditos. Se activa tras el primer toque y se controla en Ajustes.</p>';
+ $('reinoContenido').innerHTML=h;pistaOverlay='galeria';actualizarMusica();playSfx('mapa');abrirOv('ovReino');ligarDinamicas();
 }
 function postalFinal(){
  const tit=$('finalTitulo').textContent||'Corona celestial';
@@ -4879,7 +4935,7 @@ function postalFinal(){
 }
 function creditos(){
  $('reinoContenido').innerHTML='<h3>👑 Créditos</h3><p><b>Corona celestial</b></p><p>Historia e ideas: Equis y Muse.</p><p>Música y sonidos: creados por Equis en Manus.</p><p>Arte anime, textos cortos y motor: Muse con Equis.</p><p>Beerus y Nana: los gatos de la casa, reyes vecinos.</p><p>Gracias por gobernar cinco mundos. Fin de la saga.</p>';
- abrirOv('ovReino');
+ pistaOverlay='creditos';actualizarMusica();abrirOv('ovReino');
 }
 
 
@@ -4905,34 +4961,41 @@ function ligarDinamicas(){
  const bd=$('btnDecreto');if(bd)bd.onclick=()=>{if(!S)return avisar('Empieza una partida primero.',3000);
   const ops=[['Faroles siempre','e'],['Mercado libre','m'],['Muralla amable','c'],['Magia cuidada','b']];
   const [n,k]=ops[Math.floor(Math.random()*ops.length)];
-  S.decreto={n,k,hasta:dia()+5};guardarPartida();avisar('📜 Decreto: '+n+' por 5 días. '+STATS.find(x=>x[0]===k)[1]+' +1 cada día.',4200);abrirReino()};
+  S.decreto={n,k,hasta:dia()+5};guardarPartida();playSfx('decreto');avisar('📜 Decreto: '+n+' por 5 días. '+STATS.find(x=>x[0]===k)[1]+' +1 cada día.',4200);abrirReino()};
  const bp=$('btnProyecto');if(bp)bp.onclick=()=>{asegurarMeta();meta.proyectos=meta.proyectos||[];
   const sig=PROYECTOS.find(p=>!meta.proyectos.includes(p[0]));
   if(!sig)return avisar('🏗️ Todos los proyectos están construidos.',3600);
   if(!S||S.stats.m<sig[2]+8)return avisar('🏗️ '+sig[1]+' cuesta '+sig[2]+' Tesoro. Junta más.',3600);
   S.stats.m-=sig[2];S.stats[sig[3]]=Math.min(100,S.stats[sig[3]]+6);
-  meta.proyectos.push(sig[0]);guardarMeta();guardarPartida();pintarStats();
+  meta.proyectos.push(sig[0]);guardarMeta();guardarPartida();pintarStats();playSfx('proyecto');
   avisar('🏗️ Proyecto construido: '+sig[1]+'. Se ve en tu mapa.',4200);abrirReino()};
  const be=$('btnExpedicion');if(be)be.onclick=()=>{if(!S)return avisar('Empieza una partida primero.',3000);
   if(S.expedicion)return avisar('🐾 Ya hay una expedición fuera.',3200);
   const quien=Math.random()<.5?'Beerus':'Nana';
-  S.expedicion={quien,regresa:S.decisiones+15};guardarPartida();
+  S.expedicion={quien,regresa:S.decisiones+15};guardarPartida();playSfx('expedicion-sale');
   avisar('🐾 '+quien+' sale de expedición. Regresa en 15 decisiones con algo.',4200);abrirReino()};
  const bi=$('btnInvestigar');if(bi)bi.onclick=()=>{asegurarMeta();
   if(!S||S.fragmentos<3)return avisar('🔮 Investigar cuesta 3 Estrellas.',3600);
-  S.fragmentos-=3;meta.investigacion=(meta.investigacion||0)+1;guardarMeta();guardarPartida();pintarStats();
+  S.fragmentos-=3;meta.investigacion=(meta.investigacion||0)+1;guardarMeta();guardarPartida();pintarStats();playSfx('investigacion');
   avisar('🔮 Investigación nivel '+meta.investigacion+': protección extra al empezar.',4200);abrirReino()};
  const bdes=$('btnDesafio');if(bdes)bdes.onclick=()=>{
   const hoy=new Date();const semilla=hoy.getFullYear()*10000+(hoy.getMonth()+1)*100+hoy.getDate();
   meta.desafioSemilla=semilla;guardarMeta();cerrarOv('ovReino');
-  avisar('📅 Desafío diario '+semilla+': mismos medidores para todos hoy.',4200);nuevaVida()};
+  playSfx('desafio-diario');avisar('📅 Desafío diario '+semilla+': mismos medidores para todos hoy.',4200);nuevaVida()};
 }
 function alCambiarDiaDinamicas(){
  if(!S)return;
+ if(dia()%5===1&&dia()>1)playSfx('clima');
+ if(S.expedicion&&S.decisiones>=S.expedicion.regresa){const quien=S.expedicion.quien;S.expedicion=null;
+  S.fragmentos=Math.min(META_FRAGMENTOS,S.fragmentos+1);playSfx('expedicion-regresa');
+  avisar('🐾 '+quien+' regresó de expedición con 1 Estrella.',4200)}
+ if(dia()>80&&dia()<=120){const antes=S.rivalidad==null?50:S.rivalidad;
+  S.rivalidad=Math.max(0,Math.min(100,antes+(S.stats.e>=45&&S.stats.b>=45?-4:3)));
+  if(S.rivalidad>antes)playSfx('rivalidad-oscura')}
  if(S.decreto&&dia()<=S.decreto.hasta){S.stats[S.decreto.k]=Math.min(100,S.stats[S.decreto.k]+1)}
  if(S.decreto&&dia()>S.decreto.hasta){avisar('📜 Terminó el decreto: '+S.decreto.n+'.',3600);S.decreto=null}
  if(dia()%15===0&&!S.flags['festival'+dia()]){S.flags['festival'+dia()]=true;
-  S.stats.e=Math.min(100,S.stats.e+4);avisar('🎉 ¡Festival en la plaza! Pueblo +4.',4200);fx('celebracion')}
+  S.stats.e=Math.min(100,S.stats.e+4);avisar('🎉 ¡Festival en la plaza! Pueblo +4.',4200);fx('celebracion');playSfx('festival');pistaTemporal='festival';pistaTemporalHasta=S.decisiones+5;actualizarMusica()}
 }
 
 window.CC={get S(){return S},get meta(){return meta},get musicaOn(){return musicaOn},get pistaActual(){return pistaActual},actualizarMusica,playSfx,
@@ -4945,7 +5008,7 @@ window.CC={get S(){return S},get meta(){return meta},get musicaOn(){return music
  MODOS,exportarDatos,sonidoPersonaje,fraseMuerte,nivelCaos,
  rellenarMazo,candidatasBolsa,sacarDeBolsa,puntosPreview,revisarMuerte,sucesion,
  ganarProteccion,ganarLogro,cartaPresagio,cartaAnuncio,cartaLegado,abrirColeccion,
- nombrePersonaje,lineaPractica,ecosBanderas,avisar,cargarPista,
+ nombrePersonaje,lineaPractica,ecosBanderas,avisar,cargarPista,pistaDeseada,capituloDe,cargarBundleAudio,PISTAS,AUDIO_RANURAS,
  condicionPersonaje,revisarDesbloqueosPersonaje,objetivoActo,
  fijarStats(o){Object.assign(S.stats,o);statsPrev=null;pintarStats()},
  fijarFragmentos(n){S.fragmentos=n;pintarStats()},protagonista,companero,generarPrologo};

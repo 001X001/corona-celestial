@@ -299,3 +299,22 @@ letra chica sin cambios.
 ## v5.0 — Saga completa
 
 5 capítulos, 230 días, 1150 decisiones, 709 cartas, 46 minijuegos, 18 finales. X/Y con vestuario por capítulo. Música actual reutilizada por capítulo/estado; ranuras listas para pistas nuevas.
+
+Entrega v5.1 música completa (2026-12-23): Equis subió a Google Drive
+carpeta «Musica corona celestial» 4 ZIP con los 80 archivos pedidos
+(32 pistas, 30 voces, 18 efectos, nombres exactos). Pistas procesadas
+a loops de 40 s con crossfade cola→cabeza, loudnorm -16 LUFS y 64 kbps
+estéreo; voces 0.6 s y efectos 0.88 s normalizados. Integradas por
+capítulo/estado/minijuego/personaje/dinámica: cap.2-5 partida, peligro,
+historia y duelos; finales cap.5; minijuegos acción/acuatico/carrera/
+duelo patito/equilibra/locura/memoria/oficios/portales/viaje; festival,
+desafío diario, galería y créditos. Voces nuevas para Prisma a Azar y
+efectos de portal, cambio de capítulo, vestuario, decreto, proyecto,
+clima, expedición, investigación, rivalidad oscura, secreto, mapa,
+relación, inventario, festival y duelo. Web: cada pista baja bajo
+demanda (audio-20.js a audio-51.js), voces/efectos en audio-14.js tras
+primer toque; fuente única autocontenida sincronizada. Correcciones:
+MG.motor se asigna al abrir minijuego y la secuencia de memoria ya no
+depende de cocina; dinámicas de día ahora se ejecutan (clima, festival,
+expedición regresa con Estrella, rivalidad oscura se mueve). Verificación
+Chromium móvil/escritorio 24/24, 32/32 pistas decodifican, cero consola.
