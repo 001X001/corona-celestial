@@ -649,7 +649,7 @@ body.textoGrande .opcion{font-size:19px;line-height:1.2;padding:9px 13px}
  #botones .accion svg{width:20px;height:20px}
 }
 
-/* v3.0 animaciones buenas, ligeras */
+/* v5.0 animaciones buenas, ligeras */
 #carta{transition:box-shadow .25s}
 #carta.sello::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-size:96px;font-weight:900;color:rgba(255,215,106,.9);text-shadow:0 4px 24px rgba(0,0,0,.6);animation:selloPop .45s ease-out;pointer-events:none;z-index:5}
 @keyframes selloPop{0%{transform:scale(2.2) rotate(-14deg);opacity:0}45%{opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:0}}
@@ -715,7 +715,7 @@ body.textoGrande .opcion{font-size:19px;line-height:1.2;padding:9px 13px}
   </div>
   <div id="modos"></div>
   <div class="record" id="recordMenu"></div>
-  <div class="version">v3.0 · Reyes de Luz Eterna</div>
+  <div class="version">v5.0 · Reyes de Luz Eterna</div>
  </section>
 
  <!-- PARTIDA -->
@@ -864,7 +864,7 @@ body.textoGrande .opcion{font-size:19px;line-height:1.2;padding:9px 13px}
 <script src="audio-12.js"></script>
 <script>
 "use strict";
-/* Corona celestial v3.0 — X y Y, reyes de Luz Eterna.
+/* Corona celestial v5.0 — X y Y, reyes de Luz Eterna.
    Historia nueva de Equis + dinamicas Lapse/Reigns: vista previa por magnitud,
    bolsa ponderada, sucesion X<->Y, presagios, protecciones y coleccion. */
 /* ============ iconos SVG ============ */
@@ -901,7 +901,20 @@ const PERSONAJES={x:'X · tu pareja',y:'Y · tu pareja','x-rey':'X · rey de Luz
  'x-oscuro':'X oscuro · rey de Poncitlán oscuro','y-oscura':'Y oscura · reina de Poncitlán oscuro',
  umbra:'Umbra · cartógrafa de sombras',ceniza:'Ceniza · herrera oscura',
  espina:'Espina · jardinera de espinas',deriva:'Deriva · capitana de la niebla',
- eclipse:'Eclipse · astrónomo de la luna roja',velo:'Velo · sanador oscuro'};
+ eclipse:'Eclipse · astrónomo de la luna roja',velo:'Velo · sanador oscuro',
+ coral:'Coral · reina sirena','marea-alta':'Marea Alta · capitana guardiana sirena',
+ perla:'Perla · bibliotecaria sirena',brisa:'Brisa Marina · cocinera sirena',
+ eco:'Eco · cantora sirena',abismo:'Abismo · astrónoma sirena',
+ sal:'Sal · sanadora sirena',remolino:'Remolino · pirata sirena',
+ 'x-cap1':'X · rey de Luz Eterna','y-cap1':'Y · reina de Luz Eterna',
+ 'x-cap2':'X · diplomático dimensional','y-cap2':'Y · diplomática dimensional',
+ 'x-cap3':'X · Poncitlán oscuro','y-cap3':'Y · Poncitlán oscuro',
+ 'x-cap4':'X · mundo de sirenas','y-cap4':'Y · mundo de sirenas',
+ locura:'Locura · reina de la cuarta dimensión',reloj:'Reloj · ministro del tiempo',
+ espejo:'Espejo · consejera de espejos',gravedad:'Gravedad · capitana de la gravedad',
+ 'eco-inverso':'Eco Inverso · cantora al revés',laberinto:'Laberinto · cartógrafo imposible',
+ sueno:'Sueño · sanadora de sueños',azar:'Azar · pirata del azar',
+ 'x-cap5':'X · cuarta dimensión','y-cap5':'Y · cuarta dimensión'};
 function nombrePersonaje(k){
  if(k==='patito'&&((typeof meta!=='undefined'&&meta&&Array.isArray(meta.pistas)&&meta.pistas.includes('patito'))||
    (typeof S!=='undefined'&&S&&S.flags&&(S.flags.verdadPatito||S.flags.patitoAliado))))
@@ -910,8 +923,8 @@ function nombrePersonaje(k){
 }
 const FACCIONES={aldeanos:'Aldeanos de Luz Eterna',guardia:'Guardia de la Corona',
  gremios:'Gremios',marea:'Corte de la Marea'};
-const META_FRAGMENTOS=120;
-const DIAS_REINADO=120,DECISIONES_REINADO=600,SUCESIONES_MAX=8,ESTRELLAS_JUICIO=30;
+const META_FRAGMENTOS=230;
+const DIAS_REINADO=230,DECISIONES_REINADO=1150,SUCESIONES_MAX=14,ESTRELLAS_JUICIO=50;
 
 /* ============ cartas de aventura ============ */
 /* C(retrato, texto, opciónIzq, efectosIzq, opciónDer, efectosDer)
@@ -1032,7 +1045,15 @@ const ACTOS=[[1,'Capítulo 1 · Reyes de golpe','Conoce el reino y junta tu prim
  [81,'Poncitlán oscuro · Luna roja','El portal te trae a casa, pero oscura'],
  [91,'Poncitlán oscuro · Dos coronas','X e Y oscuros gobiernan con miedo'],
  [101,'Poncitlán oscuro · Faroles','El pueblo despierta calle por calle'],
- [111,'Poncitlán oscuro · Juicio de dos mundos','Descanso, perdón y última decisión']];
+ [111,'Poncitlán oscuro · Juicio de dos mundos','Descanso, perdón y última decisión'],
+ [121,'Mundo de sirenas · Marea profunda','Otro portal, olor a mar y canción'],
+ [136,'Mundo de sirenas · Canto perdido','El reino sirena pierde su canto'],
+ [151,'Mundo de sirenas · Cuatro mundos','Faroles, sopa y rutas entre mundos'],
+ [166,'Mundo de sirenas · Juicio final','Cuatro mundos, un solo canto'],
+ [171,'Cuarta dimensión · Gobierno de la locura','Reglas que cambian, faroles flotantes'],
+ [191,'Cuarta dimensión · Cinco mundos','Todos vuelven por portales chiquitos'],
+ [211,'Cuarta dimensión · Locura bonita','Gobernar sin apagar a nadie'],
+ [226,'Cuarta dimensión · Juicio final','Cinco mundos, una mano']];
 function actoDe(d){let a=ACTOS[0][1];ACTOS.forEach(([desde,n])=>{if(d>=desde)a=n});return a}
 function objetivoActo(d){let o=ACTOS[0][2];ACTOS.forEach(([desde,n,obj])=>{if(d>=desde)o=obj});return o}
 function H(id,dia,p,t,lt,lf,rt,rf){const c=C(p,t,lt,lf,rt,rf);c.id=id;c.dia=dia;c.historia=true;return c}
@@ -1278,6 +1299,226 @@ H('h3-118',118,'aldeano',"La plaza oscura enciende su primer farol sola.",
 H('h3-119',119,'muse',"«Mañana juicio en dos mundos. No ignoro a nadie».",
  "Nadie ignorado",{"e": 4, "m": -2},"Gracias, Muse",{"m": 3, "e": -2}),
 H('h3-120',120,'protagonista',"Juicio final: dos coronas, dos mundos, una mano.",
+ "Nos quedamos",{"e": 2, "b": 2, "flag": "juicioQueda"},"Seguimos en tres mundos",{"b": 4, "e": 2, "flag": "juicioEntrega"}),
+H('h4-121',121,'muse',"Otro portal. Huele a mar y a canción.",
+ "Entramos",{"e": 4, "m": -2, "flag": "capitulo4"},"Canción primero",{"m": 3, "e": -2}),
+H('h4-122',122,'protagonista',"Bajo el agua, pero respiramos. Magia amable.",
+ "A nadar",{"b": 4, "e": -2},"A gobernar",{"c": 3, "b": -2}),
+H('h4-123',123,'coral',"«Reina Coral. Bienvenidos a la Marea profunda».",
+ "Gracias, Coral",{"e": 4, "m": -2},"Reino hermoso",{"m": 3, "e": -2}),
+H('h4-124',124,'companero',"«X e Y, reyes también bajo el agua».",
+ "Reyes acuáticos",{"b": 4, "e": -2},"Contigo siempre",{"c": 3, "b": -2}),
+H('h4-125',125,'beerus',"Mira los peces. Los peces lo miran. Tregua.",
+ "Tregua felina",{"e": 4, "m": -2},"Peces a salvo",{"m": 3, "e": -2}),
+H('h4-126',126,'nana',"Duerme en una concha gigante. Suya.",
+ "Concha de Nana",{"b": 4, "e": -2},"Concha libre",{"c": 3, "b": -2}),
+H('h4-127',127,'marea-alta',"«Capitana Marea Alta. Aquí manda la corriente».",
+ "Corriente amiga",{"e": 4, "m": -2},"Mando yo",{"m": 3, "e": -2}),
+H('h4-128',128,'perla',"«Biblioteca submarina. Los libros no se mojan».",
+ "A leer",{"b": 4, "e": -2},"Libros secos",{"c": 3, "b": -2}),
+H('h4-129',129,'brisa',"«Cocina marina: hoy sopa de tregua, otra vez».",
+ "Sopa marina",{"e": 4, "m": -2},"Menú nuevo",{"m": 3, "e": -2}),
+H('h4-130',130,'eco',"Canta y las burbujas bailan en orden.",
+ "Coro bonito",{"b": 4, "e": -2},"Burbujas ordenadas",{"c": 3, "b": -2}),
+H('h4-131',131,'abismo',"«Desde el fondo se ven estrellas. Todas».",
+ "Estrellas del fondo",{"e": 4, "m": -2},"Fondo bonito",{"m": 3, "e": -2}),
+H('h4-132',132,'sal',"«Sanadora Sal. Curo con agua y paciencia».",
+ "Gracias, Sal",{"b": 4, "e": -2},"Paciencia marina",{"c": 3, "b": -2}),
+H('h4-133',133,'remolino',"«Pirata Remolino. Cobro peaje en canciones».",
+ "Pago con canción",{"e": 4, "m": -2},"Sin peaje",{"m": 3, "e": -2}),
+H('h4-134',134,'sirena',"Ondina llega nadando: «¡Mi familia, majestades!»",
+ "Familia reunida",{"b": 4, "e": -2},"Hola, Ondina",{"c": 3, "b": -2}),
+H('h4-135',135,'coral',"El reino sirena pierde su canto. Poco a poco.",
+ "Recuperamos canto",{"e": 4, "m": -2},"Escuchamos primero",{"m": 3, "e": -2}),
+H('h4-136',136,'muse',"«Bajo el agua también ignoro menos. Progreso».",
+ "Progreso, Muse",{"b": 4, "e": -2},"Te escuchamos",{"c": 3, "b": -2}),
+H('h4-137',137,'patito',"«Yo firmé con sirenas una vez. Desafinado».",
+ "Sin firmar",{"e": 4, "m": -2},"Aprendemos",{"m": 3, "e": -2}),
+H('h4-138',138,'companero',"«Cuatro mundos y sigues siendo mi casa».",
+ "Mi casa eres tú",{"b": 4, "e": -2},"Siempre",{"c": 3, "b": -2}),
+H('h4-139',139,'beerus-rey',"«Reino submarino, atún infinito. Negocio».",
+ "Atún infinito",{"e": 4, "m": -2},"Atún negociado",{"m": 3, "e": -2}),
+H('h4-140',140,'nana-princesa',"«Siesta submarina obligatoria. De nada».",
+ "Siesta obligatoria",{"b": 4, "e": -2},"Trabajo primero",{"c": 3, "b": -2}),
+H('h4-141',141,'marea-alta',"La corriente trae noticias de Luz Eterna.",
+ "Buenas noticias",{"e": 4, "m": -2},"Corriente mensajera",{"m": 3, "e": -2}),
+H('h4-142',142,'perla',"Un libro viejo cuenta de una corona de mar.",
+ "Leemos historia",{"b": 4, "e": -2},"Corona de mar",{"c": 3, "b": -2}),
+H('h4-143',143,'brisa',"Banquete submarino: Beerus ya probó todo.",
+ "Banquete igual",{"e": 4, "m": -2},"Beerus a dieta",{"m": 3, "e": -2}),
+H('h4-144',144,'eco',"Su nota verdadera abre una ventana de luz.",
+ "Ventana abierta",{"b": 4, "e": -2},"Nota guardada",{"c": 3, "b": -2}),
+H('h4-145',145,'abismo',"«Una estrella nueva también bajo el agua».",
+ "Estrella marina",{"e": 4, "m": -2},"Estrella compartida",{"m": 3, "e": -2}),
+H('h4-146',146,'sal',"Cura la tristeza vieja del reino sirena.",
+ "Reino aliviado",{"b": 4, "e": -2},"Gracias, Sal",{"c": 3, "b": -2}),
+H('h4-147',147,'remolino',"Su barco pirata ahora es biblioteca flotante.",
+ "Biblioteca pirata",{"e": 4, "m": -2},"Barco libre",{"m": 3, "e": -2}),
+H('h4-148',148,'coral',"«Gobernar cantando también cansa. ¿Sabías?»",
+ "Descansa, Coral",{"b": 4, "e": -2},"Canto compartido",{"c": 3, "b": -2}),
+H('h4-149',149,'x-oscuro',"Llega por portal chiquito: «Traje faroles».",
+ "Faroles submarinos",{"e": 4, "m": -2},"Gracias, X",{"m": 3, "e": -2}),
+H('h4-150',150,'y-oscura',"«Aprendí a gobernar sin miedo. Mira».",
+ "Te miro",{"b": 4, "e": -2},"Orgullo total",{"c": 3, "b": -2}),
+H('h4-151',151,'prisma',"«Mapa de cuatro mundos terminado. Casi».",
+ "Casi es logro",{"e": 4, "m": -2},"Mapa enmarcado",{"m": 3, "e": -2}),
+H('h4-152',152,'brujula',"«Ruta entre mundos lista, capitana».",
+ "Ruta abierta",{"b": 4, "e": -2},"Ruta secreta",{"c": 3, "b": -2}),
+H('h4-153',153,'aldeano',"La plaza manda sopa por portal. Caliente.",
+ "Sopa caliente",{"e": 4, "m": -2},"Gracias, plaza",{"m": 3, "e": -2}),
+H('h4-154',154,'guardia',"«Muralla submarina, guardia despierta».",
+ "Guardia despierta",{"b": 4, "e": -2},"Muralla firme",{"c": 3, "b": -2}),
+H('h4-155',155,'gremio',"Traductor de burbujas: ya no insulta. Casi.",
+ "Casi basta",{"e": 4, "m": -2},"Sin traductor",{"m": 3, "e": -2}),
+H('h4-156',156,'grieta',"La grieta trae flores de tres mundos.",
+ "Flores aceptadas",{"b": 4, "e": -2},"Flores guardadas",{"c": 3, "b": -2}),
+H('h4-157',157,'tilo',"Correo entre mundos: sellos de gatos y conchas.",
+ "Correo mixto",{"e": 4, "m": -2},"Correo normal",{"m": 3, "e": -2}),
+H('h4-158',158,'coral',"El canto del reino vuelve, bajito primero.",
+ "Canto bajito",{"b": 4, "e": -2},"Canto fuerte",{"c": 3, "b": -2}),
+H('h4-159',159,'eco',"Coro de sirenas y pueblo. Desafina bonito.",
+ "Bonito igual",{"e": 4, "m": -2},"Coro mixto",{"m": 3, "e": -2}),
+H('h4-160',160,'muse',"«Pido ayuda en cuatro mundos. Récord».",
+ "Récord, Muse",{"b": 4, "e": -2},"Sigue así",{"c": 3, "b": -2}),
+H('h4-161',161,'patito',"Rompe su último contrato. Sin decir nada.",
+ "Aplausos",{"e": 4, "m": -2},"Gracias, patito",{"m": 3, "e": -2}),
+H('h4-162',162,'companero',"«Al juicio final, de la mano. Como siempre».",
+ "De la mano",{"b": 4, "e": -2},"Siempre",{"c": 3, "b": -2}),
+H('h4-163',163,'beerus',"Elige la concha más cómoda del reino. Suya.",
+ "Concha de Beerus",{"e": 4, "m": -2},"Concha libre",{"m": 3, "e": -2}),
+H('h4-164',164,'nana',"Su ronroneo bajo el agua hace burbujas doradas.",
+ "Burbujas doradas",{"b": 4, "e": -2},"Ronroneo mágico",{"c": 3, "b": -2}),
+H('h4-165',165,'coral',"«Cuatro coronas, un solo canto. ¿Gobernamos?»",
+ "Gobernamos juntos",{"e": 4, "m": -2},"Canto compartido",{"m": 3, "e": -2}),
+H('h4-166',166,'abismo',"Las estrellas del fondo ya tienen nombre.",
+ "Nombres bonitos",{"b": 4, "e": -2},"Estrellas nombradas",{"c": 3, "b": -2}),
+H('h4-167',167,'sal',"El reino duerme tranquilo. Primera vez en años.",
+ "Reino tranquilo",{"e": 4, "m": -2},"Gracias, Sal",{"m": 3, "e": -2}),
+H('h4-168',168,'remolino',"«Ya no cobro peaje. Cobro canciones».",
+ "Canción pagada",{"b": 4, "e": -2},"Peaje cancelado",{"c": 3, "b": -2}),
+H('h4-169',169,'muse',"«Mañana juicio en cuatro mundos. No ignoro a nadie».",
+ "Nadie ignorado",{"e": 4, "m": -2},"Gracias, Muse",{"m": 3, "e": -2}),
+H('h4-170',170,'protagonista',"Juicio final: cuatro mundos, una mano.",
+ "Nos quedamos",{"e": 2, "b": 2, "flag": "juicioQueda"},"Seguimos en cuatro mundos",{"b": 4, "e": 2, "flag": "juicioEntrega"}),
+H('h5-171',171,'muse',"El último portal se abre solo. Huele a locura.",
+ "Acepto el reto",{"e": 4, "m": -2, "flag": "capitulo5"},"Con calma",{"m": 3, "e": -2}),
+H('h5-172',172,'protagonista',"Cuarta dimensión: escaleras que suben bajando.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-173',173,'locura',"«Reina Locura. Aquí gobernar es un juego».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-174',174,'companero',"«Cinco mundos y sigues siendo mi casa».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-175',175,'beerus',"Duerme en un reloj flotante. Suyo.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-176',176,'nana',"Su ronroneo dobla una esquina del tiempo.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-177',177,'reloj',"«Ministro Reloj. Llegas tarde y temprano».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-178',178,'espejo',"«Consejera Espejo. Te ves gobernando».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-179',179,'gravedad',"«Capitana Gravedad. Hoy todo flota».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-180',180,'eco-inverso',"Canta al revés y suena precioso.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-181',181,'laberinto',"Su mapa se dobla solo. Igual guía.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-182',182,'sueno',"«Sanadora Sueño. Curo con lunas chicas».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-183',183,'azar',"«Pirata Azar. Cobro en dados y canciones».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-184',184,'locura',"«Gobierno de la locura: reglas que cambian».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-185',185,'muse',"«Aquí empecé ignorando a todos. Perdón».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-186',186,'patito',"«Yo firmé con la locura. Error clásico».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-187',187,'companero',"«Si todo cambia, nosotros no».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-188',188,'beerus-rey',"«Reino de locura, atún eterno. Negocio».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-189',189,'nana-princesa',"«Siesta en cuarta dimensión. Es ley».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-190',190,'reloj',"El tiempo hoy corre en círculos. Bonito.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-191',191,'espejo',"Tu reflejo gobierna mejor que tú. Casi.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-192',192,'gravedad',"La plaza flota un metro. Nadie se asusta.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-193',193,'eco-inverso',"Su coro inverso ordena el caos.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-194',194,'laberinto',"Una calle llega a Luz Eterna. Y a casa.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-195',195,'sueno',"Cura la tristeza vieja de Muse.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-196',196,'azar',"Sus dados hoy salen todos iguales.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-197',197,'locura',"«¿Gobernar la locura o bailarla?»",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-198',198,'x-oscuro',"Llega con faroles flotantes. «Traje luz».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-199',199,'y-oscura',"«Sin miedo también aquí. Mira».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-200',200,'coral',"Llega cantando por un portal de agua.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-201',201,'prisma',"«Mapa de cinco mundos terminado».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-202',202,'brujula',"«Ruta final lista, capitana».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-203',203,'aldeano',"La plaza manda sopa por portal. Caliente.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-204',204,'guardia',"«Muralla flotante, guardia despierta».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-205',205,'gremio',"Traductor de locura: ya no insulta. Casi.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-206',206,'grieta',"La grieta trae flores de cinco mundos.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-207',207,'tilo',"Correo entre mundos: sellos de todos.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-208',208,'locura',"«La locura también quiere faroles».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-209',209,'reloj',"«El juicio final llega a tiempo. Siempre».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-210',210,'espejo',"Cinco reflejos tuyos aplauden bajito.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-211',211,'gravedad',"Todo flota menos tu mano en la mía.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-212',212,'eco-inverso',"Canta el final al revés. Suena a inicio.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-213',213,'laberinto',"El laberinto hoy es una plaza abierta.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-214',214,'sueno',"El reino duerme tranquilo en cinco mundos.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-215',215,'azar',"«Ya no cobro peaje. Cobro canciones».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-216',216,'muse',"«Pido ayuda en cinco mundos. Récord».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-217',217,'patito',"Rompe su último contrato. Sin decir nada.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-218',218,'companero',"«Al juicio final, de la mano. Siempre».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-219',219,'beerus',"Elige el reloj más cómodo. Suyo.",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-220',220,'nana',"Burbujas doradas en cuarta dimensión.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-221',221,'locura',"«Cinco coronas, una locura bonita».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-222',222,'reloj',"«Quedan minutos y años. Tú eliges».",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-223',223,'espejo',"«Te ves en casa. En todos lados».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-224',224,'gravedad',"La corona flota y vuelve a ti.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-225',225,'sueno',"«Descansar también es gobernar».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-226',226,'azar',"Dados iguales: suerte compartida.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-227',227,'muse',"«Mañana juicio final. No ignoro a nadie».",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-228',228,'aldeano',"Cinco plazas encienden faroles a la vez.",
+ "Seguimos gobernando",{"b": 4, "e": -2},"Con calma y luz",{"c": 3, "b": -2}),
+H('h5-229',229,'companero',"«¿Fuimos buenos reyes en cinco mundos?»",
+ "Acepto el reto",{"e": 4, "m": -2},"Con calma",{"m": 3, "e": -2}),
+H('h5-230',230,'protagonista',"Juicio final: cinco mundos, una mano.",
  "Nos quedamos",{"e": 2, "b": 2, "flag": "juicioQueda"},"Compartimos la corona",{"b": 4, "e": 2, "flag": "juicioEntrega"})
 ];
 const ALT={
@@ -1437,7 +1678,7 @@ function cartaPresagio(){
 }
 function cartaAnuncio(tipo){
  const def=MINIJUEGOS[tipo];
- const quien={atrapa:'muse',esquiva:'guardia',canto:'sirena',memoria:'prisma',duelo:'patito',equilibra:'muse',portales:'brujula',gatos:'beerus',defiende:'brasa',pesca:'raiz',decretos:'tinta',cocina:'sazon',mapa:'prisma',forja:'brasa',siembra:'raiz',navega:'brujula','duelo-oscuro':'x-oscuro',faroles:'ceniza',niebla:'deriva','coro-oscuro':'sirena','memoria-luna':'eclipse','corona-oscura':'y-oscura','portales-oscuros':'umbra','carrera-oscura':'nana'}[tipo]||'muse';
+ const quien={atrapa:'muse',esquiva:'guardia',canto:'sirena',memoria:'prisma',duelo:'patito',equilibra:'muse',portales:'brujula',gatos:'beerus',defiende:'brasa',pesca:'raiz',decretos:'tinta',cocina:'sazon',mapa:'prisma',forja:'brasa',siembra:'raiz',navega:'brujula','duelo-oscuro':'x-oscuro',faroles:'ceniza',niebla:'deriva','coro-oscuro':'sirena','memoria-luna':'eclipse','corona-oscura':'y-oscura','portales-oscuros':'umbra','carrera-oscura':'nana','canto-profundo':'eco',burbujas:'nana',corriente:'marea-alta','memoria-coral':'perla','duelo-remolino':'remolino','corona-mar':'coral','portales-mar':'abismo','carrera-mar':'beerus','pesca-profunda':'sal','siembra-marina':'brisa','reloj-loco':'reloj','espejos':'espejo','gravedad-cero':'gravedad','canto-inverso':'eco-inverso','laberinto-vivo':'laberinto','dados-azar':'azar','duelo-locura':'locura','corona-loca':'locura','portales-locos':'laberinto','carrera-loca':'nana','siembra-luna':'sueno','faroles-locos':'locura'}[tipo]||'muse';
  const costo=(tipo==='canto'||tipo==='gatos'||tipo==='equilibra')?{e:-6}:{m:-6};
  return {id:'anuncio-'+tipo,p:quien,anuncioMini:tipo,
   nombre:'Minijuego · reto opcional, sin morir si fallas',
@@ -1498,9 +1739,9 @@ function candidatasBolsa(){
    if(c.reqStat.max!==undefined&&v>c.reqStat.max)continue;
    if(c.reqStat.min!==undefined&&v<c.reqStat.min)continue}
   if(c.minDia&&dia()<c.minDia)continue;
-  if(c.encargo&&(S.encargoPendiente||dia()<2||dia()>116||pos-(S.ultimoEncargo??-99)<35))continue;
+  if(c.encargo&&(S.encargoPendiente||dia()<2||dia()>226||pos-(S.ultimoEncargo??-99)<35))continue;
   if(e==='X:crisis'&&dia()<4)continue;
-  if(e==='X:dorada'&&(dia()<6||dia()>116))continue;
+  if(e==='X:dorada'&&(dia()<6||dia()>226))continue;
   if(e==='X:acertijo'&&dia()<7)continue;
   let peso=c.peso||10;
   if(c.p==='companero')peso=8;
@@ -1529,7 +1770,7 @@ function sacarDeBolsa(){
  for(const x of cand){r-=x.peso;if(r<=0)return x.e}
  return cand[cand.length-1].e;
 }
-const MINI_POS={12:'atrapa',37:'esquiva',62:'canto',87:'memoria',112:'duelo',137:'equilibra',162:'portales',187:'gatos',212:'defiende',237:'pesca',262:'decretos',287:'cocina',312:'mapa',337:'forja',362:'siembra',387:'navega',412:'duelo-oscuro',437:'faroles',462:'niebla',487:'coro-oscuro',512:'memoria-luna',537:'corona-oscura',562:'portales-oscuros',587:'carrera-oscura'};
+const MINI_POS={12:'atrapa',37:'esquiva',62:'canto',87:'memoria',112:'duelo',137:'equilibra',162:'portales',187:'gatos',212:'defiende',237:'pesca',262:'decretos',287:'cocina',312:'mapa',337:'forja',362:'siembra',387:'navega',412:'duelo-oscuro',437:'faroles',462:'niebla',487:'coro-oscuro',512:'memoria-luna',537:'corona-oscura',562:'portales-oscuros',587:'carrera-oscura',612:'canto-profundo',637:'burbujas',662:'corriente',687:'memoria-coral',712:'duelo-remolino',737:'corona-mar',762:'portales-mar',787:'carrera-mar',812:'pesca-profunda',837:'siembra-marina',862:'reloj-loco',887:'espejos',912:'gravedad-cero',937:'canto-inverso',962:'laberinto-vivo',987:'dados-azar',1012:'duelo-locura',1037:'corona-loca',1062:'portales-locos',1087:'carrera-loca',1112:'siembra-luna',1137:'faroles-locos'};
 function rellenarMazo(){
  if(!S||S.terminada)return;
  while(S.mazo.length<6&&(S.infinito||S.decisiones+S.mazo.length<DECISIONES_REINADO)){
@@ -1537,8 +1778,8 @@ function rellenarMazo(){
   /* historia garantizada: cada dia abre con su carta; piedad si llevas 15 sin historia */
   const hist=HISTORIA[S.historiaIdx];
   const piedad=pos-(S.ultimaHistoriaPos??-99)>=15;
-  const histPos=hist?(hist.id==='h3-120'?DECISIONES_REINADO-1:(hist.dia-1)*5):999;
-  if(hist&&(histPos<=pos||(piedad&&hist.id!=='h3-120')||(meta.muertesSinNuevo>=3&&pos<=2))){
+  const histPos=hist?(hist.id==='h5-230'?DECISIONES_REINADO-1:(hist.dia-1)*5):999;
+  if(hist&&(histPos<=pos||(piedad&&hist.id!=='h5-230')||(meta.muertesSinNuevo>=3&&pos<=2))){
    S.mazo.push('H:'+hist.id);S.historiaIdx++;continue}
   if([7,57,107,157].includes(pos)&&S.presagioPendiente){S.mazo.push('P:presagio');continue}
   if(MINI_POS[pos]&&!(S.minijuegosAnunciados||[]).includes(pos)){
@@ -1607,9 +1848,9 @@ function pintarStats(){
    <div class="puntos" id="pts-${k}"></div>
    <div class="barra"><i style="width:${v}%"></i></div></div>`}).join('');
  statsPrev={...S.stats};
- $('diaInfo').textContent='Día '+dia()+' de '+(dia()<=40?40:dia()<=80?80:120);
+ $('diaInfo').textContent='Día '+dia()+' de '+(dia()<=40?40:dia()<=80?80:dia()<=120?120:dia()<=170?170:230);
  $('fragInfo').innerHTML=ICO.fragmento+'<span>Estrellas '+S.fragmentos+'/'+META_FRAGMENTOS+'</span>';
- $('fragInfo').title='Estrellas: fortalecen Luz Eterna. Junta 30 o más para el mejor final.';
+ $('fragInfo').title='Estrellas: fortalecen Luz Eterna. Junta 50 o más para el mejor final.';
  if(fragPrev!==null&&S.fragmentos>fragPrev)fx('fragmento',$('fragInfo'));
  fragPrev=S.fragmentos;
  $('actoInfo').textContent=actoDe(dia())+' · Objetivo: '+objetivoActo(dia());
@@ -1623,7 +1864,7 @@ function pintarStats(){
   chips.push(`<span class="chip proteccion" data-explica="🛟 ${PROTECCIONES[k].n}: ${PROTECCIONES[k].d} Caduca en ${restan} cartas. Tócala cuando quieras recordarlo.">🛟 ${PROTECCIONES[k].n} · ${restan}</span>`)});
  if(S.presagio){const pr=PRESAGIOS.find(x=>x.id===S.presagio);
   if(pr)chips.push(`<span class="chip presagio" data-explica="🔮 Presagio ${pr.n}: este año tu ${STATS.find(([k])=>k===pr.stat)[1]} sube más fácil y duele menos. Meta opcional: ${pr.objetivo.toLowerCase()}.">🔮 ${pr.n}${S.presagioCumplido?' ✓':''}</span>`)}
- if(S.sucesiones)chips.push(`<span class="chip presagio" data-explica="👑 Sucesión ${S.sucesiones} de 2: si ${nombreYo()} cae, la corona pasa al otro una vez más. A la tercera caída, la historia termina.">👑 Reina ${nombreYo()} · sucesión ${S.sucesiones}/8</span>`);
+ if(S.sucesiones)chips.push(`<span class="chip presagio" data-explica="👑 Sucesión ${S.sucesiones} de 2: si ${nombreYo()} cae, la corona pasa al otro una vez más. A la tercera caída, la historia termina.">👑 Reina ${nombreYo()} · sucesión ${S.sucesiones}/14</span>`);
  if(S.consejoCartas>0)chips.push(`<span class="chip reliquia">🐾 Consejo activo · ${S.consejoCartas}</span>`);
  if(S.desafio&&S.desafio.estado==='activo'&&S.decisiones>=5){const dd=defDesafio();
   if(dd)chips.push(`<span class="chip presagio" data-explica="🎯 Desafío opcional de este reinado: ${dd.d} Vas ${S.desafio.progreso}/${dd.meta}. Sin castigo si falla; cumplirlo da un logro de colección.">🎯 ${dd.n} · ${S.desafio.progreso}/${dd.meta}</span>`)}
@@ -1715,7 +1956,7 @@ function mostrarResumenDia(){if(!S||S.terminada)return;
  const nombre=(STATS.find(x=>x[0]===k)||[])[1]||'';
  const estado=v<=20?'en peligro':v>=80?'al borde del exceso':v<40?'flojo':v>60?'muy alto':'en calma';
  const el=$('actoInfo');
- el.textContent='Día '+dia()+' de '+(dia()<=40?40:dia()<=80?80:120)+' · '+nombre+' '+estado+' · '+objetivoActo(dia());
+ el.textContent='Día '+dia()+' de '+(dia()<=40?40:dia()<=80?80:dia()<=120?120:dia()<=170?170:230)+' · '+nombre+' '+estado+' · '+objetivoActo(dia());
  el.classList.add('resumenDia');resumenDiaActivo=true;
  clearTimeout(resumenDiaT);resumenDiaT=setTimeout(ocultarResumenDia,2200)}
 function ocultarResumenDia(){if(!resumenDiaActivo)return;resumenDiaActivo=false;
@@ -1723,7 +1964,7 @@ function ocultarResumenDia(){if(!resumenDiaActivo)return;resumenDiaActivo=false;
  if(S&&!S.terminada)el.textContent=actoDe(dia())+' · Objetivo: '+objetivoActo(dia())}
 function faccionDominante(){return Object.entries(S.facciones).sort((a,b)=>b[1]-a[1])[0]}
 function claveJuicio(){
- if(S.flags.juicioQueda&&S.flags.confianzaMuse&&S.flags.patitoAliado&&(S.rivalidad==null||S.rivalidad<35)&&S.fragmentos>=30)return 'juicio-secreto';
+ if(S.flags.juicioQueda&&S.flags.confianzaMuse&&S.flags.patitoAliado&&(S.rivalidad==null||S.rivalidad<35)&&S.fragmentos>=50)return 'juicio-secreto';
  if(S.flags.tratoPatito&&S.flags.juicioEntrega)return 'juicio-patito';
  if(S.flags.juicioQueda)return S.fragmentos>=ESTRELLAS_JUICIO?'juicio-legendarios':'juicio-luz-apagada';
  if(S.flags.confianzaMuse)return 'juicio-corona-muse';
@@ -1760,7 +2001,7 @@ function elegir(lado){
   if(op.f.frag)S.fragmentos=Math.min(META_FRAGMENTOS,S.fragmentos+op.f.frag);
   if(op.f.f)S.facciones[op.f.f]=Math.max(-5,Math.min(5,S.facciones[op.f.f]+(op.f.fv!==undefined?op.f.fv:1)));
   if(op.f.flag)S.flags[op.f.flag]=true;
-  if(c.historia&&({tinta:'tintaArchivo',noctua:'noctuaEstrella',sazon:'sazonSopa',lirio:'lirioTe',umbra:'umbraMapa',ceniza:'cenizaFarol',espina:'espinaFlor',deriva:'derivaRuta',eclipse:'eclipseLuna',velo:'veloTe'})[c.p])S.flags[({tinta:'tintaArchivo',noctua:'noctuaEstrella',sazon:'sazonSopa',lirio:'lirioTe',umbra:'umbraMapa',ceniza:'cenizaFarol',espina:'espinaFlor',deriva:'derivaRuta',eclipse:'eclipseLuna',velo:'veloTe'})[c.p]]=true;
+  if(c.historia&&({tinta:'tintaArchivo',noctua:'noctuaEstrella',sazon:'sazonSopa',lirio:'lirioTe',umbra:'umbraMapa',ceniza:'cenizaFarol',espina:'espinaFlor',deriva:'derivaRuta',eclipse:'eclipseLuna',velo:'veloTe',coral:'coralCanto',eco:'ecoCoro',sal:'salTe',remolino:'remolinoRuta',locura:'locuraBonita',sueno:'suenoTe',azar:'azarRuta'})[c.p])S.flags[({tinta:'tintaArchivo',noctua:'noctuaEstrella',sazon:'sazonSopa',lirio:'lirioTe',umbra:'umbraMapa',ceniza:'cenizaFarol',espina:'espinaFlor',deriva:'derivaRuta',eclipse:'eclipseLuna',velo:'veloTe',coral:'coralCanto',eco:'ecoCoro',sal:'salTe',remolino:'remolinoRuta',locura:'locuraBonita',sueno:'suenoTe',azar:'azarRuta'})[c.p]]=true;
   if(op.f.prot)ganarProteccion(op.f.prot);
   if(c.presagio){
    if(lado==='r'){S.presagio=c.presagio;S.presagioCumplido=false;
@@ -1818,7 +2059,7 @@ function elegir(lado){
   const totalGolpe=Object.values(ef).reduce((t,v)=>t+Math.abs(v),0);
   if(STATS.some(([k])=>S.stats[k]<20||S.stats[k]>80))fx('peligro');
   if(totalGolpe>=20)fx('golpe');else fx('decision');
-  if(op.f.frag){explicar('estrellas','⭐ Estrellas: son pedazos de la luz del reino. Junta 30 o más antes del juicio para el mejor final.');
+  if(op.f.frag){explicar('estrellas','⭐ Estrellas: son pedazos de la luz del reino. Junta 50 o más antes del juicio para el mejor final.');
    aviso=aviso||('¡Estrella para el reino! Llevas '+S.fragmentos+' de '+META_FRAGMENTOS+'. Beerus exige ceremonia.')}
   /* combo: buena decision si equilibra o trae fragmento */
   if(distancia(S.stats)<antes||op.f.frag){
@@ -1876,7 +2117,7 @@ function elegir(lado){
  const acto=actoDe(dia());
  if(aviso)avisar(aviso,3400);
  if(acto!==S.actoVisto){S.actoVisto=acto;guardarPartida();
-  avisar(acto+' — Día '+dia()+' de '+(dia()<=40?40:dia()<=80?80:120),3600)}
+  avisar(acto+' — Día '+dia()+' de '+(dia()<=40?40:dia()<=80?80:dia()<=120?120:dia()<=170?170:230),3600)}
  if(S.pendienteMinijuego){
   const tipo=S.pendienteMinijuego;
   setTimeout(()=>{if(S&&!S.terminada&&S.pendienteMinijuego===tipo&&!MG)abrirMinijuego(tipo)},450);
@@ -2033,7 +2274,15 @@ $('btnConsejo').onclick=()=>{if(!S)return;
  const tramposo=['patito','mercader','grieta'].includes(c.p);
  avisar('🐾 '+nombreComp()+' y Muse: «Cuida tu '+debil[1]+' ('+debil[2]+'). Desliza a la '+mejor+'.» Dirección exacta ▲/▼ por 5 cartas.',5200,'consejo');
  sonido(760)};
-/* musica de Manus: pistas por estado con crossfade, sin autoplay */
+/* musica de Manus: 12 pistas/24 efectos/voces reutilizados en 5 capitulos
+   como placeholders con crossfade. Ranuras preparadas para sustituir por
+   32 pistas, 30 voces y 18 efectos nuevos sin tocar el motor:
+   cap1 menu/partida/peligro/caos/historia/juicio/finales/minijuegos,
+   cap2 historia+partida, cap3 caos+peligro, cap4 sirenas, cap5 caos+historia,
+   duelos peligro, dinamicas partida, festivales carta-dorada. */
+const AUDIO_RANURAS={cap1:'partida',cap2:'historia',cap3:'caos',cap4:'sirenas',cap5:'caos',
+ duelo:'peligro',festival:'carta-dorada',dinamicas:'partida',
+ futuras:{pistas:32,voces:30,efectos:18}};
 let musicaOn=false,pistaActual=null,pistaFinal=null,musicaFade=null;
 const musA=new Audio(),musB=new Audio();
 [musA,musB].forEach(a=>{a.loop=true;a.preload='auto'});
@@ -2045,8 +2294,12 @@ function pistaDeseada(){
  if(!document.getElementById('pJuego').classList.contains('activa')||!S)return 'menu';
  const c=cartaActual();
  if(c&&c.dorada)return 'carta-dorada';
- if(c&&['sirena','ondina'].includes(c.p))return 'sirenas';
- if(dia()>=38)return 'juicio';
+ if(c&&['sirena','ondina','coral','eco','marea-alta','perla','brisa','abismo','sal','remolino'].includes(c.p))return 'sirenas';
+ if(dia()>=226)return 'juicio';
+ if(dia()>170)return c&&c.historia?'historia':'caos';
+ if(dia()>120)return 'sirenas';
+ if(dia()>80)return c&&c.historia?'historia':'caos';
+ if(dia()>40)return c&&c.historia?'historia':'partida';
  if(c&&c.historia)return 'historia';
  if(S.caos>=3)return 'caos';
  if(STATS.some(([k])=>S.stats[k]<20||S.stats[k]>80))return 'peligro';
@@ -2084,7 +2337,7 @@ async function actualizarMusica(){
  if(!ok||token!==musicaToken||!musicaOn||!meta.ajustes.musica)return;
  if(pistaDeseada()!==deseada){actualizarMusica();return}
  pistaActual=deseada;
- if(S&&dia()>=34)precargarPistas(['juicio','final-bueno','final-malo']);
+ if(S&&dia()>=220)precargarPistas(['juicio','final-bueno','final-malo']);
  if(S&&S.caos>=2)precargarPistas(['caos']);
  const entrante=musInactiva,saliente=musActiva;
  entrante.src=AUDIO_MANUS.musica[deseada];entrante.loop=true;entrante.volume=0;
@@ -2126,7 +2379,7 @@ function pintarInfoPausa(){
  const rel=S.reliquias.length?S.reliquias.map(r=>RELIQUIAS[r].n).join(', '):'ninguna todavía';
  const pr=PRESAGIOS.find(x=>x.id===S.presagio);
  const prot=Object.entries(S.protecciones||{}).map(([k,r])=>PROTECCIONES[k].n+' ('+r+' cartas)').join(', ')||'ninguna';
- $('infoPausaDinamicas').innerHTML='<b>Reina:</b> '+nombreYo()+' · <b>Sucesiones:</b> '+S.sucesiones+'/8'+
+ $('infoPausaDinamicas').innerHTML='<b>Reina:</b> '+nombreYo()+' · <b>Sucesiones:</b> '+S.sucesiones+'/14'+
   '<br><b>Combo:</b> x'+S.combo+' · <b>Caos:</b> '+S.caos+
   '<br><b>Presagio:</b> '+(pr?pr.n+' — '+pr.objetivo+(S.presagioCumplido?' ✓':''):'ninguno')+
   '<br><b>Desafío del reinado:</b> '+textoDesafio()+
@@ -2177,7 +2430,7 @@ function abrirComoJugar(){
   {p:yo==='x'?'x-rey':'y-reina',t:'<b>Lo único obligatorio:</b> desliza la carta ← o → para decidir. Cuida <b>Pueblo, Tesoro, Defensa y Magia</b>: si un medidor llega a 0 o a 100, tu reinado cae.'},
   {p:'fondo',t:'⭐ Junta <b>Estrellas</b>. Con 40 o más Estrellas, el juicio final puede salir legendario.'},
   {p:'muse',t:'Al arrastrar, un <b>punto</b> marca qué medidor toca tu decisión: chico = cambio chico, grande = cambio grande. No dice si sube o baja; se deduce del texto de la carta.'},
-  {p:'patito',t:'Si tu reinado cae, <b>'+comp+', tu pareja, toma la corona</b> y la historia sigue gobernando Luz Eterna. Hay ocho sucesiones en la historia completa.'},
+  {p:'patito',t:'Si tu reinado cae, <b>'+comp+', tu pareja, toma la corona</b> y la historia sigue gobernando Luz Eterna. Hay catorce sucesiones en la historia completa.'},
   {p:'nana',t:'Todo lo demás aparece <b>de uno en uno</b> y se explica al llegar: presagio, combo, protecciones, minijuegos. Cada etiqueta en pantalla se puede <b>tocar</b> para recordar qué hace.'}
  ];
  prologoPaso=0;$('prologoTitulo').textContent='Cómo jugar';
@@ -2399,7 +2652,7 @@ function limpiarAvisos(){clearTimeout(avisoTimer);colaAvisos.length=0;avisoActua
 /* ===== dificultad v0.6 (calibrada por simulacion) ===== */
 function efectosReales(carta,lado){
  const f=carta[lado].f,out={};
- const escala=0.98*(1+(dia()-1)*0.007)*(climaHoy()[0].includes('Luna roja')?1.15:1);
+ const escala=0.92*(1+(dia()-1)*0.005)*(climaHoy()[0].includes('Luna roja')?1.15:1);
  for(const [k] of STATS){let v=f[k]||0;if(!v)continue;let mult=escala;
   if((S.stats[k]<=18&&v<0)||(S.stats[k]>=82&&v>0))mult*=1.25; /* peligro telegrafiado */
   if((f.frag||f.corona)&&v<0)mult*=1.15; /* lo bueno cuesta */
@@ -2459,7 +2712,7 @@ function normalizarPartida(g){
  g.consejoDia=g.consejoDia||0;g.actoVisto=g.actoVisto||actoDe(1);
  g.sucesiones=g.sucesiones||0;g.protecciones=g.protecciones||{};
  g.enfriamiento=g.enfriamiento||{};g.consejoCartas=g.consejoCartas||0;
- g.historiaIdx=Math.max(g.historiaIdx||0,HISTORIA.filter(h=>h.id!=='h3-120'&&(h.dia-1)*5<g.decisiones).length);
+ g.historiaIdx=Math.max(g.historiaIdx||0,HISTORIA.filter(h=>h.id!=='h5-230'&&(h.dia-1)*5<g.decisiones).length);
  g.ultimaHistoriaPos=(g.ultimaHistoriaPos===undefined)?-99:g.ultimaHistoriaPos;
  g.presagio=g.presagio||null;g.presagioPendiente=g.presagioPendiente||null;
  g.presagioCumplido=!!g.presagioCumplido;g.legadoPendiente=g.legadoPendiente||null;
@@ -2497,7 +2750,7 @@ function sucesion(clave){
  S.muertesHistoria=(S.muertesHistoria||0)+1;
  S.sucesiones++;meta.sucesionesTotales=(meta.sucesionesTotales||0)+1;guardarMeta();
  ganarLogro('primera-caida');
- if(S.sucesiones>=8)ganarLogro('sucesion-completa');
+ if(S.sucesiones>=14)ganarLogro('sucesion-completa');
  S.protagonista=S.protagonista==='x'?'y':'x';
  meta.protagonista=S.protagonista;guardarMeta();
  /* el reino persiste: estadisticas tiradas hacia el centro, Estrellas y banderas quedan */
@@ -2684,9 +2937,97 @@ const MINIJUEGOS={
  'carrera-oscura':{dia:118,titulo:'¡Carrera en la plaza oscura!',dur:9000,motor:'gatos',
   inst:'Toca <b>Beerus</b> y <b>Nana</b> alternando, rapidísimo.',
   gana:'¡Carrera ganada! Faroles encendidos.',
-  pierde:'Se durmieron en la plaza oscura.'}};
+  pierde:'Se durmieron en la plaza oscura.'},
+ 'canto-profundo':{dia:124,titulo:'¡Canto profundo!',dur:10000,motor:'canto',
+  inst:'Toca <b>¡Nota!</b> justo cuando cada nota cruce el círculo.',
+  gana:'¡Canto profundo afinado! Coral aplaude.',
+  pierde:'Desafinado profundo. Igual emociona.'},
+ burbujas:{dia:129,titulo:'¡Atrapa burbujas!',dur:8000,motor:'atrapa',
+  inst:'Toca la <b>Estrella</b> en burbuja 5 veces.',
+  gana:'¡Burbujas atrapadas! Nana ronronea.',
+  pierde:'Las burbujas se escaparon riendo.'},
+ corriente:{dia:134,titulo:'¡Esquiva la corriente!',dur:9000,motor:'esquiva',
+  inst:'Arrastra a Muse y esquiva la <b>corriente</b>. Sin 3 golpes.',
+  gana:'¡Corriente esquivada! Marea Alta aplaude.',
+  pierde:'Tres golpes de corriente. Muse tose burbujas.'},
+ 'memoria-coral':{dia:139,titulo:'¡Memoria de coral!',dur:10000,motor:'memoria',
+  inst:'Mira el orden de los corales y tócalos <b>en orden</b>.',
+  gana:'¡Memoria de coral perfecta!',
+  pierde:'Orden de coral revuelto.'},
+ 'duelo-remolino':{dia:144,titulo:'¡Duelo con Remolino!',dur:9000,motor:'duelo',
+  inst:'Bloquea las conchas tocando el <b>círculo</b> a tiempo.',
+  gana:'¡Duelo ganado! Remolino canta.',
+  pierde:'Conchas ganadoras. Por hoy.'},
+ 'corona-mar':{dia:149,titulo:'¡Equilibra la corona de mar!',dur:9000,motor:'equilibra',
+  inst:'Toca <b>←</b> y <b>→</b> para mantener la corona al centro.',
+  gana:'¡Corona de mar en equilibrio!',
+  pierde:'Corona chueca. Igual brilla.'},
+ 'portales-mar':{dia:154,titulo:'¡Portales del mar!',dur:9000,motor:'portales',
+  inst:'Toca el portal que <b>brilla</b>. Tres rondas.',
+  gana:'¡Ruta entre mundos encontrada!',
+  pierde:'Portal equivocado. Burbujas otra vez.'},
+ 'carrera-mar':{dia:159,titulo:'¡Carrera submarina!',dur:9000,motor:'gatos',
+  inst:'Toca <b>Beerus</b> y <b>Nana</b> alternando, rapidísimo.',
+  gana:'¡Carrera submarina ganada!',
+  pierde:'Se durmieron en conchas.'},
+ 'pesca-profunda':{dia:164,titulo:'¡Pesca profunda!',dur:9000,motor:'pesca',
+  inst:'Toca <b>¡Pesca!</b> en la zona dorada. 3 veces.',
+  gana:'¡Estrellas del fondo pescadas!',
+  pierde:'Las estrellas se escaparon riendo.'},
+ 'siembra-marina':{dia:168,titulo:'¡Siembra marina!',dur:9000,motor:'siembra',
+  inst:'Toca brotes <b>verdes</b>. Evita la maleza oscura.',
+  gana:'¡Jardín submarino brillante!',
+  pierde:'Maleza marina ganadora.'},
+ 'reloj-loco':{dia:174,titulo:'¡Reloj loco!',dur:9000,motor:'canto',
+  inst:'Toca <b>¡Nota!</b> justo en el círculo. El ritmo cambia.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'},
+ 'espejos':{dia:179,titulo:'¡Memoria de espejos!',dur:9000,motor:'memoria',
+  inst:'Mira el orden y tócalo <b>en orden</b>.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'},
+ 'gravedad-cero':{dia:184,titulo:'¡Gravedad cero!',dur:9000,motor:'esquiva',
+  inst:'Arrastra a Muse y esquiva. Sin 3 golpes.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'},
+ 'canto-inverso':{dia:189,titulo:'¡Canto inverso!',dur:9000,motor:'canto',
+  inst:'Toca <b>¡Nota!</b> justo en el círculo.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'},
+ 'laberinto-vivo':{dia:194,titulo:'¡Laberinto vivo!',dur:9000,motor:'mapa',
+  inst:'Toca 1, 2, 3, 4. Evita la grieta.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'},
+ 'dados-azar':{dia:199,titulo:'¡Dados del azar!',dur:9000,motor:'pesca',
+  inst:'Toca en la zona dorada. 3 veces.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'},
+ 'duelo-locura':{dia:204,titulo:'¡Duelo con Locura!',dur:9000,motor:'duelo',
+  inst:'Bloquea tocando el <b>círculo</b> a tiempo.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'},
+ 'corona-loca':{dia:209,titulo:'¡Corona loca!',dur:9000,motor:'equilibra',
+  inst:'Toca <b>←</b> y <b>→</b> y mantén el centro.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'},
+ 'portales-locos':{dia:214,titulo:'¡Portales locos!',dur:9000,motor:'portales',
+  inst:'Toca el portal que <b>brilla</b>. Tres rondas.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'},
+ 'carrera-loca':{dia:219,titulo:'¡Carrera de locura!',dur:9000,motor:'gatos',
+  inst:'Toca <b>Beerus</b> y <b>Nana</b> alternando.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'},
+ 'siembra-luna':{dia:224,titulo:'¡Siembra de luna!',dur:9000,motor:'siembra',
+  inst:'Toca brotes <b>verdes</b>. Evita maleza.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'},
+ 'faroles-locos':{dia:229,titulo:'¡Faroles locos!',dur:9000,motor:'atrapa',
+  inst:'Toca la <b>Estrella</b> 5 veces.',
+  gana:'¡Locura dominada! Todos aplauden.',
+  pierde:'La locura ganó esta vez. Fallo suave.'}};
 
-/* v3.0: sello, +/- flotante y Estrella que vuela al contador */
+/* v5.0: sello, +/- flotante y Estrella que vuela al contador */
 function selloOpcion(){if(REDUCIDO)return;const c=$('carta');c.classList.remove('sello');void c.offsetWidth;
  c.classList.add('sello');setTimeout(()=>c.classList.remove('sello'),470)}
 function deltaFlotante(el,txt,color){if(REDUCIDO||!el)return;const r=el.getBoundingClientRect();
@@ -2804,7 +3145,7 @@ function empezarMinijuego(){
   MG.objetivos=[];MG.ultimoObj=0;
   $('mgMarcador').textContent=MG.tipo==='defiende'?'Grietas frenadas: 0 / 8':'Brotes: 0 / 8';
  }
- if(['pesca','forja'].includes(MG.tipo)){
+ if(['pesca','forja'].includes(MG.motor||MG.tipo)){
   MG.aguja=0;MG.dir=1;
   MG.barra=mgBoton('🎯',50,42,'mgPortal',()=>{});
   $('mgBotonNota').style.display='block';$('mgBotonNota').textContent=MG.tipo==='pesca'?'¡Pesca!':'¡Martillo!';
@@ -2930,7 +3271,7 @@ function mgBucle(ahora){
    if(!o.malo){MG.golpes++;$('mgMarcador').textContent='Se escaparon: '+MG.golpes+' / 3';
     if(MG.golpes>=3)return terminarMinijuego(false)}}}
  }
- if(['pesca','forja'].includes(MG.tipo)){
+ if(['pesca','forja'].includes(MG.motor||MG.tipo)){
   MG.aguja+=MG.dir*dt*1.5;if(MG.aguja>1||MG.aguja<0)MG.dir*=-1;
   MG.aguja=Math.max(0,Math.min(1,MG.aguja));
   MG.barra.style.left=(12+MG.aguja*76)+'%';
@@ -3058,7 +3399,7 @@ $('mgEscenario').addEventListener('pointerdown',e=>{
 });
 $('mgBotonNota').addEventListener('pointerdown',e=>{
  e.preventDefault();if(!MG||MG.fase!=='jugando'||MG.pausado)return;
- if(MG.tipo==='pesca'||MG.tipo==='forja'){
+ if(MG.motor==='pesca'||MG.motor==='forja'){
   if(Math.abs(MG.aguja-.5)<.09){MG.puntos++;fx('destello',MG.barra);sonido(880);vibrar(22);
    $('mgMarcador').textContent='Aciertos: '+MG.puntos+' / '+(MG.tipo==='pesca'?3:4);
    if(MG.puntos>=(MG.tipo==='pesca'?3:4))terminarMinijuego(true)}
@@ -3096,7 +3437,7 @@ const PISTAS_FINAL={
  'juicio-gatos':'Pista: devuelve la corona sin aliados claros; los gatos mandan.',
  'juicio-casa':'Pista: extraña tu casa y devuelve la corona con el reino fuerte.',
  'juicio-patito':'Pista: firma lo que no debías y entrega la corona a quien te lo pidió.',
- 'juicio-luz-apagada':'Pista: quédate la corona con menos de 30 Estrellas.',
+ 'juicio-luz-apagada':'Pista: quédate la corona con menos de 50 Estrellas.',
  'juicio-pueblo':'Pista: devuelve la corona con el pueblo de tu lado.',
  'juicio-marea':'Pista: devuelve la corona con la Corte de la Marea aliada.'};
 const REMATES_FINAL={
@@ -3800,7 +4141,181 @@ const CARTAS_NUEVAS=[
  {id:'cad-eclipse',reqFlag:'eclipseLuna',unaVez:true,p:'eclipse',peso:60,t:"La luna roja se volvió rosada. Él lo anotó.",
   l:{t:"Luna rosada",f:{"b": 6, "e": 3}},r:{t:"Anotado, Eclipse",f:{"b": 5, "m": 2}}},
  {id:'cad-velo',reqFlag:'veloTe',unaVez:true,p:'velo',peso:60,t:"Su té curó el miedo viejo del pueblo oscuro.",
-  l:{t:"Pueblo sin miedo",f:{"e": 7, "prot": "e"}},r:{t:"Gracias, Velo",f:{"e": 5, "b": 3}}}
+  l:{t:"Pueblo sin miedo",f:{"e": 7, "prot": "e"}},r:{t:"Gracias, Velo",f:{"e": 5, "b": 3}}},
+ {id:'cap4-001',p:'coral',minDia:123,peso:9,t:"Su corona de conchas suena cuando miente alguien.",
+  l:{t:"Corona honesta",f:{"e": 5, "m": -3}},r:{t:"Conchas atentas",f:{"c": 4, "e": -3}}},
+ {id:'cap4-002',p:'coral',minDia:135,peso:9,t:"«El canto se apaga si nadie escucha».",
+  l:{t:"Escuchamos",f:{"e": 5, "m": -3}},r:{t:"Canto vivo",f:{"c": 4, "e": -3}}},
+ {id:'cap4-003',p:'coral',minDia:148,peso:9,t:"Pide un día sin cantar. Solo gobernar.",
+  l:{t:"Día tranquilo",f:{"e": 5, "m": -3}},r:{t:"Canto libre",f:{"c": 4, "e": -3}}},
+ {id:'cap4-004',p:'coral',minDia:160,peso:9,t:"Su reino aprende faroles submarinos.",
+  l:{t:"Faroles marinos",f:{"e": 5, "m": -3}},r:{t:"Luz compartida",f:{"c": 4, "e": -3}}},
+ {id:'cap4-005',p:'marea-alta',minDia:127,peso:9,t:"La corriente hoy va de buenas. Aprovéchala.",
+  l:{t:"Corriente amiga",f:{"c": 5, "b": -3, "frag": 1}},r:{t:"Contra corriente",f:{"e": 4, "c": -3}}},
+ {id:'cap4-006',p:'marea-alta',minDia:140,peso:9,t:"Entrena guardias sirena con canciones.",
+  l:{t:"Guardia cantora",f:{"c": 5, "b": -3}},r:{t:"Guardia seria",f:{"e": 4, "c": -3}}},
+ {id:'cap4-007',p:'marea-alta',minDia:153,peso:9,t:"«Muralla de coral, corazón amable».",
+  l:{t:"Coral amable",f:{"c": 5, "b": -3}},r:{t:"Muralla firme",f:{"e": 4, "c": -3}}},
+ {id:'cap4-008',p:'marea-alta',minDia:165,peso:9,t:"Desfile submarino sin asustar peces.",
+  l:{t:"Desfile amable",f:{"c": 5, "b": -3}},r:{t:"Peces tranquilos",f:{"e": 4, "c": -3}}},
+ {id:'cap4-009',p:'perla',minDia:128,peso:9,t:"Un libro se escribió solo: «Hoy no hay lunes».",
+  l:{t:"Libro sabio",f:{"m": 5, "c": -3}},r:{t:"Lunes cancelado",f:{"b": 4, "m": -3}}},
+ {id:'cap4-010',p:'perla',minDia:141,peso:9,t:"Ordenó la historia del mar. Falta tu capítulo.",
+  l:{t:"Lo escribimos",f:{"m": 5, "c": -3}},r:{t:"Que falte",f:{"b": 4, "m": -3}}},
+ {id:'cap4-011',p:'perla',minDia:154,peso:9,t:"Tu firma ya tiene club de fans submarino.",
+  l:{t:"Firmo más",f:{"m": 5, "c": -3}},r:{t:"Firma humilde",f:{"b": 4, "m": -3}}},
+ {id:'cap4-012',p:'perla',minDia:166,peso:9,t:"La tinta de calamar hoy brilla dorada.",
+  l:{t:"Augurio bueno",f:{"m": 5, "c": -3}},r:{t:"Tinta normal",f:{"b": 4, "m": -3}}},
+ {id:'cap4-013',p:'brisa',minDia:129,peso:9,t:"Sopa de tregua marina: lleva zanahoria y calma.",
+  l:{t:"Tregua servida",f:{"e": 5, "m": -3}},r:{t:"Sin zanahoria",f:{"c": 4, "e": -3}}},
+ {id:'cap4-014',p:'brisa',minDia:142,peso:9,t:"Beerus es su crítico oficial. Exige atún.",
+  l:{t:"Atún al crítico",f:{"e": 5, "m": -3}},r:{t:"Crítico despedido",f:{"c": 4, "e": -3}}},
+ {id:'cap4-015',p:'brisa',minDia:155,peso:9,t:"Hoy cocina el pueblo sirena. Ella prueba.",
+  l:{t:"Pueblo cocina",f:{"e": 5, "m": -3}},r:{t:"Yo cocino",f:{"c": 4, "e": -3}}},
+ {id:'cap4-016',p:'brisa',minDia:167,peso:9,t:"Sopa para el juicio. Calma los nervios.",
+  l:{t:"Sopa calmante",f:{"e": 5, "m": -3, "frag": 1}},r:{t:"Nervios normales",f:{"c": 4, "e": -3}}},
+ {id:'cap4-017',p:'eco',minDia:130,peso:9,t:"Su coro desafina con orgullo. Bonito igual.",
+  l:{t:"Orgullo total",f:{"b": 5, "e": -3}},r:{t:"Suave, Eco",f:{"m": 4, "b": -3}}},
+ {id:'cap4-018',p:'eco',minDia:143,peso:9,t:"Enseña a Nana a ronronear en coro.",
+  l:{t:"Coro felino",f:{"b": 5, "e": -3}},r:{t:"Ronroneo solo",f:{"m": 4, "b": -3}}},
+ {id:'cap4-019',p:'eco',minDia:156,peso:9,t:"Su nota abre ventanas, no portales.",
+  l:{t:"Ventana abierta",f:{"b": 5, "e": -3}},r:{t:"Nota guardada",f:{"m": 4, "b": -3}}},
+ {id:'cap4-020',p:'eco',minDia:168,peso:9,t:"Canta para embajadores de tres mundos.",
+  l:{t:"Canto diplomático",f:{"b": 5, "e": -3}},r:{t:"Canto bajito",f:{"m": 4, "b": -3}}},
+ {id:'cap4-021',p:'abismo',minDia:131,peso:9,t:"Cuenta estrellas desde el fondo. No duerme.",
+  l:{t:"Duerme, Abismo",f:{"b": 5, "e": -3}},r:{t:"Estrellas contadas",f:{"m": 4, "b": -3}}},
+ {id:'cap4-022',p:'abismo',minDia:144,peso:9,t:"Una constelación tiene forma de gato dormido.",
+  l:{t:"Beerus, seguro",f:{"b": 5, "e": -3}},r:{t:"Nana, obvio",f:{"m": 4, "b": -3}}},
+ {id:'cap4-023',p:'abismo',minDia:157,peso:9,t:"Su telescopio apunta a Luz Eterna. Sonríe.",
+  l:{t:"Luz lejana",f:{"b": 5, "e": -3}},r:{t:"Sonrisa ganada",f:{"m": 4, "b": -3}}},
+ {id:'cap4-024',p:'abismo',minDia:169,peso:9,t:"La luna se ve rosada desde el fondo.",
+  l:{t:"Luna rosada",f:{"b": 5, "e": -3}},r:{t:"Fondo bonito",f:{"m": 4, "b": -3}}},
+ {id:'cap4-025',p:'sal',minDia:132,peso:9,t:"Té de hierbas marinas para toda la plaza.",
+  l:{t:"Té para todos",f:{"e": 5, "m": -3}},r:{t:"Plaza tranquila",f:{"c": 4, "e": -3}}},
+ {id:'cap4-026',p:'sal',minDia:145,peso:9,t:"Tu corona tiene fiebre leve. Reposo y sombra.",
+  l:{t:"Reposo real",f:{"e": 5, "m": -3}},r:{t:"Corona fuerte",f:{"c": 4, "e": -3}}},
+ {id:'cap4-027',p:'sal',minDia:158,peso:9,t:"Cura tristezas con agua y paciencia.",
+  l:{t:"Agua y paciencia",f:{"e": 5, "m": -3, "frag": 1}},r:{t:"Paciencia sola",f:{"c": 4, "e": -3}}},
+ {id:'cap4-028',p:'sal',minDia:170,peso:9,t:"Para el juicio: respiro hondo y agua fresca.",
+  l:{t:"Respiro hondo",f:{"e": 5, "m": -3}},r:{t:"Agua fresca",f:{"c": 4, "e": -3}}},
+ {id:'cap4-029',p:'remolino',minDia:133,peso:9,t:"Cobra peaje en canciones. Acepta atún.",
+  l:{t:"Atún de peaje",f:{"m": 5, "c": -3}},r:{t:"Canción pagada",f:{"b": 4, "m": -3}}},
+ {id:'cap4-030',p:'remolino',minDia:146,peso:9,t:"Navega corrientes cantando bajito.",
+  l:{t:"Canto aceptado",f:{"m": 5, "c": -3}},r:{t:"Corriente tranquila",f:{"b": 4, "m": -3}}},
+ {id:'cap4-031',p:'remolino',minDia:159,peso:9,t:"Su barco biblioteca presta libros y mapas.",
+  l:{t:"Biblioteca abierta",f:{"m": 5, "c": -3}},r:{t:"Barco libre",f:{"b": 4, "m": -3}}},
+ {id:'cap4-032',p:'remolino',minDia:169,peso:9,t:"Ruta secreta a casa. La de verdad.",
+  l:{t:"Ruta guardada",f:{"m": 5, "c": -3}},r:{t:"Nos quedamos",f:{"b": 4, "m": -3}}},
+ {id:'cap4-033',p:'beerus',minDia:124,peso:9,t:"Inspecciona peces oliéndolos. Aprueba dos.",
+  l:{t:"Aprobados",f:{"e": 5, "m": -3}},r:{t:"Inspección sigue",f:{"c": 4, "e": -3}}},
+ {id:'cap4-034',p:'nana',minDia:125,peso:9,t:"Duerme en la concha del tratado. Sellado.",
+  l:{t:"Sellado por Nana",f:{"e": 5, "m": -3}},r:{t:"Tratado libre",f:{"c": 4, "e": -3}}},
+ {id:'cap4-035',p:'beerus',minDia:150,peso:9,t:"Exige pasaporte felino submarino.",
+  l:{t:"Pasaporte felino",f:{"e": 5, "m": -3}},r:{t:"Peces libres",f:{"c": 4, "e": -3}}},
+ {id:'cap4-036',p:'nana',minDia:151,peso:9,t:"Elige cojín de algas para cada embajador.",
+  l:{t:"Embajadora Nana",f:{"e": 5, "m": -3}},r:{t:"Protocolo formal",f:{"c": 4, "e": -3}}},
+ {id:'cap4-037',p:'companero',minDia:130,peso:9,t:"«Bajo el agua también me haces reír».",
+  l:{t:"Siempre",f:{"e": 5, "m": -3}},r:{t:"Hoy serio",f:{"c": 4, "e": -3}}},
+ {id:'cap4-038',p:'companero',minDia:155,peso:9,t:"«Cuatro mundos, una casa: tú».",
+  l:{t:"Casa contigo",f:{"e": 5, "m": -3, "frag": 1}},r:{t:"Siempre",f:{"c": 4, "e": -3}}},
+ {id:'cap4-039',p:'muse',minDia:135,peso:9,t:"«Mi ventana ahora mira al mar. Bien».",
+  l:{t:"Ventana marina",f:{"b": 5, "e": -3}},r:{t:"Vista bonita",f:{"m": 4, "b": -3}}},
+ {id:'cap4-040',p:'muse',minDia:160,peso:9,t:"«Pedí ayuda cantando. Funcionó».",
+  l:{t:"Funcionó, Muse",f:{"b": 5, "e": -3}},r:{t:"Récord",f:{"m": 4, "b": -3}}},
+ {id:'cap4-041',p:'patito',minDia:140,peso:9,t:"«Las sirenas firman cantando. Sin leer».",
+  l:{t:"Aprendemos",f:{"m": 5, "c": -3}},r:{t:"Sin firmar",f:{"b": 4, "m": -3}}},
+ {id:'cap4-042',p:'sirena',minDia:134,peso:9,t:"Ondina presenta a su familia. Todos cantan.",
+  l:{t:"Familia cantora",f:{"b": 5, "e": -3}},r:{t:"Hola, familia",f:{"m": 4, "b": -3}}},
+ {id:'cap4-043',p:'aldeano',minDia:145,peso:9,t:"La plaza manda faroles por portal. Brillan.",
+  l:{t:"Faroles viajeros",f:{"e": 5, "m": -3}},r:{t:"Gracias, plaza",f:{"c": 4, "e": -3}}},
+ {id:'cap4-044',p:'grieta',minDia:150,peso:9,t:"La grieta trae conchas con mensajes.",
+  l:{t:"Leo mensajes",f:{"b": 5, "e": -3}},r:{t:"Conchas guardadas",f:{"m": 4, "b": -3}}},
+ {id:'cad-coral',reqFlag:'coralCanto',unaVez:true,p:'coral',peso:60,t:"El canto del reino volvió completo. Todos lloran bonito.",
+  l:{t:"Canto completo",f:{"e": 7, "b": 3}},r:{t:"Gracias, Coral",f:{"e": 5, "b": 4}}},
+ {id:'cad-eco',reqFlag:'ecoCoro',unaVez:true,p:'eco',peso:60,t:"Su coro unió sirenas, pueblo y gatos.",
+  l:{t:"Coro unido",f:{"e": 6, "frag": 1}},r:{t:"Coro bonito",f:{"b": 6, "e": 2}}},
+ {id:'cad-sal',reqFlag:'salTe',unaVez:true,p:'sal',peso:60,t:"Su té curó la tristeza vieja del mar.",
+  l:{t:"Mar sin tristeza",f:{"e": 7, "prot": "e"}},r:{t:"Gracias, Sal",f:{"e": 5, "b": 3}}},
+ {id:'cad-remolino',reqFlag:'remolinoRuta',unaVez:true,p:'remolino',peso:60,t:"Su ruta une los cuatro mundos sin peaje.",
+  l:{t:"Ruta libre",f:{"m": 6, "e": 3}},r:{t:"Ruta secreta",f:{"m": 5, "c": 2}}},
+ {id:'cap5-001',p:'locura',minDia:173,peso:9,t:"Su corona torcida suena cuando alguien miente.",
+  l:{t:"Corona honesta",f:{"b": 5, "e": -3}},r:{t:"Locura atenta",f:{"m": 4, "b": -3}}},
+ {id:'cap5-002',p:'locura',minDia:190,peso:9,t:"«Hoy las reglas bailan. Mañana también».",
+  l:{t:"Bailamos",f:{"b": 5, "e": -3}},r:{t:"Reglas firmes",f:{"m": 4, "b": -3}}},
+ {id:'cap5-003',p:'locura',minDia:210,peso:9,t:"Pide faroles flotantes para su plaza.",
+  l:{t:"Faroles flotantes",f:{"b": 5, "e": -3}},r:{t:"Luz compartida",f:{"m": 4, "b": -3}}},
+ {id:'cap5-004',p:'locura',minDia:225,peso:9,t:"«Gobernar contigo fue locura bonita».",
+  l:{t:"Bonita igual",f:{"b": 5, "e": -3}},r:{t:"Gracias, Locura",f:{"m": 4, "b": -3}}},
+ {id:'cap5-005',p:'reloj',minDia:177,peso:9,t:"Llega tarde y temprano a la misma junta.",
+  l:{t:"Junta doble",f:{"m": 5, "c": -3, "frag": 1}},r:{t:"Puntualidad rara",f:{"b": 4, "m": -3}}},
+ {id:'cap5-006',p:'reloj',minDia:195,peso:9,t:"Su reloj marca la hora de la sopa. Siempre.",
+  l:{t:"Hora de sopa",f:{"m": 5, "c": -3}},r:{t:"Reloj sabio",f:{"b": 4, "m": -3}}},
+ {id:'cap5-007',p:'reloj',minDia:215,peso:9,t:"El tiempo hoy se dobla como papel.",
+  l:{t:"Papel del tiempo",f:{"m": 5, "c": -3}},r:{t:"Tiempo firme",f:{"b": 4, "m": -3}}},
+ {id:'cap5-008',p:'espejo',minDia:178,peso:9,t:"Tu reflejo te guiña un ojo. Guiñas de vuelta.",
+  l:{t:"Guiño devuelto",f:{"b": 5, "e": -3}},r:{t:"Espejo serio",f:{"m": 4, "b": -3}}},
+ {id:'cap5-009',p:'espejo',minDia:196,peso:9,t:"Cinco reflejos discuten quién gobierna.",
+  l:{t:"Gobernamos todos",f:{"b": 5, "e": -3}},r:{t:"Reflejos callados",f:{"m": 4, "b": -3}}},
+ {id:'cap5-010',p:'espejo',minDia:216,peso:9,t:"Su espejo muestra casa. La de verdad.",
+  l:{t:"Casa en espejo",f:{"b": 5, "e": -3}},r:{t:"Espejo guardado",f:{"m": 4, "b": -3}}},
+ {id:'cap5-011',p:'gravedad',minDia:179,peso:9,t:"La sopa flota. Beerus la caza en el aire.",
+  l:{t:"Sopa cazada",f:{"c": 5, "b": -3}},r:{t:"Sopa firme",f:{"e": 4, "c": -3}}},
+ {id:'cap5-012',p:'gravedad',minDia:197,peso:9,t:"Hoy todo pesa la mitad. Hasta la corona.",
+  l:{t:"Corona ligera",f:{"c": 5, "b": -3}},r:{t:"Peso normal",f:{"e": 4, "c": -3}}},
+ {id:'cap5-013',p:'gravedad',minDia:217,peso:9,t:"La plaza flota y nadie se asusta ya.",
+  l:{t:"Plaza flotante",f:{"c": 5, "b": -3}},r:{t:"Plaza firme",f:{"e": 4, "c": -3}}},
+ {id:'cap5-014',p:'eco-inverso',minDia:180,peso:9,t:"Canta al revés y el caos se ordena.",
+  l:{t:"Caos ordenado",f:{"b": 5, "e": -3}},r:{t:"Canto bonito",f:{"m": 4, "b": -3}}},
+ {id:'cap5-015',p:'eco-inverso',minDia:198,peso:9,t:"Enseña a Nana a ronronear al revés.",
+  l:{t:"Ronroneo inverso",f:{"b": 5, "e": -3}},r:{t:"Ronroneo normal",f:{"m": 4, "b": -3}}},
+ {id:'cap5-016',p:'eco-inverso',minDia:218,peso:9,t:"Su nota abre ventanas en el tiempo.",
+  l:{t:"Ventana abierta",f:{"b": 5, "e": -3, "frag": 1}},r:{t:"Nota guardada",f:{"m": 4, "b": -3}}},
+ {id:'cap5-017',p:'laberinto',minDia:181,peso:9,t:"Su mapa llega a casa por tres calles.",
+  l:{t:"Tres calles",f:{"m": 5, "c": -3}},r:{t:"Mapa enmarcado",f:{"b": 4, "m": -3}}},
+ {id:'cap5-018',p:'laberinto',minDia:199,peso:9,t:"Una calle imposible hoy es atajo.",
+  l:{t:"Atajo imposible",f:{"m": 5, "c": -3}},r:{t:"Camino largo",f:{"b": 4, "m": -3}}},
+ {id:'cap5-019',p:'laberinto',minDia:219,peso:9,t:"El laberinto floreció. Huele bien.",
+  l:{t:"Laberinto bonito",f:{"m": 5, "c": -3}},r:{t:"Flores guardadas",f:{"b": 4, "m": -3}}},
+ {id:'cap5-020',p:'sueno',minDia:182,peso:9,t:"Té de luna chica para toda la plaza.",
+  l:{t:"Té para todos",f:{"e": 5, "m": -3}},r:{t:"Plaza tranquila",f:{"c": 4, "e": -3}}},
+ {id:'cap5-021',p:'sueno',minDia:200,peso:9,t:"Cura tristezas con sueños bonitos.",
+  l:{t:"Sueños bonitos",f:{"e": 5, "m": -3}},r:{t:"Gracias, Sueño",f:{"c": 4, "e": -3}}},
+ {id:'cap5-022',p:'sueno',minDia:220,peso:9,t:"El reino duerme tranquilo en cinco mundos.",
+  l:{t:"Reino tranquilo",f:{"e": 5, "m": -3}},r:{t:"Gracias, Sueño",f:{"c": 4, "e": -3}}},
+ {id:'cap5-023',p:'azar',minDia:183,peso:9,t:"Sus dados salen iguales. Sospechoso.",
+  l:{t:"Suerte compartida",f:{"m": 5, "c": -3}},r:{t:"Dados revisados",f:{"b": 4, "m": -3}}},
+ {id:'cap5-024',p:'azar',minDia:201,peso:9,t:"Cobra peaje en canciones. Acepta atún.",
+  l:{t:"Atún de peaje",f:{"m": 5, "c": -3}},r:{t:"Canción pagada",f:{"b": 4, "m": -3}}},
+ {id:'cap5-025',p:'azar',minDia:221,peso:9,t:"Ruta secreta a casa. La de verdad.",
+  l:{t:"Ruta guardada",f:{"m": 5, "c": -3}},r:{t:"Nos quedamos",f:{"b": 4, "m": -3}}},
+ {id:'cap5-026',p:'beerus',minDia:175,peso:9,t:"Duerme en el reloj del ministro. Suyo.",
+  l:{t:"Reloj de Beerus",f:{"e": 5, "m": -3}},r:{t:"Reloj libre",f:{"c": 4, "e": -3}}},
+ {id:'cap5-027',p:'nana',minDia:176,peso:9,t:"Su ronroneo dobla el tiempo un poquito.",
+  l:{t:"Tiempo doblado",f:{"e": 5, "m": -3, "frag": 1}},r:{t:"Ronroneo mágico",f:{"c": 4, "e": -3}}},
+ {id:'cap5-028',p:'beerus',minDia:205,peso:9,t:"Exige atún en cuarta dimensión.",
+  l:{t:"Atún servido",f:{"e": 5, "m": -3}},r:{t:"Atún normal",f:{"c": 4, "e": -3}}},
+ {id:'cap5-029',p:'nana',minDia:206,peso:9,t:"Duerme sobre el tratado de locura. Sellado.",
+  l:{t:"Sellado por Nana",f:{"e": 5, "m": -3}},r:{t:"Tratado libre",f:{"c": 4, "e": -3}}},
+ {id:'cap5-030',p:'companero',minDia:185,peso:9,t:"«Locura bonita, contigo es casa».",
+  l:{t:"Casa contigo",f:{"e": 5, "m": -3}},r:{t:"Siempre",f:{"c": 4, "e": -3}}},
+ {id:'cap5-031',p:'companero',minDia:215,peso:9,t:"«Cinco mundos, una mano: la tuya».",
+  l:{t:"De la mano",f:{"e": 5, "m": -3}},r:{t:"Siempre",f:{"c": 4, "e": -3}}},
+ {id:'cap5-032',p:'muse',minDia:190,peso:9,t:"«Mi ventana mira cinco mundos. Bien».",
+  l:{t:"Ventana total",f:{"b": 5, "e": -3}},r:{t:"Vista bonita",f:{"m": 4, "b": -3}}},
+ {id:'cap5-033',p:'muse',minDia:220,peso:9,t:"«Pedí ayuda y me escucharon. Todos».",
+  l:{t:"Todos, Muse",f:{"b": 5, "e": -3}},r:{t:"Récord",f:{"m": 4, "b": -3}}},
+ {id:'cap5-034',p:'patito',minDia:195,peso:9,t:"«La locura firma sin leer. Como yo».",
+  l:{t:"Aprendemos",f:{"m": 5, "c": -3}},r:{t:"Sin firmar",f:{"b": 4, "m": -3}}},
+ {id:'cap5-035',p:'aldeano',minDia:200,peso:9,t:"Cinco plazas mandan sopa por portal.",
+  l:{t:"Sopa viajera",f:{"e": 5, "m": -3}},r:{t:"Gracias, plazas",f:{"c": 4, "e": -3}}},
+ {id:'cap5-036',p:'grieta',minDia:205,peso:9,t:"La grieta trae flores de cinco mundos.",
+  l:{t:"Flores aceptadas",f:{"b": 5, "e": -3}},r:{t:"Flores guardadas",f:{"m": 4, "b": -3}}},
+ {id:'cad-locura',reqFlag:'locuraBonita',unaVez:true,p:'locura',peso:60,t:"La locura se volvió bonita y gobernable.",
+  l:{t:"Locura bonita",f:{"b": 7, "e": 3}},r:{t:"Gracias, Locura",f:{"b": 5, "e": 4}}},
+ {id:'cad-sueno',reqFlag:'suenoTe',unaVez:true,p:'sueno',peso:60,t:"Su té curó la tristeza de cinco mundos.",
+  l:{t:"Cinco mundos tranquilos",f:{"e": 7, "prot": "e"}},r:{t:"Gracias, Sueño",f:{"e": 5, "b": 3}}},
+ {id:'cad-azar',reqFlag:'azarRuta',unaVez:true,p:'azar',peso:60,t:"Su ruta une los cinco mundos sin peaje.",
+  l:{t:"Ruta libre",f:{"m": 6, "frag": 1}},r:{t:"Ruta secreta",f:{"m": 5, "c": 2}}}
 ];
 
 /* ===== v0.8: elenco desbloqueable (20 personajes distintos) ===== */
@@ -3828,7 +4343,23 @@ const DESBLOQUEO_PERSONAJE={
  espina:{dia:90,pista:'Una jardinera cuida flores que pinchan.'},
  deriva:{dia:91,pista:'Una capitana cobra peaje en la niebla.'},
  eclipse:{dia:92,pista:'Un astrónomo mira la luna roja.'},
- velo:{dia:93,pista:'Un sanador cura sin prometer nada.'}};
+ velo:{dia:93,pista:'Un sanador cura sin prometer nada.'},
+ coral:{dia:123,pista:'Una reina sirena gobierna la Marea profunda.'},
+ 'marea-alta':{dia:127,pista:'Una capitana sirena manda en la corriente.'},
+ perla:{dia:128,pista:'Una bibliotecaria sirena guarda libros secos.'},
+ brisa:{dia:129,pista:'Una cocinera sirena trae sopa de tregua.'},
+ eco:{dia:130,pista:'Una cantora sirena ordena burbujas.'},
+ abismo:{dia:131,pista:'Una astrónoma sirena mira estrellas del fondo.'},
+ sal:{dia:132,pista:'Una sanadora sirena cura con paciencia.'},
+ remolino:{dia:133,pista:'Una pirata sirena cobra en canciones.'},
+ locura:{dia:173,pista:'Una reina de locura gobierna la cuarta dimensión.'},
+ reloj:{dia:177,pista:'Un ministro del tiempo llega tarde y temprano.'},
+ espejo:{dia:178,pista:'Una consejera de espejos te ve gobernando.'},
+ gravedad:{dia:179,pista:'Una capitana hace flotar la plaza.'},
+ 'eco-inverso':{dia:180,pista:'Una cantora canta al revés, precioso.'},
+ laberinto:{dia:181,pista:'Un cartógrafo imposible guía igual.'},
+ sueno:{dia:182,pista:'Una sanadora cura con lunas chicas.'},
+ azar:{dia:183,pista:'Una pirata del azar cobra en canciones.'}};
 function condicionPersonaje(k){
  const d=DESBLOQUEO_PERSONAJE[k];if(!d)return true;
  asegurarMeta();
@@ -3918,21 +4449,21 @@ const PROTECCIONES={
  b:{n:'Sello antimágico',d:'Te salva una vez si la Magia toca 0 o 100.'}};
 const LOGROS=[
  {id:'primera-caida',n:'Primera caída',d:'Cae un reinado y el otro toma la corona.'},
- {id:'sucesion-completa',n:'Dinastía de dos',d:'Usa las ocho sucesiones de la corona en una historia.'},
+ {id:'sucesion-completa',n:'Dinastía de dos',d:'Usa las catorce sucesiones de la corona en una historia.'},
  {id:'codicia',n:'Morir de codicia',d:'Termina por exceso de Tesoro. Jugar mal también es contenido.',secreto:true},
  {id:'adorado',n:'Demasiado amado',d:'Termina asfixiado por el amor del Pueblo.',secreto:true},
  {id:'golpe',n:'Jubilado con honores',d:'Tu propia guardia te da golpe de estado.',secreto:true},
  {id:'portales-sopa',n:'Portales en la cocina',d:'Descontrola la Magia hasta el final.',secreto:true},
  {id:'presagio-ok',n:'Presagio cumplido',d:'Cumple el objetivo opcional de un presagio.'},
  {id:'protegido',n:'Salvado por la campana',d:'Una protección de un uso te rescata de la caída.'},
- {id:'mini-tres',n:'Majestad juguetona x24',d:'Gana los 24 minijuegos en una historia.'},
+ {id:'mini-tres',n:'Majestad juguetona x46',d:'Gana los 46 minijuegos en una historia.'},
  {id:'sin-saltar',n:'Ni un salto',d:'Juega minijuegos sin saltar ninguno.'},
  {id:'combo-9',n:'Combo de leyenda',d:'Llega a combo x9.'},
  {id:'diez-muertes',n:'La corona ya te conoce',d:'Cae 10 veces entre todas tus historias.'},
  {id:'desafio-ok',n:'Desafío del reinado',d:'Cumple el desafío opcional de un reinado.'},
  {id:'dia-20',n:'Media historia',d:'Llega al día 20 de un reinado.'},
  {id:'dia-40',n:'Juicio final',d:'Llega vivo al día 40.'},
- {id:'estrellas-20',n:'Cielo lleno',d:'Junta 30 Estrellas en un reinado.'}];
+ {id:'estrellas-20',n:'Cielo lleno',d:'Junta 50 Estrellas en un reinado.'}];
 function ganarLogro(id){
  asegurarMeta();meta.logros=Array.isArray(meta.logros)?meta.logros:[];
  if(meta.logros.includes(id))return;
@@ -3949,7 +4480,7 @@ const CARTA_ACERTIJO={id:'acertijo',p:'gremio',
  l:{t:'La corona con culpa',f:{b:5,m:-3,frag:1,f:'gremios',flag:'acertijoBien'}},
  r:{t:'La Estrella con prisa',f:{b:-6,e:2,flag:'acertijoMal'}}};
 const OBJETIVOS=[
- {id:'frag8',n:'Luz Eterna brilla',d:'Arco de fortalecer Luz Eterna: reúne 30 Estrellas en un mismo reinado.',desbloquea:'extra-sirena',carta:'La sirena dorada'},
+ {id:'frag8',n:'Luz Eterna brilla',d:'Arco de fortalecer Luz Eterna: reúne 50 Estrellas en un mismo reinado.',desbloquea:'extra-sirena',carta:'La sirena dorada'},
  {id:'faccion4',n:'Favorito del reino',d:'Arco del reino: lleva un grupo de Luz Eterna a reputación +4.',desbloquea:'extra-audiencia',carta:'Audiencia secreta'},
  {id:'patito',n:'El visitante',d:'Arco del visitante: gana su confianza.',desbloquea:'extra-patito',carta:'La confesión del patito'},
  {id:'minijuego',n:'Majestad juguetona',d:'Arco de la traición de Beerus: gana cualquier minijuego y entra al torneo felino.',desbloquea:'extra-gatos',carta:'Torneo de siestas'},
@@ -3986,7 +4517,7 @@ function cumplirObjetivo(id){
 }
 function revisarObjetivos(){
  if(!S)return;
- if(S.fragmentos>=30)cumplirObjetivo('frag8');
+ if(S.fragmentos>=50)cumplirObjetivo('frag8');
  if(Object.values(S.facciones).some(v=>v>=4))cumplirObjetivo('faccion4');
  if(S.flags.patitoAliado)cumplirObjetivo('patito');
  if(S.flags.verdadPatito)cumplirObjetivo('verdad');
@@ -3998,7 +4529,7 @@ function revisarObjetivos(){
  if(S.cadenasVistas&&S.cadenasVistas.includes('cad-raiz'))cumplirObjetivo('brote');
  if(S.cadenasVistas&&S.cadenasVistas.includes('cad-brujula'))cumplirObjetivo('ruta-pirata');
  if(dia()>=20)ganarLogro('dia-20');if(dia()>=40)ganarLogro('dia-40');
- if(S.fragmentos>=30)ganarLogro('estrellas-20');
+ if(S.fragmentos>=50)ganarLogro('estrellas-20');
 }
 function aprenderPista(id,txt){
  asegurarMeta();
@@ -4204,7 +4735,15 @@ const SONIDOS_PERSONAJE={
  'x-oscuro':[[220,.18,'sawtooth'],[330,.2,'sawtooth']],'y-oscura':[[262,.18,'sawtooth'],[392,.2,'sawtooth']],
  umbra:[[330,.16,'sine'],[494,.18,'sine']],ceniza:[[196,.14,'square'],[294,.16,'square']],
  espina:[[440,.14,'triangle'],[554,.16,'triangle']],deriva:[[349,.14,'triangle'],[523,.18,'triangle']],
- eclipse:[[659,.2,'sine'],[494,.24,'sine']],velo:[[523,.18,'sine'],[659,.2,'sine']]};
+ eclipse:[[659,.2,'sine'],[494,.24,'sine']],velo:[[523,.18,'sine'],[659,.2,'sine']],
+ coral:[[784,.18,'sine'],[1046,.22,'sine']],'marea-alta':[[523,.14,'triangle'],[784,.18,'triangle']],
+ perla:[[659,.14,'sine'],[880,.18,'sine']],brisa:[[587,.14,'triangle'],[784,.18,'triangle']],
+ eco:[[880,.16,'sine'],[1174,.2,'sine']],abismo:[[494,.2,'sine'],[740,.24,'sine']],
+ sal:[[659,.18,'sine'],[784,.2,'sine']],remolino:[[440,.14,'triangle'],[659,.18,'triangle']],
+ locura:[[880,.14,'triangle'],[660,.16,'triangle'],[990,.18,'triangle']],reloj:[[1046,.1,'square'],[1046,.1,'square']],
+ espejo:[[784,.16,'sine'],[1046,.18,'sine']],gravedad:[[392,.18,'sine'],[587,.2,'sine']],
+ 'eco-inverso':[[1174,.16,'sine'],[880,.18,'sine']],laberinto:[[523,.14,'triangle'],[698,.16,'triangle']],
+ sueno:[[659,.2,'sine'],[523,.22,'sine']],azar:[[659,.12,'square'],[880,.14,'square']]};
 function sonidoPersonaje(p){
  if(!meta.ajustes.sonido||!huboGesto)return;
  const ahora=performance.now();
@@ -4246,7 +4785,7 @@ function exportarDatos(){
   temporizador:cartaConTemporizador(c)||null,tramposo:!!c.tramposo||
    ['patito','mercader','grieta'].includes(c.p),dorada:!!c.dorada,invertida:!!c.invertida,
   izquierda:{texto:c.l.t,efectos:c.l.f},derecha:{texto:c.r.t,efectos:c.r.f}});
- return{version:'3.0',
+ return{version:'5.0',
   aventura:CARTAS.map(c=>limpia(c,'base')),
   nuevas:CARTAS_NUEVAS.map(c=>({...limpia(c,'v08'),solo:c.solo||null,reqFlag:c.reqFlag||null,
    reqStat:c.reqStat||null,peso:c.peso||10})),
@@ -4288,14 +4827,14 @@ function bloquearVertical(){
 $('inicio').addEventListener('click',bloquearVertical);
 /* gancho de autoprueba */
 
-/* v3.0 paquete: mapa, relaciones, inventario, estadisticas, galeria, postal, creditos, NG+ e infinito */
+/* v5.0 paquete: mapa, relaciones, inventario, estadisticas, galeria, postal, creditos, NG+ e infinito */
 function abrirReino(){
  asegurarMeta();const g=S||LS.get('partida',null);
  const fac=g?g.facciones:{aldeanos:0,guardia:0,gremios:0,marea:0};
  const st=g?g.stats:{e:50,m:50,c:50,b:50};
  const color=v=>v>=70?'#ffd76a':v>=45?'#7ef0c1':v>=25?'#9be7ff':'#ff8a7a';
- const oscuro=g&&Math.floor(g.decisiones/5)+1>80;
- const distritos=oscuro?[['Plaza oscura',st.e],['Mercado de niebla',st.m],['Muralla oscura',st.c],['Luna roja',st.b],['Palacio oscuro',Math.round((st.e+st.b)/2)],['Faroles',Math.round((st.e+st.m)/2)]]:[['Plaza',st.e],['Mercado',st.m],['Muralla',st.c],['Marea',st.b],['Palacio',Math.round((st.e+st.b)/2)],['Gremio',Math.round((st.m+st.c)/2)]];
+ const diaPanel=g?Math.floor(g.decisiones/5)+1:1;const oscuro=diaPanel>80&&diaPanel<=120;const mar=diaPanel>120&&diaPanel<=170;const locuraM=diaPanel>170;
+ const distritos=locuraM?[['Plaza flotante',st.e],['Mercado de dados',st.m],['Muralla de espejos',st.c],['Reloj gigante',st.b],['Palacio de Locura',Math.round((st.e+st.b)/2)],['Laberinto abierto',Math.round((st.m+st.c)/2)]]:mar?[['Plaza de coral',st.e],['Mercado de conchas',st.m],['Muralla de coral',st.c],['Marea profunda',st.b],['Palacio de Coral',Math.round((st.e+st.b)/2)],['Biblioteca submarina',Math.round((st.m+st.c)/2)]]:oscuro?[['Plaza oscura',st.e],['Mercado de niebla',st.m],['Muralla oscura',st.c],['Luna roja',st.b],['Palacio oscuro',Math.round((st.e+st.b)/2)],['Faroles',Math.round((st.e+st.m)/2)]]:[['Plaza',st.e],['Mercado',st.m],['Muralla',st.c],['Marea',st.b],['Palacio',Math.round((st.e+st.b)/2)],['Gremio',Math.round((st.m+st.c)/2)]];
  let h='<h3>🗺️ Mapa de Luz Eterna</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">';
  for(const [n,v] of distritos)h+='<div style="background:'+color(v)+'33;border:2px solid '+color(v)+';border-radius:12px;padding:10px 4px;text-align:center"><b>'+n+'</b><br>'+v+'</div>';
  h+='</div>';h+=dinamicasExtraHTML();h+='<h3>💛 Relaciones</h3>';
@@ -4339,12 +4878,12 @@ function postalFinal(){
  },'image/png');
 }
 function creditos(){
- $('reinoContenido').innerHTML='<h3>👑 Créditos</h3><p><b>Corona celestial</b></p><p>Historia e ideas: Equis y Muse.</p><p>Música y sonidos: creados por Equis en Manus.</p><p>Arte anime, textos cortos y motor: Muse con Equis.</p><p>Beerus y Nana: los gatos de la casa, reyes vecinos.</p><p>Gracias por gobernar Luz Eterna.</p>';
+ $('reinoContenido').innerHTML='<h3>👑 Créditos</h3><p><b>Corona celestial</b></p><p>Historia e ideas: Equis y Muse.</p><p>Música y sonidos: creados por Equis en Manus.</p><p>Arte anime, textos cortos y motor: Muse con Equis.</p><p>Beerus y Nana: los gatos de la casa, reyes vecinos.</p><p>Gracias por gobernar cinco mundos. Fin de la saga.</p>';
  abrirOv('ovReino');
 }
 
 
-/* v3.0 dinamicas extra: decretos, proyectos, clima, expediciones, investigacion, rivalidad, festivales, desafio diario */
+/* v5.0 dinamicas extra: decretos, proyectos, clima, expediciones, investigacion, rivalidad, festivales, desafio diario */
 const CLIMAS=[['☀️ Despejado','Efectos normales.'],['🌧️ Lluvia de luz','Magia sube más fácil.'],['🌫️ Niebla','Puntitos a veces ocultos.'],['🎉 Feria','Pueblo sube más fácil.'],['🌑 Luna roja','Efectos más fuertes.']];
 function climaHoy(){return CLIMAS[Math.floor((dia()-1)/5)%CLIMAS.length]}
 const PROYECTOS=[['faroles','Faroles de plaza',10,'e'],['mercado','Mercado vecino',12,'m'],['muralla','Muralla amable',12,'c'],['jardin','Jardín de estrellas',10,'b'],['escuela','Escuela de decretos',14,'e'],['puerto','Puerto de niebla',14,'m']];
@@ -4401,7 +4940,7 @@ window.CC={get S(){return S},get meta(){return meta},get musicaOn(){return music
  CARTAS,CARTAS_EXTRA,CARTAS_NUEVAS,HISTORIA,PROLOGO,FINALES,PERSONAJES,STATS,OBJETIVOS,ESTADOS,RELIQUIAS,
  PRESAGIOS,PROTECCIONES,LOGROS,DESAFIOS,textoDesafio,DESBLOQUEO_PERSONAJE,
  nuevaVida,elegir,cartaActual,actoDe,dia,claveJuicio,efectosReales,fx,
- abrirReino,postalFinal,creditos,abrirMinijuego,empezarMinijuego,terminarMinijuego,cerrarMinijuego,terminar,mostrar,
+ MINIJUEGOS,PERSONAJES,HISTORIA,abrirReino,postalFinal,creditos,abrirMinijuego,empezarMinijuego,terminarMinijuego,cerrarMinijuego,terminar,mostrar,
  ganarEstado,ganarReliquia,cumplirObjetivo,normalizarPartida,pintarCarta,pintarStats,
  MODOS,exportarDatos,sonidoPersonaje,fraseMuerte,nivelCaos,
  rellenarMazo,candidatasBolsa,sacarDeBolsa,puntosPreview,revisarMuerte,sucesion,

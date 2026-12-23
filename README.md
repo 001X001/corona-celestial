@@ -294,3 +294,8 @@ letra chica sin cambios.
 ## v3.0 — Entrega completa
 
 3 capítulos, 120 días, 600 decisiones, 512 cartas, 24 minijuegos, 18 finales. Mapa, relaciones, inventario, estadísticas, galería, postal, créditos, NG+, modo infinito y PWA offline. Dinámicas: decretos, proyectos, clima, expediciones, investigación, rivalidad oscura, festivales, final oculto y desafío diario.
+
+
+## v5.0 — Saga completa
+
+5 capítulos, 230 días, 1150 decisiones, 709 cartas, 46 minijuegos, 18 finales. X/Y con vestuario por capítulo. Música actual reutilizada por capítulo/estado; ranuras listas para pistas nuevas.
