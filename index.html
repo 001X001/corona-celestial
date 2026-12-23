@@ -542,7 +542,7 @@ body.textoGrande .opcion{font-size:24px;line-height:1.3}
  .stat.golpeStat .delta{animation:none!important;opacity:1;transform:none}
 }
 
-/* ===== v1.2.1 · imagen a todo el cuadro + centrado (prueba real de Equis) ===== */
+/* ===== v1.2.2 · imagen a todo el cuadro + centrado (prueba real de Equis) ===== */
 /* HUD centrado y compuesto */
 #pJuego{align-items:stretch}
 #stats{width:100%;max-width:460px;margin:0 auto 8px}
@@ -602,6 +602,52 @@ body.textoGrande .opcion{font-size:24px;line-height:1.3}
  #carta .nombre{top:10px;font-size:13px;padding:5px 12px}
  #carta img.retrato{object-position:center 8%}
 }
+
+/* ===== v1.2.2 · letra chica para apreciar el arte (prueba real de Equis) ===== */
+#stats{margin-bottom:5px;gap:6px}
+.stat{padding:5px 5px 11px;border-radius:12px}
+.stat .cab{font-size:11.5px;gap:3px}
+.stat svg{width:14px;height:14px}
+#info{font-size:12.5px;padding:5px 9px;margin:1px auto 5px;border-radius:10px}
+#coronaInfo .cargaTxt{font-size:11.5px}
+#actoInfo{font-size:11.5px;line-height:1.25;padding:5px 9px;margin:0 auto 5px;border-radius:10px}
+#dinamicas{margin:0 auto 4px;gap:5px}
+.chip{font-size:11px;padding:3px 8px}
+#timerInfo{margin:0 auto 4px;font-size:11.5px}
+#carta .nombre{top:10px;font-size:13px;line-height:1.15;letter-spacing:.7px;
+ padding:5px 11px;max-width:calc(100% - 20px);border-radius:999px}
+#carta .etiquetaMisterio{top:42px;font-size:11px;padding:3px 10px}
+#carta .degradado{background:linear-gradient(180deg,rgba(5,6,36,.5),transparent 18%,transparent 58%,rgba(5,6,36,.82) 88%)}
+#carta .dialogo{left:10px;right:10px;bottom:10px;font-size:15px;line-height:1.3;
+ font-weight:600;padding:9px 11px;border-radius:14px;
+ background:linear-gradient(180deg,rgba(8,10,48,.78),rgba(8,10,48,.92))}
+.opcion{top:8px;font-size:16px;line-height:1.2;padding:8px 12px;border-radius:10px;max-width:calc(100% - 24px)}
+#botones{margin-top:8px;gap:8px}
+#botones .accion{min-height:58px;padding:7px 4px 6px;font-size:13px;border-radius:14px}
+#botones .accion svg{width:22px;height:22px}
+.prologoTexto{font-size:15.5px;line-height:1.35;margin:10px 4px 4px}
+body.textoGrande #carta .dialogo{font-size:18px;line-height:1.32;padding:10px 12px}
+body.textoGrande .opcion{font-size:19px;line-height:1.2;padding:9px 13px}
+@media (max-height:760px){
+ #carta .nombre{top:8px;font-size:12.5px;padding:4px 10px}
+ #carta .dialogo{font-size:14.5px;line-height:1.28;padding:8px 10px;left:9px;right:9px;bottom:9px}
+ body.textoGrande #carta .dialogo{font-size:17px}
+ #actoInfo{font-size:11px;padding:4px 8px}
+ #botones .accion{min-height:54px}
+}
+@media (max-height:700px){
+ #stats{margin-bottom:4px}.stat{padding:4px 4px 10px}
+ #info{font-size:12px;padding:4px 8px;margin-bottom:4px}
+ #actoInfo{font-size:10.5px;line-height:1.2;padding:4px 7px;margin-bottom:4px}
+ #dinamicas{margin-bottom:3px}.chip{font-size:10.5px;padding:2px 7px}
+ #carta .nombre{top:8px;font-size:12px;padding:4px 9px}
+ #carta .dialogo{font-size:14px;line-height:1.27;padding:8px 10px;left:8px;right:8px;bottom:8px}
+ body.textoGrande #carta .dialogo{font-size:16.5px}
+ .opcion{font-size:15px;padding:7px 10px}
+ #botones{margin-top:6px}
+ #botones .accion{min-height:50px;padding:6px 3px 5px;font-size:12.5px}
+ #botones .accion svg{width:20px;height:20px}
+}
 </style>
 
 
@@ -640,7 +686,7 @@ body.textoGrande .opcion{font-size:24px;line-height:1.3}
   </div>
   <div id="modos"></div>
   <div class="record" id="recordMenu"></div>
-  <div class="version">v1.2.1 · Reyes de Luz Eterna</div>
+  <div class="version">v1.2.2 · Reyes de Luz Eterna</div>
  </section>
 
  <!-- PARTIDA -->
@@ -775,7 +821,7 @@ body.textoGrande .opcion{font-size:24px;line-height:1.3}
 <script src="audio-12.js"></script>
 <script>
 "use strict";
-/* Corona celestial v1.2.1 — X y Y, reyes de Luz Eterna.
+/* Corona celestial v1.2.2 — X y Y, reyes de Luz Eterna.
    Historia nueva de Equis + dinamicas Lapse/Reigns: vista previa por magnitud,
    bolsa ponderada, sucesion X<->Y, presagios, protecciones y coleccion. */
 /* ============ iconos SVG ============ */

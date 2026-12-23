@@ -1,4 +1,4 @@
-# Corona celestial v1.2.1 — Reyes de Luz Eterna
+# Corona celestial v1.2.2 — Reyes de Luz Eterna
 
 Juego de decisiones tipo Lapse/Reigns en un solo HTML autocontenido
 (`index.html`, sin dependencias; funciona con `file://`). La v1.0 se subió a
@@ -263,3 +263,17 @@ minijuegos y cartas generadas se reescribieron autocontenidos para un
 jugador que no sabe nada: quién habla y su relación, dónde/qué pasa, qué
 significan corona galáctica/Estrella de Luz/grieta/contrato y qué se
 decide, sin pronombres ni lore dados por sabidos.
+
+## v1.2.2 — letra chica para apreciar el arte
+
+Tras la captura de Equis del patito (2026-12-22 21:15 CST), la tipografía
+de la carta se redujo para que el personaje se aprecie grande: título
+personaje+rol compacto (13 px en 412×915, 12.5 px con barra de navegador,
+12 px en 360×640) y diálogo de 15 / 14.5 / 14 px con panel inferior bajo
+(17–25 % de la carta según viewport y largo). HUD, objetivo, combo y
+botones también compactos y centrados; opciones al deslizar en 15–16 px.
+El ajuste Texto grande sigue disponible, controlado (16.5–18 px), sin
+volver a tapar el arte. Sin cambios de historia ni efectos.
+Verificación: autoprueba 86/86 (`.cctest/test_v122.js`, Chromium
+412×915, 360×640, 412×760 y 1280×800, cero errores de consola), capturas
+de patito/Y/Beerus/Muse/Nana/Vega/Alba/diálogo más largo y opción.
