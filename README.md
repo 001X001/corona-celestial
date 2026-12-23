@@ -1,4 +1,4 @@
-# Corona celestial v1.2.2 — Reyes de Luz Eterna
+# Corona celestial v1.2.3 — Reyes de Luz Eterna
 
 Juego de decisiones tipo Lapse/Reigns en un solo HTML autocontenido
 (`index.html`, sin dependencias; funciona con `file://`). La v1.0 se subió a
@@ -277,3 +277,20 @@ volver a tapar el arte. Sin cambios de historia ni efectos.
 Verificación: autoprueba 86/86 (`.cctest/test_v122.js`, Chromium
 412×915, 360×640, 412×760 y 1280×800, cero errores de consola), capturas
 de patito/Y/Beerus/Muse/Nana/Vega/Alba/diálogo más largo y opción.
+
+## v1.2.3 — sin repetir nombre y rol en el diálogo
+
+Tras la captura de Equis de Doña Lumen (2026-12-22 23:01 CST), el diálogo
+ya no repite el nombre y rol que el encabezado de la carta ya muestra
+(«DOÑA LUMEN · ALDEANA DE LUZ ETERNA» + «Prepara una fiesta…», ya no
+«Doña Lumen, aldeana, prepara…»). Solo texto: 125 de 131 cartas jugables,
+22 de 24 variantes ALT, presagio, anuncios de minijuego, legado,
+encargo/regreso, reacciones al historial y roles repetidos en finales.
+Se conservan nombres de otros personajes necesarios en la escena y el
+contexto que el encabezado no cubre; opciones, efectos, balance, arte y
+letra chica sin cambios.
+
+
+## v3.0 — Entrega completa
+
+3 capítulos, 120 días, 600 decisiones, 512 cartas, 24 minijuegos, 18 finales. Mapa, relaciones, inventario, estadísticas, galería, postal, créditos, NG+, modo infinito y PWA offline. Dinámicas: decretos, proyectos, clima, expediciones, investigación, rivalidad oscura, festivales, final oculto y desafío diario.

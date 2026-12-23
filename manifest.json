@@ -1,0 +1,16 @@
+{
+ "name": "Corona celestial",
+ "short_name": "Corona",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#160a3d",
+ "theme_color": "#160a3d",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
