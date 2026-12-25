@@ -318,3 +318,23 @@ MG.motor se asigna al abrir minijuego y la secuencia de memoria ya no
 depende de cocina; dinámicas de día ahora se ejecutan (clima, festival,
 expedición regresa con Estrella, rivalidad oscura se mueve). Verificación
 Chromium móvil/escritorio 24/24, 32/32 pistas decodifican, cero consola.
+
+## v5.2 — Diálogos NPC que se entienden (2026-12-25)
+
+Equis jugó la v5.1 y reportó: «los comentarios de los npc se me hacen
+bien fuera de lugar todos, no le entiendo». Causa: la auditoría de
+textos cortos había dejado diálogos de promedio 8.0 palabras, frases
+sueltas sin pedido ni contexto. Corrección: reescritas las 709 cartas
+jugables de los 5 capítulos (historia, aventura, desbloqueables,
+crisis, acertijo y carta dorada), las 24 variantes ALT, instrucciones
+y resultados de los 46 minijuegos, prólogo, presagios, anuncio de
+minijuego, legado, encargo/regreso, festival y los 18 finales. Cada
+carta se entiende sola: 1–2 frases completas con el problema o pedido
+y qué se decide; encabezado personaje+rol sin repetir el nombre en el
+diálogo; opciones claras de qué se acepta, paga o rechaza. Métricas:
+diálogo promedio 7.98 → 24.79 palabras (20–29), opciones promedio
+2.34 → 3.47 (2–5); ALT promedio 21.83, instrucciones de minijuego
+22.39. Sin cambios de efectos, balance, historia, arte, música ni
+mecánicas; letra chica y arte grande se quedan (panel de diálogo
+14–17% de la carta en 412×915). Verificación Chromium móvil y
+escritorio, web y HTML único: 22/22, cero errores de consola.
